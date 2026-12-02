@@ -2,16 +2,22 @@
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>スライム伝説 統合ツール</title>
 <style>
-*{box-sizing:border-box}body{font-family:sans-serif;background:#121212;color:#eee;padding:10px;max-width:480px;margin:auto}
-h2{margin:6px 0 8px;font-size:1.1em;border-left:4px solid #4caf50;padding-left:8px}
-button,input,select,textarea{background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:7px;font-size:14px}
-button{cursor:pointer;background:#2e7d32;border:none;font-weight:bold}.sub{background:#333;border:1px solid #555}
-.grid{display:grid;gap:6px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
-.card{background:#1e1e1e;padding:10px;border-radius:8px;margin-bottom:8px}.hide{display:none}
-.res{background:#182618;border:1px solid #4caf50;padding:8px;border-radius:6px;margin-top:8px;line-height:1.5;font-size:14px;word-break:break-all}
-.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px}.row input,.row select{width:52%}
-#disp{width:100%;text-align:right;font-size:18px;margin-bottom:4px;background:#000}#ans{text-align:right;font-size:16px;color:#81c784;min-height:24px;margin-bottom:6px;word-break:break-all}
-.tag{display:inline-flex;align-items:center;background:#2a3b2a;border:1px solid #4caf50;border-radius:4px;padding:2px 6px;margin:2px;font-size:12px}.tag b{margin-left:6px;color:#ff8a80;cursor:pointer}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f1115;color:#f0f2f5;padding:14px;max-width:480px;margin:auto;line-height:1.4}
+h2{margin:8px 0 12px;font-size:1.15em;border-left:4px solid #4caf50;padding-left:10px;letter-spacing:.03em;color:#fff}
+button,input,select,textarea{background:#181b20;color:#fff;border:1px solid #2e3440;border-radius:8px;padding:10px 12px;font-size:14px;transition:all .15s ease;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#4caf50;box-shadow:0 0 0 2px rgba(76,175,80,.2)}
+button{cursor:pointer;background:linear-gradient(135deg,#2e7d32,#388e3c);border:none;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+button:active{transform:scale(.97);opacity:.9}
+.sub{background:#232730;border:1px solid #383e4a;box-shadow:none;font-weight:normal}
+.sub:active{background:#2e3440}
+.grid{display:grid;gap:8px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:#16191e;border:1px solid #262b34;padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.25)}.hide{display:none}
+.res{background:linear-gradient(180deg,#162618,#121e14);border:1px solid #3c7a40;padding:12px;border-radius:8px;margin-top:10px;line-height:1.6;font-size:14px;word-break:break-all}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}.row input,.row select{width:52%}
+#disp{width:100%;text-align:right;font-size:20px;margin-bottom:4px;background:#0a0c0e;border-color:#262b34;padding:12px;font-family:monospace}
+#ans{text-align:right;font-size:18px;font-weight:bold;color:#81c784;min-height:26px;margin-bottom:8px;padding-right:4px;word-break:break-all}
+.tag{display:inline-flex;align-items:center;background:#1f2e21;border:1px solid #3c7a40;border-radius:6px;padding:4px 8px;margin:2px;font-size:12px}.tag b{margin-left:6px;color:#ff8a80;cursor:pointer}
 </style></head><body>
 <div id="v-home"><h2>スライム伝説 統合ツール</h2>
   <div class="grid"><button onclick="go('magic')">マジック理論値</button><button onclick="go('gear')">武具理論値</button><button onclick="go('crystal')">水晶突破 (426~)</button><button onclick="go('stage')">ボスHP推定</button><button onclick="go('calc')">計算機 (拡張付)</button><button onclick="go('memo')">メモ帳</button></div>
