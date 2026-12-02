@@ -3,12 +3,12 @@
 <div id="pH">
 <div class="b" style="margin-top:0"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#4fd1c5">スラ伝計算ツール集</b><span style="font-size:11px;color:#81e6d9">自動保存・引継対応</span></div><div class="tk"><button onclick="cpTk(1)">引継URLをコピー</button><button onclick="cpTk(0)">コードコピー</button><button onclick="impTk()">コード復元</button></div></div>
 <div class="b c" onclick="go('p0')"><div><b>マジックアイテム理論値</b><div style="font-size:12px;color:#aaa">総核数から最適割り振りを計算</div></div><span>→</span></div>
-<div class="b c" onclick="go('p3')"><div><b>星・月 理論値</b><div style="font-size:12px;color:#aaa">総ハンマー数から星・月最適配分を計算</div></div><span>→</span></div>
+<div class="b c" onclick="go('p3')"><div><b>神の武具 理論値</b><div style="font-size:12px;color:#aaa">総ハンマー数から星・月最適配分を計算</div></div><span>→</span></div>
 <div class="b c" onclick="go('p1')"><div><b>水晶ラッシュ(426~)</b><div style="font-size:12px;color:#aaa">還元込み総抽選回数</div></div><span>→</span></div>
 <div class="b c" onclick="go('p2')"><div><b>メモ帳</b><div style="font-size:12px;color:#aaa">自動保存メモ</div></div><span>→</span></div>
 </div>
 <div id="p0" class="h"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button onclick="go('pH')">←</button><b>マジックアイテム</b><button class="bAz" onclick="tgAz()">A-Z</button></div><input id="inCore" type="number" inputmode="numeric" placeholder="総核数" oninput="calcM()"><div id="slBox"></div><div id="outM"></div></div>
-<div id="p3" class="h"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button onclick="go('pH')">←</button><b>星・月 理論値</b><button class="bAz" onclick="tgAz()">A-Z</button></div><input id="inHam" type="number" inputmode="numeric" placeholder="総ハンマー数" oninput="calcS()"><div id="slBox2"></div><div id="outS"></div></div>
+<div id="p3" class="h"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button onclick="go('pH')">←</button><b>神の武具 理論値</b><button class="bAz" onclick="tgAz()">A-Z</button></div><input id="inHam" type="number" inputmode="numeric" placeholder="総ハンマー数" oninput="calcS()"><div id="slBox2"></div><div id="outS"></div></div>
 <div id="p1" class="h"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><button onclick="go('pH')">←</button><b>水晶ラッシュ(426~)</b></div><input id="inRush" type="number" inputmode="numeric" placeholder="手持ち回数(N)" oninput="calcR()"><div id="outR"></div></div>
 <div id="p2" class="h"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button onclick="go('pH')">←</button><b>メモ帳</b><button onclick="if(confirm('消去?')){el('inMemo').value='';svData()}">消去</button></div><textarea id="inMemo" placeholder="ここにメモを入力（自動保存）..." oninput="svData()"></textarea><div id="mStat" style="font-size:12px;color:#aaa"></div></div>
 <script>
