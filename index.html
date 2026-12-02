@@ -13,31 +13,16 @@ button{cursor:pointer;background:#2e7d32;border:none;font-weight:bold}.sub{backg
 #disp{width:100%;text-align:right;font-size:18px;margin-bottom:4px;background:#000}#ans{text-align:right;font-size:16px;color:#81c784;min-height:24px;margin-bottom:6px;word-break:break-all}
 .tag{display:inline-flex;align-items:center;background:#2a3b2a;border:1px solid #4caf50;border-radius:4px;padding:2px 6px;margin:2px;font-size:12px}.tag b{margin-left:6px;color:#ff8a80;cursor:pointer}
 </style></head><body>
-
 <div id="v-home"><h2>スライム伝説 統合ツール</h2>
   <div class="grid g2"><button onclick="go('magic')">マジック理論値</button><button onclick="go('gear')">武具理論値</button><button onclick="go('crystal')">水晶突破 (426~)</button><button onclick="go('calc')">計算機 (拡張付)</button><button onclick="go('memo')" style="grid-column:span 2">メモ帳</button></div>
   <div class="card" style="margin-top:10px"><textarea id="code-io" rows="2" style="width:100%" placeholder="引き継ぎコード出力 / 貼り付けて復元"></textarea><div class="grid g2" style="margin-top:6px"><button class="sub" onclick="expData()">発行＆コピー</button><button onclick="impData()">コード復元</button></div></div>
 </div>
-
-<div id="v-magic" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>マジックアイテム理論値</h2>
-  <div class="card"><div class="row"><span>総核数 (A-Z可)</span><input id="m-core" value="1000" oninput="save()"></div><div id="m-inputs"></div><button style="width:100%" onclick="calcOpt('m')">理論値を計算</button><div id="m-res" class="res hide"></div></div>
-</div>
-
-<div id="v-gear" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>武具理論値</h2>
-  <div class="card"><div class="row"><span>総ハンマー数 (A-Z可)</span><input id="g-core" value="1000" oninput="save()"></div><div id="g-inputs"></div><button style="width:100%" onclick="calcOpt('g')">理論値を計算</button><div id="g-res" class="res hide"></div></div>
-</div>
-
-<div id="v-crystal" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>水晶突破 (426個以降)</h2>
-  <div class="card"><div class="row"><span>426以降の所持水晶</span><input id="c-in" value="100" oninput="calcCry()"></div><div id="c-res" class="res"></div></div>
-</div>
-
+<div id="v-magic" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>マジックアイテム理論値</h2><div class="card"><div class="row"><span>総核数 (A-Z可)</span><input id="m-core" value="1000" oninput="save()"></div><div id="m-inputs"></div><button style="width:100%" onclick="calcOpt('m')">理論値を計算</button><div id="m-res" class="res hide"></div></div></div>
+<div id="v-gear" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>武具理論値</h2><div class="card"><div class="row"><span>総ハンマー数 (A-Z可)</span><input id="g-core" value="1000" oninput="save()"></div><div id="g-inputs"></div><button style="width:100%" onclick="calcOpt('g')">理論値を計算</button><div id="g-res" class="res hide"></div></div></div>
+<div id="v-crystal" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>水晶突破 (426個以降)</h2><div class="card"><div class="row"><span>426以降の所持水晶</span><input id="c-in" value="100" oninput="calcCry()"></div><div id="c-res" class="res"></div></div></div>
 <div id="v-calc" class="hide">
   <div class="row"><button class="sub" onclick="go('home')">← ホーム</button><div><button class="sub" id="btn-deg" onclick="toggleDeg()">RAD</button> <button class="sub" id="btn-fmt" onclick="toggleFmt()">表記: A-Z</button> <button class="sub" onclick="toggleExt()">拡張機能</button></div></div>
-  <div class="card"><input id="disp" placeholder="式を入力" oninput="save()"><div id="ans">0</div>
-    <div id="ext-panel" class="hide" style="margin-bottom:8px;border-bottom:1px solid #333;padding-bottom:8px"><div id="ext-btns" class="grid g5" style="margin-bottom:6px"></div><div class="row"><input id="v-name" placeholder="変数名" style="width:28%"><input id="v-val" placeholder="値 (例:10A)" style="width:48%"><button onclick="addVar()" style="width:22%">追加</button></div><div id="var-list"></div></div>
-    <div id="std-btns" class="grid g4"></div>
-  </div>
+  <div class="card"><input id="disp" placeholder="式を入力" oninput="save()"><div id="ans">0</div><div id="ext-panel" class="hide" style="margin-bottom:8px;border-bottom:1px solid #333;padding-bottom:8px"><div id="ext-btns" class="grid g5" style="margin-bottom:6px"></div><div class="row"><input id="v-name" placeholder="変数名" style="width:28%"><input id="v-val" placeholder="値 (例:10A)" style="width:48%"><button onclick="addVar()" style="width:22%">追加</button></div><div id="var-list"></div></div><div id="std-btns" class="grid g4"></div></div>
 </div>
-
 <div id="v-memo" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>メモ帳</h2><textarea id="memo-txt" rows="14" style="width:100%" placeholder="メモ（自動保存）" oninput="save()"></textarea></div>
-<script src="script.js"></script></body></html>
+<script src="calc.js"></script></body></html>
