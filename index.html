@@ -1,42 +1,102 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>スラ伝計算</title>
-<style>*{box-sizing:border-box}body{margin:0 auto;padding:12px;max-width:420px;background:#121212;color:#eee;font-family:sans-serif;font-size:15px}button,input,select,textarea{background:#222;color:#fff;border:1px solid #444;padding:9px;border-radius:6px;font-size:16px}input,textarea{width:100%;margin:5px 0 10px}textarea{height:220px}.b{background:#1e1e1e;border:1px solid #333;border-radius:8px;padding:13px;margin:8px 0}.c{display:flex;justify-content:space-between;align-items:center;cursor:pointer}.r{display:flex;justify-content:space-between;align-items:center;margin:6px 0}.r select{width:48%;padding:7px}.o{background:#182628;border:1px solid #2c7a7b;padding:11px;border-radius:8px;margin-top:8px}.i{display:flex;justify-content:space-between;border-top:1px solid #2d3748;padding:6px 0;font-size:14px}.h{display:none!important}.tk{display:flex;gap:6px;margin-top:8px}.tk button{flex:1;font-size:12px;padding:7px;background:#252d30;border-color:#38b2ac;color:#81e6d9}</style>
-<div id="pH">
-<div class="b" style="margin-top:0"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:#4fd1c5">スラ伝計算ツール集</b><span style="font-size:11px;color:#81e6d9">自動保存・引継対応</span></div><div class="tk"><button onclick="cpTk(1)">引継URLをコピー</button><button onclick="cpTk(0)">コードコピー</button><button onclick="impTk()">コード復元</button></div></div>
-<div class="b c" onclick="go('p0')"><div><b>マジックアイテム理論値</b><div style="font-size:12px;color:#aaa">総核数から最適割り振りを計算</div></div><span>→</span></div>
-<div class="b c" onclick="go('p3')"><div><b>神の武具 理論値</b><div style="font-size:12px;color:#aaa">総ハンマー数から星・月最適配分を計算</div></div><span>→</span></div>
-<div class="b c" onclick="go('p1')"><div><b>水晶ラッシュ(426~)</b><div style="font-size:12px;color:#aaa">還元込み総抽選回数</div></div><span>→</span></div>
-<div class="b c" onclick="go('p2')"><div><b>メモ帳</b><div style="font-size:12px;color:#aaa">自動保存メモ</div></div><span>→</span></div>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神の武具　理論値</title>
+<style>
+body{margin:0;padding:10px;background:#0f111a;color:#fff;font-family:sans-serif;display:flex;justify-content:center}
+.box{width:100%;max-width:420px;background:#1a1d2e;border-radius:10px;padding:10px}
+h1{margin:0 0 6px;font-size:1rem;color:#f5b041;text-align:center}
+.disp{background:#090b10;border-radius:6px;padding:8px;margin-bottom:8px}
+#expr{width:100%;background:none;border:none;color:#fff;font-size:1.1rem;font-family:monospace;outline:none}
+#res{text-align:right;font-size:1.3rem;font-weight:bold;color:#4ade80}
+#frac{text-align:right;font-size:.85rem;color:#38bdf8;min-height:1rem}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px}
+button{background:#252940;color:#fff;border:none;border-radius:5px;padding:9px 2px;font-size:.95rem;cursor:pointer}
+.s{color:#38bdf8;font-weight:bold}.o{color:#f5b041;font-weight:bold}
+.ac{background:#7f1d1d;color:#fca5a5}.eq{background:#7c5cff;width:100%;font-weight:bold}
+.vars{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+input.v{background:#090b10;border:1px solid #2c314a;color:#fff;padding:5px;border-radius:5px;width:85px}
+.chip{background:#252940;padding:3px 7px;border-radius:10px;font-size:.8rem;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>神の武具　理論値</h1>
+  <div class="disp">
+    <input id="expr" value="1/3 + 1/6 + 200*10%">
+    <div id="res">= 20.5</div>
+    <div id="frac">分数: 41/2</div>
+  </div>
+  <div class="grid" id="keys"></div>
+  <button class="eq" onclick="calc()">= 計算する</button>
+  <div class="vars">
+    <input id="vn" class="v" placeholder="変数 (x,α)">
+    <input id="vv" class="v" placeholder="値 (2,1+i)">
+    <button onclick="addV()">追加</button>
+  </div>
+  <div id="vlist" class="vars"></div>
 </div>
-<div id="p0" class="h"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button onclick="go('pH')">←</button><b>マジックアイテム</b><button class="bAz" onclick="tgAz()">A-Z</button></div><input id="inCore" type="number" inputmode="numeric" placeholder="総核数" oninput="calcM()"><div id="slBox"></div><div id="outM"></div></div>
-<div id="p3" class="h"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button onclick="go('pH')">←</button><b>神の武具 理論値</b><button class="bAz" onclick="tgAz()">A-Z</button></div><input id="inHam" type="number" inputmode="numeric" placeholder="総ハンマー数" oninput="calcS()"><div id="slBox2"></div><div id="outS"></div></div>
-<div id="p1" class="h"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><button onclick="go('pH')">←</button><b>水晶ラッシュ(426~)</b></div><input id="inRush" type="number" inputmode="numeric" placeholder="手持ち回数(N)" oninput="calcR()"><div id="outR"></div></div>
-<div id="p2" class="h"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button onclick="go('pH')">←</button><b>メモ帳</b><button onclick="if(confirm('消去?')){el('inMemo').value='';svData()}">消去</button></div><textarea id="inMemo" placeholder="ここにメモを入力（自動保存）..." oninput="svData()"></textarea><div id="mStat" style="font-size:12px;color:#aaa"></div></div>
 <script>
-const el=id=>document.getElementById(id);
-let useAz=true;
-const go=p=>['pH','p0','p1','p2','p3'].forEach(x=>el(x).classList.toggle('h',x!==p));
-function tgAz(){useAz=!useAz;document.querySelectorAll('.bAz').forEach(b=>b.textContent=useAz?'A-Z':'なし');calcM();calcS()}
-const R='コモン,アンコモン,レア,エピック1,エピック2,エピック3,レジェ1,レジェ2,レジェ3,神話1,神話2,神話3,超越1,超越2,超越3'.split(',');
-const B=[35,50,60,134,342,524,829,1283,1959,3132,4974,7865,15362,29914,58163];
-const BS=[0,0,50,75,102,294,959,1788,3436,6437,11866,22877,43733,83165,195270,456745,1068344];
-const N=['帽子[攻]','フラスコ[攻]','ランタン[クリ]','スクロール[クリ]','スタッフ[攻]'];
-const NS=['星（太陽）','月'];
-const T=[0,0,1,1,0];
-const cs=L=>{let d=L-1,q=Math.floor(d/5);return 10+5*(5*q*(q+1)/2+(d-q*5)*(q+1))};
-const vl=(r,l)=>Math.round(B[r]*Math.pow(1.034219,l-1));
-const vls=(r,l)=>Math.round(BS[r+2]*Math.pow(1.04138,l-1));
-const az=n=>{let s='';while(n>0){n--;s=String.fromCharCode(65+(n%26))+s;n=Math.floor(n/26)}return s};
-const fm=(x,d)=>{if(!useAz)return x>=1e6?x.toExponential(2):x.toLocaleString(undefined,{maximumFractionDigits:d});if(x<1e3)return x.toLocaleString(undefined,{maximumFractionDigits:d});let t=Math.floor(Math.log10(x)/3),a=x/Math.pow(1e3,t);if(a>=999.995){t++;a/=1e3}return a.toFixed(a<100?2:1).replace(/\.?0+$/,'')+az(t)};
-N.forEach((n,i)=>{el('slBox').innerHTML+=`<div class="r"><span>${n}</span><select id="sel${i}" onchange="svData();calcM()">${R.map((x,j)=>`<option value="${j}">${x}</option>`).join('')}</select></div>`});
-NS.forEach((n,i)=>{el('slBox2').innerHTML+=`<div class="r"><span>${n}</span><select id="sels${i}" onchange="svData();calcS()">${R.slice(2).map((x,j)=>`<option value="${j+2}">${x}</option>`).join('')}</select></div>`});
-const enc=s=>'LOS:'+btoa(unescape(encodeURIComponent(s)));
-const dec=v=>JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));
-function ldData(){let h=location.hash.slice(1);if(h.startsWith('LOS:')){try{let d=dec(h);localStorage.setItem('los_d',JSON.stringify(d));history.replaceState(null,'',location.pathname+location.search)}catch(e){}}let d=JSON.parse(localStorage.getItem('los_d')||'{"r":[9,9,9,9,9],"s":[9,9],"m":""}');let sr=d.r||[9,9,9,9,9],ss=d.s||[9,9];for(let i=0;i<5;i++)el('sel'+i).value=sr[i];for(let i=0;i<2;i++)el('sels'+i).value=ss[i];el('inMemo').value=d.m||'';el('mStat').textContent=el('inMemo').value.length+'文字'}
-function svData(){let d={r:[0,1,2,3,4].map(i=>+el('sel'+i).value),s:[0,1].map(i=>+el('sels'+i).value),m:el('inMemo').value};localStorage.setItem('los_d',JSON.stringify(d));el('mStat').textContent=d.m.length+'文字 (保存済)'}
-function cpTk(isUrl){let c=enc(localStorage.getItem('los_d')||'{"r":[9,9,9,9,9],"s":[9,9],"m":""}');let t=isUrl?location.origin+location.pathname+'#'+c:c;navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert(isUrl?'引継URLをコピーしました（別端末で開くだけで復元されます）':'引継コードをコピーしました')):prompt('コピーして保存',t)}
-function impTk(){let v=(prompt('引継コード(LOS:...)または引継URLを貼り付け')||'').trim();let idx=v.indexOf('LOS:');if(idx<0)return;try{let d=dec(v.slice(idx));localStorage.setItem('los_d',JSON.stringify(d));ldData();calcM();calcS();alert('データを復元しました')}catch(e){alert('コードが正しくありません')}}
-function opt(b,r,cnt,fn){let l=Array(cnt).fill(1),d=0;while(true){let k=-1,e=0;for(let i=0;i<cnt;i++)if(l[i]<(r[i]+1)*5&&d+cs(l[i])<=b){let q=Math.log((1+fn(r[i],l[i]+1)/100)/(1+fn(r[i],l[i])/100))/cs(l[i]);if(q>e){e=q;k=i}}if(k<0)break;d+=cs(l[k]++)}let m=b-d,w=true;while(w){w=false;for(let i=0;i<cnt;i++)if(l[i]>1)for(let j=0;j<cnt;j++)if(i!==j&&l[j]<(r[j]+1)*5&&cs(l[j])-cs(l[i]-1)<=m){let g=((1+fn(r[i],l[i]-1)/100)/(1+fn(r[i],l[i])/100))*((1+fn(r[j],l[j]+1)/100)/(1+fn(r[j],l[j])/100));if(g>1.0000001){m-=cs(l[j])-cs(l[i]-1);d+=cs(l[j])-cs(l[i]-1);l[i]--;l[j]++;w=true}}}return{l,d,m}}
-function calcM(){let raw=el('inCore').value;if(raw===''){el('outM').innerHTML='';return}let b=Math.floor(+raw)||0,r=[0,1,2,3,4].map(i=>+el('sel'+i).value),{l,d,m}=opt(b,r,5,vl),A=1,K=1,h='';for(let i=0;i<5;i++){let x=vl(r[i],l[i]);if(T[i])K*=1+x/100;else A*=1+x/100;h+=`<div class="i"><span>${N[i]}</span><span><b style="color:#fbd38d">Lv.${l[i]}</b> (+${fm(x,0)}%)</span></div>`}el('outM').innerHTML=`<div class="o"><b style="font-size:17px;color:#81e6d9">総合: ${fm(A*K,2)}x</b><div style="font-size:12px;color:#cbd5e0;margin:4px 0 6px">攻: ${fm(A,2)}x / クリ: ${fm(K,2)}x<br>消費: ${d} / 残り: ${m}</div>${h}</div>`}
-function calcR(){let x=Math.floor(+el('inRush').value);if(!x||x<0){el('outR').innerHTML='';return}let r=x,s=0,t=x,k=0,h='';while(true){let m=r+s,d=Math.floor(m/25),a=10*d,b=m%25;if(!a)break;k++;r=a;s=b;t+=r;h+=`${k}回目: +${r} (端数:${s})<br>`}el('outR').innerHTML=`<div class="o"><b style="font-size:17px;color:#81e6d9">総抽選回数: ${t}回</b><div style="font-size:12px;color:#cbd5e0;margin:4px 0 6px">追加: +${t-x}回 / 余り: ${(r+s)%25}回</div><hr style="border-color:#2d3748"><div style="font-size:13px">${h}</div></div>`}
-ldData();
+const $=id=>document.getElementById(id),vars={x:"2",n:"4",θ:"45"};
+const btns=[
+  ["xⁿ","^","s"],["!","!","s"],["∫","∫(0,3,x^2,x)","s"],["Σ","Σ(1,5,k,k)","s"],["π","π","s"],
+  ["∞","∞","s"],["θ","θ","s"],["i","i","s"],["a/b","/","s"],["%","%","o"],
+  ["7","7",""],["8","8",""],["9","9",""],["÷","/","o"],["AC","AC","ac"],
+  ["4","4",""],["5","5",""],["6","6",""],["×","*","o"],["⌫","BS",""],
+  ["1","1",""],["2","2",""],["3","3",""],["-","-","o"],["+/-","NEG",""],
+  ["0","0",""],[".",".",""],["(","(",""],[")",")",""],["+","+","o"]
+];
+$("keys").innerHTML=btns.map(([l,v,c])=>`<button class="${c}" onclick="cmd('${v}')">${l}</button>`).join("");
+function cmd(v){
+  const e=$("expr");
+  if(v==="AC"){e.value="";$("res").textContent="= 0";$("frac").textContent="";return;}
+  if(v==="BS"){e.value=e.value.slice(0,-1);return;}
+  if(v==="NEG"){const s=e.value.trim();e.value=s.startsWith("-(")&&s.endsWith(")")?s.slice(2,-1):s?`-(${s})`:"-";return;}
+  const p=e.selectionStart;e.value=e.value.slice(0,p)+v+e.value.slice(e.selectionEnd);e.focus();
+}
+function renderV(){
+  $("vlist").innerHTML=Object.entries(vars).map(([k,v])=>
+    `<span class="chip" onclick="cmd('${k}')"><b>${k}</b>=${v} <b style="color:#f87171" onclick="event.stopPropagation();delete vars['${k}'];renderV();calc()">×</b></span>`).join("");
+}
+function addV(){
+  const k=$("vn").value.trim(),v=$("vv").value.trim();
+  if(k&&v&&!"π∞i∫Σ".includes(k)){vars[k]=v;$("vn").value=$("vv").value="";renderV();calc();}
+}
+class C{
+  constructor(r,i=0){this.r=r;this.i=i}
+  add(o){return new C(this.r+o.r,this.i+o.i)}
+  sub(o){return new C(this.r-o.r,this.i-o.i)}
+  mul(o){return(!isFinite(this.r)||!isFinite(o.r))&&!this.i&&!o.i?new C(this.r*o.r):new C(this.r*o.r-this.i*o.i,this.r*o.i+this.i*o.r)}
+  div(o){const d=o.r*o.r+o.i*o.i;return!o.i&&!isFinite(o.r)&&isFinite(this.r)&&isFinite(this.i)?new C(0):!d?new C(this.r/0):new C((this.r*o.r+this.i*o.i)/d,(this.i*o.r-this.r*o.i)/d)}
+  pow(o){if(!this.i&&!o.i)return new C(Math.pow(this.r,o.r));const r=Math.hypot(this.r,this.i),t=Math.atan2(this.i,this.r),l=Math.log(r),m=Math.exp(o.r*l-o.i*t),a=o.r*t+o.i*l;return new C(m*Math.cos(a),m*Math.sin(a))}
+  str(){const f=x=>x===1/0?"∞":x===-1/0?"-∞":String(Math.round(x*1e10)/1e10||0),iv=Math.round(this.i*1e10)/1e10;if(!iv)return f(this.r);const ip=(Math.abs(iv)===1?"":f(Math.abs(iv)))+"i";return f(this.r)==="0"?(iv<0?"-":"")+ip:`${f(this.r)}${iv<0?"-":"+"}${ip}`}
+}
+function toFrac(x){if(!isFinite(x)||Number.isInteger(x))return"";for(let d=2;d<=1e3;d++){const n=Math.round(x*d);if(Math.abs(x-n/d)<1e-9)return`分数: ${n}/${d}`}return""}
+function ev(s,sc={},sn=new Set()){
+  const tk=[];
+  for(let i=0;i<s.length;){
+    const c=s[i];if(/\s/.test(c)){i++;continue}
+    if(/[0-9.]/.test(c)){let n="";while(/[0-9.]/.test(s[i]))n+=s[i++];tk.push({t:"n",v:+n})}
+    else if("+-*/^!%(),".includes(c))tk.push({t:"o",v:s[i++]});
+    else if(c==="∞"){tk.push({t:"inf"});i++}
+    else if(/[a-zA-Zα-ωΑ-Ωπ∫Σ_]/.test(c)){let id="∫Σπ".includes(c)?s[i++]:"";if(!id)while(s[i]&&/[a-zA-Z0-9α-ωΑ-Ω_]/.test(s[i]))id+=s[i++];tk.push({t:"id",v:id})}
+    else throw"文字エラー";
+  }
+  const tks=[];tk.forEach((a,j)=>{tks.push(a);const b=tk[j+1];if(b&&(a.t==="n"||a.t==="id"||a.t==="inf"||")!%".includes(a.v))&&(b.t==="n"||b.t==="id"||b.t==="inf"||b.v==="(")&&!(a.t==="id"&&"∫Σ".includes(a.v)&&b.v==="("))tks.push({t:"o",v:"*"})});
+  let p=0;const pk=()=>tks[p],nx=()=>tks[p++];
+  const ex=()=>{let l=tm();while(pk()&&"+-".includes(pk().v))l=nx().v==="+"?l.add(tm()):l.sub(tm());return l};
+  const tm=()=>{let l=pw();while(pk()&&"*/".includes(pk().v))l=nx().v==="*"?l.mul(pw()):l.div(pw());return l};
+  const pw=()=>{let b=un();if(pk()?.v==="^"){nx();return b.pow(pw())}return b};
+  const un=()=>pk()&&"+-".includes(pk().v)?(nx().v==="-"?new C(0).sub(un()):un()):ps();
+  const ps=()=>{let v=pr();while(pk()&&"!%".includes(pk().v)){if(nx().v==="%")v=v.div(new C(100));else{if(v.i||v.r<0||!Number.isInteger(v.r))throw"階乗エラー";let r=1;for(let k=2;k<=v.r;k++)r*=k;v=new C(r)}}return v};
+  const ag=()=>{nx();const a=[];let d=1,c=[];while(p<tks.length&&d){const t=nx();if(t.v==="(")d++;else if(t.v===")"&&!--d)break;if(t.v===","&&d===1){a.push(c);c=[]}else c.push(t)}a.push(c);return a.map(x=>x.map(y=>y.v??"∞").join(" "))};
+  const pr=()=>{const t=nx();if(!t)throw"式不完全";if(t.t==="n")return new C(t.v);if(t.t==="inf")return new C(1/0);if(t.v==="("){const v=ex();nx();return v}if(t.t==="id"){if(t.v==="π")return new C(Math.PI);if(t.v==="i")return new C(0,1);if(t.v==="Σ"){const[a,b,f,v]=ag();let u=new C(0);for(let k=Math.round(ev(a,sc,sn).r);k<=Math.round(ev(b,sc,sn).r);k++)u=u.add(ev(f,{...sc,[v]:new C(k)},sn));return u}if(t.v==="∫"){const[a,b,f,v]=ag(),x0=ev(a,sc,sn).r,x1=ev(b,sc,sn).r,h=(x1-x0)/200,fn=x=>ev(f,{...sc,[v]:new C(x)},sn);let u=fn(x0).add(fn(x1));for(let k=1;k<200;k++)u=u.add(fn(x0+k*h).mul(new C(k%2?4:2)));return u.mul(new C(h/3))}if(t.v in sc)return sc[t.v];if(t.v in vars&&!sn.has(t.v))return ev(vars[t.v],sc,new Set([...sn,t.v]));throw`未定義:${t.v}`}throw"構文エラー"};
+  return ex();
+}
+function calc(){try{const a=ev($("expr").value||"0");$("res").style.color="#4ade80";$("res").textContent="= "+a.str();$("frac").textContent=!a.i?toFrac(a.r):""}catch(e){$("res").style.color="#f87171";$("res").textContent="エラー:"+e;$("frac").textContent=""}}
+$("expr").onkeydown=e=>e.key==="Enter"&&calc();renderV();calc();
 </script>
+</body>
+</html>
