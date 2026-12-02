@@ -1,144 +1,43 @@
-*{box-sizing:border-box}
-body{margin:auto;padding:12px;max-width:420px;background:#121212;color:#eee;font-family:sans-serif;font-size:15px}
-button,input,select,textarea{background:#222;color:#fff;border:1px solid #444;padding:9px;border-radius:6px;font-size:16px}
-input,textarea{width:100%;margin:5px 0 10px}
-textarea{height:180px}
-.b{background:#1e1e1e;border:1px solid #333;border-radius:8px;padding:12px;margin:8px 0}
-.c,.r,.i{display:flex;justify-content:space-between;align-items:center}
-.c{cursor:pointer}.r{margin:6px 0}.r select{width:48%;padding:7px}
-.o{background:#182628;border:1px solid #2c7a7b;padding:11px;border-radius:8px;margin-top:8px}
-.i{border-top:1px solid #2d3748;padding:6px 0;font-size:14px}
-.h{display:none!important}
-.tk,.tabs{display:flex;gap:5px;margin-top:6px;overflow-x:auto}
-.tk button,.tab{flex:1;font-size:12px;padding:6px;white-space:nowrap}
-.act{background:#234e52;border-color:#38b2ac;color:#81e6d9;font-weight:bold}
-.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}
-.pad button{padding:9px 2px;font-size:15px}
-.op{background:#1f2d30;color:#81e6d9}.ac{background:#3b2020;color:#feb2b2}
-スラ伝計算ツール集
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スライム伝説 統合ツール</title>
+<style>
+*{box-sizing:border-box}body{font-family:sans-serif;background:#121212;color:#eee;padding:10px;max-width:480px;margin:auto}
+h2{margin:6px 0 8px;font-size:1.1em;border-left:4px solid #4caf50;padding-left:8px}
+button,input,select,textarea{background:#222;color:#fff;border:1px solid #444;border-radius:6px;padding:7px;font-size:14px}
+button{cursor:pointer;background:#2e7d32;border:none;font-weight:bold}.sub{background:#333;border:1px solid #555}
+.grid{display:grid;gap:6px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:#1e1e1e;padding:10px;border-radius:8px;margin-bottom:8px}.hide{display:none}
+.res{background:#182618;border:1px solid #4caf50;padding:8px;border-radius:6px;margin-top:8px;line-height:1.5;font-size:14px;word-break:break-all}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px}.row input,.row select{width:52%}
+#disp{width:100%;text-align:right;font-size:18px;margin-bottom:4px;background:#000}#ans{text-align:right;font-size:16px;color:#81c784;min-height:24px;margin-bottom:6px;word-break:break-all}
+.tag{display:inline-flex;align-items:center;background:#2a3b2a;border:1px solid #4caf50;border-radius:4px;padding:2px 6px;margin:2px;font-size:12px}.tag b{margin-left:6px;color:#ff8a80;cursor:pointer}
+</style></head><body>
 
-引継URL
-コード
-復元
+<div id="v-home"><h2>スライム伝説 統合ツール</h2>
+  <div class="grid g2"><button onclick="go('magic')">マジック理論値</button><button onclick="go('gear')">武具理論値</button><button onclick="go('crystal')">水晶突破 (426~)</button><button onclick="go('calc')">計算機 (拡張付)</button><button onclick="go('memo')" style="grid-column:span 2">メモ帳</button></div>
+  <div class="card" style="margin-top:10px"><textarea id="code-io" rows="2" style="width:100%" placeholder="引き継ぎコード出力 / 貼り付けて復元"></textarea><div class="grid g2" style="margin-top:6px"><button class="sub" onclick="expData()">発行＆コピー</button><button onclick="impData()">コード復元</button></div></div>
+</div>
 
-マジックアイテム理論値→
-神の武具理論値→
-計算機→
-水晶ラッシュ(426~)→
-メモ帳→
-←マジックアイテム
-A-Z
+<div id="v-magic" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>マジックアイテム理論値</h2>
+  <div class="card"><div class="row"><span>総核数 (A-Z可)</span><input id="m-core" value="1000" oninput="save()"></div><div id="m-inputs"></div><button style="width:100%" onclick="calcOpt('m')">理論値を計算</button><div id="m-res" class="res hide"></div></div>
+</div>
 
+<div id="v-gear" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>武具理論値</h2>
+  <div class="card"><div class="row"><span>総ハンマー数 (A-Z可)</span><input id="g-core" value="1000" oninput="save()"></div><div id="g-inputs"></div><button style="width:100%" onclick="calcOpt('g')">理論値を計算</button><div id="g-res" class="res hide"></div></div>
+</div>
 
-←神の武具
-A-Z
+<div id="v-crystal" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>水晶突破 (426個以降)</h2>
+  <div class="card"><div class="row"><span>426以降の所持水晶</span><input id="c-in" value="100" oninput="calcCry()"></div><div id="c-res" class="res"></div></div>
+</div>
 
+<div id="v-calc" class="hide">
+  <div class="row"><button class="sub" onclick="go('home')">← ホーム</button><div><button class="sub" id="btn-deg" onclick="toggleDeg()">RAD</button> <button class="sub" id="btn-fmt" onclick="toggleFmt()">表記: A-Z</button> <button class="sub" onclick="toggleExt()">拡張機能</button></div></div>
+  <div class="card"><input id="disp" placeholder="式を入力" oninput="save()"><div id="ans">0</div>
+    <div id="ext-panel" class="hide" style="margin-bottom:8px;border-bottom:1px solid #333;padding-bottom:8px"><div id="ext-btns" class="grid g5" style="margin-bottom:6px"></div><div class="row"><input id="v-name" placeholder="変数名" style="width:28%"><input id="v-val" placeholder="値 (例:10A)" style="width:48%"><button onclick="addVar()" style="width:22%">追加</button></div><div id="var-list"></div></div>
+    <div id="std-btns" class="grid g4"></div>
+  </div>
+</div>
 
-←計算機
-拡張:OFF
-A-Z
-
-
-= 0
-
-^
-e
-分数
-√
-log
-ln
-x=
-y=
-x
-y
-
-
-78
-9⌫
-AC
-45
-6×
-÷
-12
-3+
--
-0.
-%(
-)
-Ans
-改行
-A
-B
-I
-←水晶ラッシュ(426~)
-
-
-←メモ帳
-消去
-
-
-const el=i=>document.getElementById(i),
-go=p=>'pH,p0,p1,p2,p3,p4'.split(',').forEach(x=>el(x).classList.toggle('h',x!=p)),
-R='コモン,アンコモン,レア,エピック1,エピック2,エピック3,レジェ1,レジェ2,レジェ3,神話1,神話2,神話3,超越1,超越2,超越3'.split(','),
-B=[35,50,60,134,342,524,829,1283,1959,3132,4974,7865,15362,29914,58163],
-BS=[0,0,50,75,102,294,959,1788,3436,6437,11866,22877,43733,83165,195270,456745,1068344],
-N='帽子[攻],フラスコ[攻],ランタン[クリ],スクロール[クリ],スタッフ[攻]'.split(','),
-NS=['星','月'],T=[0,0,1,1,0],
-cs=L=>{let d=L-1,q=d/5|0;return 10+5*(5q(q+1)/2+(d-q5)(q+1))},
-vl=(r,l)=>Math.round(B[r]1.034219*(l-1)),
-vls=(r,l)=>Math.round(BS[r+2]1.04138*(l-1)),
-az=n=>{let s='';while(n>0)n--,s=String.fromCharCode(65+n%26)+s,n=n/26|0;return s},
-fm=(x,d)=>{if(!isFinite(x))return isNaN(x)?'エラー':'∞';
-if(!useAz)return(Math.abs(x)>=1e6||(x&&Math.abs(x)<1e-4))?x.toExponential(3):x.toLocaleString(void 0,{maximumFractionDigits:d});
-if(Math.abs(x)<1e3)return x.toLocaleString(void 0,{maximumFractionDigits:d});
-let sg=x<0?'-':'',ax=Math.abs(x),t=Math.log10(ax)/3|0,a=ax/1e3t;
-if(a>=999.995)t++,a/=1e3;return sg+a.toFixed(a<100?2:1).replace(/.?0+$/,'')+az(t)},
-enc=s=>'LOS:'+btoa(unescape(encodeURIComponent(s))),
-dec=v=>JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));
-let useAz=1,extOn=0,cSlots=[{n:'計算1',t:''},{n:'計算2',t:''},{n:'計算3',t:''}],cIdx=0,lastAns=0;
-function tgAz(){useAz=!useAz;document.querySelectorAll('.bAz').forEach(b=>b.textContent=useAz?'A-Z':'通常');calcM();calcS();evalCalc()}
-function tgExt(){extOn=!extOn;el('bExt').textContent=extOn?'拡張:ON':'拡張:OFF';el('extPad').classList.toggle('h',!extOn)}
-N.forEach((n,i)=>el('slBox').innerHTML+=<div class="r"><span>${n}</span><select id="sel${i}" onchange="svData();calcM()">${R.map((x,j)=>{x}).join('')}</select></div>);
-NS.forEach((n,i)=>el('slBox2').innerHTML+=<div class="r"><span>${n}</span><select id="sels${i}" onchange="svData();calcS()">${R.slice(2).map((x,j)=>{x}).join('')}</select></div>);
-function ldData(){let h=location.hash.slice(1);if(h.startsWith('LOS:'))try{localStorage.setItem('los_d',JSON.stringify(dec(h)));history.replaceState(null,'',location.pathname)}catch(e){}
-let d=JSON.parse(localStorage.getItem('los_d')||'{"r":[9,9,9,9,9],"s":[9,9],"m":""}');
-(d.r||[9,9,9,9,9]).forEach((v,i)=>el('sel'+i).value=v);
-(d.s||[9,9]).forEach((v,i)=>el('sels'+i).value=v);
-el('inMemo').value=d.m||'';el('mStat').textContent=el('inMemo').value.length+'文字';
-if(d.cs&&d.cs.length)cSlots=d.cs;cIdx=d.ci||0;renderTabs();el('inExpr').value=cSlots[cIdx].t||'';evalCalc()}
-function svData(){let d={r:[0,1,2,3,4].map(i=>+el('sel'+i).value),s:[0,1].map(i=>+el('sels'+i).value),m:el('inMemo').value,cs:cSlots,ci:cIdx};
-localStorage.setItem('los_d',JSON.stringify(d));el('mStat').textContent=d.m.length+'文字(保存)'}
-function cpTk(u){let c=enc(localStorage.getItem('los_d')||'{}'),t=u?location.origin+location.pathname+'#'+c:c;
-navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert('コピーしました')):prompt('コピー',t)}
-function impTk(){let v=(prompt('コードまたはURLを貼付')||'').trim(),i=v.indexOf('LOS:');if(i<0)return;
-try{localStorage.setItem('los_d',JSON.stringify(dec(v.slice(i))));ldData();calcM();calcS();alert('復元しました')}catch(e){alert('エラー')}}
-function renderTabs(){el('cTabs').innerHTML=cSlots.map((s,i)=><button class="tab ${i==cIdx?'act':''}" onclick="swTab(${i})">${s.n}</button>).join('')+<button class="tab" onclick="addTab()">+追加</button>+(cSlots.length>1?<button class="tab" style="color:#feb2b2" onclick="delTab()">削除</button>:'')}
-function swTab(i){cIdx=i;el('inExpr').value=cSlots[i].t||'';renderTabs();svData();evalCalc()}
-function addTab(){cSlots.push({n:'計算'+(cSlots.length+1),t:''});swTab(cSlots.length-1)}
-function delTab(){if(cSlots.length>1)cSlots.splice(cIdx,1),swTab(Math.max(0,cIdx-1))}
-function svCalc(){cSlots[cIdx].t=el('inExpr').value;svData();evalCalc()}
-function ins(s){let t=el('inExpr'),a=t.selectionStart||t.value.length,b=t.selectionEnd||t.value.length;
-t.value=t.value.slice(0,a)+s+t.value.slice(b);t.focus();let p=a+(s=='()/()'?1:s.length);t.setSelectionRange(p,p);svCalc()}
-function bkSp(){let t=el('inExpr'),a=t.selectionStart||t.value.length;if(a>0)t.value=t.value.slice(0,a-1)+t.value.slice(a),t.focus(),t.setSelectionRange(a-1,a-1),svCalc()}
-function clrExpr(){el('inExpr').value='';svCalc()}
-function uVal(n,u){let t=0;for(let i=0;i<u.length;i++)t=t*26+(u.charCodeAt(i)-64);return parseFloat(n)*1e3t}
-function ev1(ex,vs){let s=ex.replace(/\s+/g,'').replace(/×/g,'').replace(/÷/g,'/').replace(/√(/g,'Math.sqrt(').replace(/log(/g,'Math.log10(').replace(/ln(/g,'Math.log(').replace(/(\d+(?:.\d+)?)([A-Z]+)/g,(_,n,u)=>uVal(n,u)).replace(/(\d+(?:.\d+)?)%/g,'($1/100)').replace(/^/g,'**').replace(/\bAns\b/g,vs.Ans||0);
-for(let k in vs)if(k!='Ans')s=s.replace(new RegExp('\b'+k+'\b','g'),'('+vs[k]+')');
-return/[^0-9+-/().,eEMathsqrtlog10]/.test(s)?NaN:Function('return('+s+')')()}
-function evalCalc(){let raw=el('inExpr').value.trim();if(!raw)return el('outC').innerHTML='= 0';
-let vs={Ans:lastAns},res=NaN,vl=[];for(let ln of raw.split(/\n|;/)){ln=ln.trim();if(!ln)continue;let m=ln.match(/^([a-z])=(.+)$/);
-if(m)try{let v=ev1(m[2],vs);if(isFinite(v))vs[m[1]]=res=v,vl.push(m[1]+'='+fm(v,4))}catch(e){}
-else try{res=ev1(ln,vs);if(isFinite(res))vs.Ans=res}catch(e){res=NaN}}
-if(isFinite(res))lastAns=res;el('outC').innerHTML=<b style="font-size:18px;color:#81e6d9">= ${fm(res,4)}</b>+(vl.length?<div style="font-size:12px;color:#cbd5e0">${vl.join(' / ')}</div>:'')}
-function opt(b,r,c,fn){let l=Array(c).fill(1),d=0;for(;;){let k=-1,e=0;for(let i=0;i<c;i++)if(l[i]<(r[i]+1)5&&d+cs(l[i])<=b){let q=Math.log((1+fn(r[i],l[i]+1)/100)/(1+fn(r[i],l[i])/100))/cs(l[i]);if(q>e)e=q,k=i}if(k<0)break;d+=cs(l[k]++)}
-let m=b-d,w=1;while(w){w=0;for(let i=0;i<c;i++)if(l[i]>1)for(let j=0;j<c;j++)if(i-j&&l[j]<(r[j]+1)5&&cs(l[j])-cs(l[i]-1)<=m){let g=((1+fn(r[i],l[i]-1)/100)/(1+fn(r[i],l[i])/100))((1+fn(r[j],l[j]+1)/100)/(1+fn(r[j],l[j])/100));if(g>1.0000001)m-=cs(l[j])-cs(l[i]-1),d+=cs(l[j])-cs(l[i]-1),l[i]--,l[j]++,w=1}}return{l,d,m}}
-function calcM(){if(!el('inCore').value)return el('outM').innerHTML='';let b=+el('inCore').value|0,r=[0,1,2,3,4].map(i=>+el('sel'+i).value),{l,d,m}=opt(b,r,5,vl),A=1,K=1,h='';
-for(let i=0;i<5;i++){let x=vl(r[i],l[i]);T[i]?K=1+x/100:A*=1+x/100;h+=<div class="i"><span>${N[i]}</span><span><b style="color:#fbd38d">Lv.${l[i]}</b> (+${fm(x,0)}%)</span></div>}
-el('outM').innerHTML=<div class="o"><b style="color:#81e6d9">総合: ${fm(A*K,2)}x</b><div style="font-size:12px;color:#aaa">攻:${fm(A,2)}x / クリ:${fm(K,2)}x<br>消費:${d} / 残り:${m}</div>${h}</div>}
-function calcS(){if(!el('inHam').value)return el('outS').innerHTML='';let b=+el('inHam').value|0,r=[0,1].map(i=>+el('sels'+i).value),{l,d,m}=opt(b,r,2,vls),M=1,h='';
-for(let i=0;i<2;i++){let x=vls(r[i],l[i]);M*=1+x/100;h+=<div class="i"><span>${NS[i]}</span><span><b style="color:#fbd38d">Lv.${l[i]}</b> (+${fm(x,0)}%)</span></div>}
-el('outS').innerHTML=<div class="o"><b style="color:#81e6d9">総合: ${fm(M,2)}x</b><div style="font-size:12px;color:#aaa">消費:${d} / 残り:${m}</div>${h}</div>}
-function calcR(){let x=+el('inRush').value|0;if(x<=0)return el('outR').innerHTML='';let r=x,s=0,t=x,k=0,h='';
-for(;;){let m=r+s,d=m/25|0,a=10*d,b=m%25;if(!a)break;k++,r=a,s=b,t+=r,h+=${k}回目:+${r}(余${s})<br>}
-el('outR').innerHTML=<div class="o"><b style="color:#81e6d9">総回数: ${t}回</b><div style="font-size:12px;color:#aaa">追加:+${t-x} / 余り:${(r+s)%25}</div><hr style="border-color:#2d3748">${h}</div>}
-ldData();
+<div id="v-memo" class="hide"><button class="sub" onclick="go('home')">← ホーム</button><h2>メモ帳</h2><textarea id="memo-txt" rows="14" style="width:100%" placeholder="メモ（自動保存）" oninput="save()"></textarea></div>
+<script src="script.js"></script></body></html>
