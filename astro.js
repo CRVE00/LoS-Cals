@@ -113,7 +113,6 @@ const A_CONSTS=[
   {s:'ε',t:'comp',eff:'c_atk_sp',max:20,req:{rar:'エピック'}},
   {s:'ζ',t:'slime',eff:'promo_sp',max:10,req:{lv:50}}
 ]},
-
 {id:'gchicken',name:'偉大な鶏座',bonus:'オルニス装着時ニワトリATK+100%',stars:[
   {s:'α',t:'comp',eff:'c_own',max:100,req:{lv:100}},
   {s:'β',t:'comp',eff:'c_own',max:100,req:{lv:100}},
@@ -245,8 +244,6 @@ const setAllSt=v=>{A_CONSTS.forEach(c=>c.stars.forEach(st=>{aSt.stLv[c.id+'_'+st
 const setCSt=(cid,v)=>{const c=A_CONSTS.find(x=>x.id===cid);if(c)c.stars.forEach(st=>{aSt.stLv[cid+'_'+st.s]=v===999?st.max:v;});save();renderAstro();};
 const bulkSlime=(r,v)=>{A_SLIMES.forEach(([n,sr])=>{if(sr===r)aSt.sPr[n]=v;});save();renderAstro();};
 const bulkItem=(k,r,v)=>{(k==='sk'?A_SKILLS:A_COMPS).forEach(([n,sr])=>{if(sr===r)(k==='sk'?aSt.skLv:aSt.cpLv)[n]=v;});save();renderAstro();};
-
-
 function canFit(st,item){
   const rq=st.req;
   if(rq.nm&&item.nm!==rq.nm)return false;
@@ -291,12 +288,55 @@ function itemScore(st,item,compDone){
   }
   return v;
 }
+function solveMWM(slots,pool,compDone){
+  const n=slots.length,m=pool.length;
+  if(!n||!m)return{assign:{},score:0};
+  const S=0,T=n+m+1,N=T+1,INF=1e18;
+  let head=Array(N).fill(-1),to=[],cap=[],cost=[],nxt=[];
+  const addE=(u,v,c,w)=>{to.push(v);cap.push(c);cost.push(w);nxt.push(head[u]);head[u]=to.length-1;to.push(u);cap.push(0);cost.push(-w);nxt.push(head[v]);head[v]=to.length-1;};
+  for(let i=0;i<n;i++){
+    addE(S,i+1,1,0);
+    for(let j=0;j<m;j++){
+      if(canFit(slots[i],pool[j])){
+        const sc=itemScore(slots[i],pool[j],compDone);
+        if(sc>0)addE(i+1,n+1+j,1,-sc);
+      }
+    }
+  }
+  for(let j=0;j<m;j++)addE(n+1+j,T,1,0);
+  let totCost=0;
+  while(true){
+    let dist=Array(N).fill(INF),pe=Array(N).fill(-1),inQ=Array(N).fill(0),q=[S];
+    dist[S]=0;inQ[S]=1;
+    for(let qi=0;qi<q.length;qi++){
+      const u=q[qi];inQ[u]=0;
+      for(let e=head[u];e!==-1;e=nxt[e]){
+        if(cap[e]>0&&dist[u]+cost[e]<dist[to[e]]-1e-9){
+          dist[to[e]]=dist[u]+cost[e];pe[to[e]]=e;
+          if(!inQ[to[e]]){q.push(to[e]);inQ[to[e]]=1;}
+        }
+      }
+    }
+    if(dist[T]>=-1e-9)break;
+    totCost+=dist[T];
+    for(let v=T;v!==S;v=to[pe[v]^1]){cap[pe[v]]--;cap[pe[v]^1]++;}
+  }
+  let assign={};
+  for(let i=0;i<n;i++){
+    for(let e=head[i+1];e!==-1;e=nxt[e]){
+      if(to[e]>=n+1&&to[e]<=n+m&&cap[e]===0){
+        assign[slots[i].cid+'_'+slots[i].s]=pool[to[e]-n-1].nm;
+      }
+    }
+  }
+  return{assign,score:-totCost};
+}
 async function runAstroOpt(){
   initADef();
   const pBox=$('a-prog'),pTxt=$('a-ptxt'),pFill=$('a-pfill'),rBox=$('a-res');
   pBox.classList.remove('hide');rBox.classList.add('hide');
-  const updP=p=>{pTxt.textContent=`最適配置を探索中... ${Math.round(p)}%`;pFill.style.width=Math.round(p)+'%';};
-  updP(5);await new Promise(r=>setTimeout(r,30));
+  const updP=p=>{pTxt.textContent=`実数値最大化の最適配置を探索中... ${Math.round(p)}%`;pFill.style.width=Math.round(p)+'%';};
+  updP(2);await new Promise(r=>setTimeout(r,30));
 
   const slPool=A_SLIMES.filter(([n])=>(aSt.sPr[n]??-1)>=0).map(([n,r])=>({nm:n,rar:r,typ:aSt.sTyp[n]||'森',pr:aSt.sPr[n],lv:100+(aSt.sPr[n]*20),tags:[]}));
   const skPool=A_SKILLS.filter(([n])=>(aSt.skLv[n]||0)>0).map(([n,r])=>({nm:n,rar:r,lv:aSt.skLv[n],tags:[]}));
@@ -315,26 +355,53 @@ async function runAstroOpt(){
 
   if(!slots.length){pBox.classList.add('hide');rBox.classList.remove('hide');rBox.innerHTML='解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。';return;}
 
+  const slSlots=slots.filter(s=>s.t==='slime'),skSlots=slots.filter(s=>s.t==='skill'),cpSlots=slots.filter(s=>s.t==='comp');
+  const mSl=solveMWM(slSlots,slPool,compDone);updP(15);await new Promise(r=>setTimeout(r,20));
+  const mSk=solveMWM(skSlots,skPool,compDone);updP(30);await new Promise(r=>setTimeout(r,20));
+  const mCp=solveMWM(cpSlots,cpPool,compDone);
+
+  let bestAssign={...mSl.assign,...mSk.assign,...mCp.assign};
+  let bestTotal=mSl.score+mSk.score+mCp.score;
+
   const getPool=t=>t==='slime'?slPool:t==='skill'?skPool:cpPool;
   slots.forEach(s=>{s.cands=getPool(s.t).filter(it=>canFit(s,it));});
-  slots.sort((a,b)=>a.cands.length-b.cands.length||(b.val-a.val));
 
-  let bestAssign={},bestTotal=-1;
-  const ITERS=600;
-  for(let it=0;it<ITERS;it++){
-    if(it%40===0){updP(10+(it/ITERS)*85);await new Promise(r=>setTimeout(r,0));}
-    let used={slime:new Set(),skill:new Set(),comp:new Set()},cur={},tot=0;
-    const order=it===0?slots:[...slots].sort((a,b)=>a.cands.length-b.cands.length+(Math.random()-.5)*2.5);
-    for(const s of order){
-      let avail=s.cands.filter(c=>!used[s.t].has(c.nm));
-      if(!avail.length)continue;
-      avail.sort((a,b)=>itemScore(s,b,compDone)-itemScore(s,a,compDone));
-      const pick=it===0?avail[0]:avail[Math.min(avail.length-1,Math.floor(Math.random()*Math.min(3,avail.length)))];
-      used[s.t].add(pick.nm);
-      cur[s.cid+'_'+s.s]=pick.nm;
-      tot+=itemScore(s,pick,compDone);
+  const t0=Date.now(),DURATION=10000;
+  let curAssign={...bestAssign},curTotal=bestTotal;
+  while(Date.now()-t0<DURATION){
+    const elapsed=Date.now()-t0;
+    updP(30+(elapsed/DURATION)*68);
+    await new Promise(r=>setTimeout(r,40));
+    for(let step=0;step<400;step++){
+      const s=slots[Math.floor(Math.random()*slots.length)];
+      if(!s.cands.length)continue;
+      const k=s.cid+'_'+s.s,oldNm=curAssign[k];
+      const pick=Math.random()<0.15?null:s.cands[Math.floor(Math.random()*s.cands.length)];
+      const newNm=pick?pick.nm:undefined;
+      if(newNm===oldNm)continue;
+      let conflictK=null;
+      if(newNm){for(const o of slots){if(o.t===s.t&&curAssign[o.cid+'_'+o.s]===newNm){conflictK=o.cid+'_'+o.s;break;}}}
+      const oldS1=oldNm?itemScore(s,s.cands.find(x=>x.nm===oldNm),compDone):0;
+      const newS1=pick?itemScore(s,pick,compDone):0;
+      let diff=newS1-oldS1;
+      if(conflictK){
+        const os=slots.find(x=>x.cid+'_'+x.s===conflictK);
+        const oldIt=os.cands.find(x=>x.nm===newNm);
+        diff-=itemScore(os,oldIt,compDone);
+        if(oldNm&&canFit(os,s.cands.find(x=>x.nm===oldNm)))diff+=itemScore(os,s.cands.find(x=>x.nm===oldNm),compDone);
+      }
+      const temp=Math.max(1,bestTotal*0.001*(1-elapsed/DURATION));
+      if(diff>0||Math.random()<Math.exp(diff/temp)){
+        if(conflictK){
+          const os=slots.find(x=>x.cid+'_'+x.s===conflictK);
+          if(oldNm&&canFit(os,s.cands.find(x=>x.nm===oldNm)))curAssign[conflictK]=oldNm;
+          else delete curAssign[conflictK];
+        }
+        if(newNm)curAssign[k]=newNm;else delete curAssign[k];
+        curTotal+=diff;
+        if(curTotal>bestTotal){bestTotal=curTotal;bestAssign={...curAssign};}
+      }
     }
-    if(tot>bestTotal){bestTotal=tot;bestAssign=cur;}
   }
 
   updP(100);await new Promise(r=>setTimeout(r,60));
@@ -348,7 +415,7 @@ async function runAstroOpt(){
     out+=`<div style="margin-top:8px;border-top:1px solid #353;padding-top:6px"><b>${c.name}</b> ${compDone[c.id]?'<span style="color:#ffd54f;font-size:11px">[完成]</span>':''}<br>`;
     active.forEach(st=>{
       const k=c.id+'_'+st.s,nm=bestAssign[k];
-      out+=`<div style="font-size:12px;margin:2px 0">・<b>${st.s}</b> (Lv.${aSt.stLv[k]} / ${EFF_LBL[st.eff]}): ${nm?`<b style="color:#fff">${nm}</b>`:'<span style="color:#ff8a80">条件一致なし</span>'}<\/div>`;
+      out+=`<div style="font-size:12px;margin:2px 0">・<b>${st.s}</b> (Lv.${aSt.stLv[k]} / ${EFF_LBL[st.eff]}): ${nm?`<b style="color:#fff">${nm}</b>`:'<span style="color:#ff8a80">条件一致なし / 空欄最適</span>'}<\/div>`;
     });
     out+=`<\/div>`;
   });
