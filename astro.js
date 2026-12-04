@@ -339,16 +339,16 @@ async function runAstroOpt(){
   pBox.classList.add('hide');rBox.classList.remove('hide');
 
   const actConsts=Object.keys(compDone).map(id=>A_CONSTS.find(c=>c.id===id));
-  let out=`<div><b>有効な星座完成ボーナス (${actConsts.length}個):</b><br><span style="font-size:12px;color:#81c784">${actConsts.length?actConsts.map(c=>`・${c.name}: ${c.bonus}`).join('<br>'):'なし'}</span></div>`;
+  let out=`<div><b>有効な星座完成ボーナス (${actConsts.length}個):</b><br><span style="font-size:12px;color:#81c784">${actConsts.length?actConsts.map(c=>`・${c.name}: ${c.bonus}`).join('<br>'):'なし'}</span><\/div>`;
   A_CONSTS.forEach(c=>{
     const active=c.stars.filter(st=>(aSt.stLv[c.id+'_'+st.s]||0)>0);
     if(!active.length)return;
     out+=`<div style="margin-top:8px;border-top:1px solid #353;padding-top:6px"><b>${c.name}</b> ${compDone[c.id]?'<span style="color:#ffd54f;font-size:11px">[完成]</span>':''}<br>`;
     active.forEach(st=>{
       const k=c.id+'_'+st.s,nm=bestAssign[k];
-      out+=`<div style="font-size:12px;margin:2px 0">・<b>${st.s}</b> (Lv.${aSt.stLv[k]} / ${EFF_LBL[st.eff]}): ${nm?`<b style="color:#fff">${nm}</b>`:'<span style="color:#ff8a80">条件一致なし</span>'}</div>`;
+      out+=`<div style="font-size:12px;margin:2px 0">・<b>${st.s}</b> (Lv.${aSt.stLv[k]} / ${EFF_LBL[st.eff]}): ${nm?`<b style="color:#fff">${nm}</b>`:'<span style="color:#ff8a80">条件一致なし</span>'}<\/div>`;
     });
-    out+=`</div>`;
+    out+=`<\/div>`;
   });
   rBox.innerHTML=out;
 }
