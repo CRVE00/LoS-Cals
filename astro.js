@@ -288,55 +288,55 @@ function itemScore(st,item,compDone){
   }
   return v;
 }
-function solveMWM(slots,pool,compDone){
+function solveHungarian(slots,pool,compDone){
   const n=slots.length,m=pool.length;
-  if(!n||!m)return{assign:{},score:0};
-  const S=0,T=n+m+1,N=T+1,INF=1e18;
-  let head=Array(N).fill(-1),to=[],cap=[],cost=[],nxt=[];
-  const addE=(u,v,c,w)=>{to.push(v);cap.push(c);cost.push(w);nxt.push(head[u]);head[u]=to.length-1;to.push(u);cap.push(0);cost.push(-w);nxt.push(head[v]);head[v]=to.length-1;};
+  if(!n||!m)return{};
+  const sz=Math.max(n,m);
+  const w=Array.from({length:sz},()=>new Float64Array(sz));
   for(let i=0;i<n;i++){
-    addE(S,i+1,1,0);
     for(let j=0;j<m;j++){
       if(canFit(slots[i],pool[j])){
         const sc=itemScore(slots[i],pool[j],compDone);
-        if(sc>0)addE(i+1,n+1+j,1,-sc);
+        if(sc>0)w[i][j]=sc;
       }
     }
   }
-  for(let j=0;j<m;j++)addE(n+1+j,T,1,0);
-  let totCost=0;
-  while(true){
-    let dist=Array(N).fill(INF),pe=Array(N).fill(-1),inQ=Array(N).fill(0),q=[S];
-    dist[S]=0;inQ[S]=1;
-    for(let qi=0;qi<q.length;qi++){
-      const u=q[qi];inQ[u]=0;
-      for(let e=head[u];e!==-1;e=nxt[e]){
-        if(cap[e]>0&&dist[u]+cost[e]<dist[to[e]]-1e-9){
-          dist[to[e]]=dist[u]+cost[e];pe[to[e]]=e;
-          if(!inQ[to[e]]){q.push(to[e]);inQ[to[e]]=1;}
+  const u=new Float64Array(sz+1),v=new Float64Array(sz+1),p=new Int32Array(sz+1),way=new Int32Array(sz+1);
+  for(let i=1;i<=sz;i++){
+    p[0]=i;let j0=0;
+    const minv=new Float64Array(sz+1).fill(1e18),used=new Uint8Array(sz+1);
+    do{
+      used[j0]=1;const i0=p[j0];let delta=1e18,j1=0;
+      for(let j=1;j<=sz;j++){
+        if(!used[j]){
+          const cur=-w[i0-1][j-1]-u[i0]-v[j];
+          if(cur<minv[j]){minv[j]=cur;way[j]=j0;}
+          if(minv[j]<delta){delta=minv[j];j1=j;}
         }
       }
-    }
-    if(dist[T]>=-1e-9)break;
-    totCost+=dist[T];
-    for(let v=T;v!==S;v=to[pe[v]^1]){cap[pe[v]]--;cap[pe[v]^1]++;}
-  }
-  let assign={};
-  for(let i=0;i<n;i++){
-    for(let e=head[i+1];e!==-1;e=nxt[e]){
-      if(to[e]>=n+1&&to[e]<=n+m&&cap[e]===0){
-        assign[slots[i].cid+'_'+slots[i].s]=pool[to[e]-n-1].nm;
+      for(let j=0;j<=sz;j++){
+        if(used[j]){u[p[j]]+=delta;v[j]-=delta;}
+        else minv[j]-=delta;
       }
+      j0=j1;
+    }while(p[j0]!==0);
+    do{const j1=way[j0];p[j0]=p[j1];j0=j1;}while(j0);
+  }
+  const assign={};
+  for(let j=1;j<=sz;j++){
+    const i=p[j];
+    if(i>=1&&i<=n&&j>=1&&j<=m&&w[i-1][j-1]>0){
+      assign[slots[i-1].cid+'_'+slots[i-1].s]=pool[j-1].nm;
     }
   }
-  return{assign,score:-totCost};
+  return assign;
 }
 async function runAstroOpt(){
   initADef();
   const pBox=$('a-prog'),pTxt=$('a-ptxt'),pFill=$('a-pfill'),rBox=$('a-res');
   pBox.classList.remove('hide');rBox.classList.add('hide');
-  const updP=p=>{pTxt.textContent=`実数値最大化の最適配置を探索中... ${Math.round(p)}%`;pFill.style.width=Math.round(p)+'%';};
-  updP(2);await new Promise(r=>setTimeout(r,30));
+  const updP=p=>{pTxt.textContent=`最適配置を計算中... ${Math.round(p)}%`;pFill.style.width=Math.round(p)+'%';};
+  updP(15);await new Promise(r=>setTimeout(r,20));
 
   const slPool=A_SLIMES.filter(([n])=>(aSt.sPr[n]??-1)>=0).map(([n,r])=>({nm:n,rar:r,typ:aSt.sTyp[n]||'森',pr:aSt.sPr[n],lv:100+(aSt.sPr[n]*20),tags:[]}));
   const skPool=A_SKILLS.filter(([n])=>(aSt.skLv[n]||0)>0).map(([n,r])=>({nm:n,rar:r,lv:aSt.skLv[n],tags:[]}));
@@ -355,56 +355,11 @@ async function runAstroOpt(){
 
   if(!slots.length){pBox.classList.add('hide');rBox.classList.remove('hide');rBox.innerHTML='解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。';return;}
 
-  const slSlots=slots.filter(s=>s.t==='slime'),skSlots=slots.filter(s=>s.t==='skill'),cpSlots=slots.filter(s=>s.t==='comp');
-  const mSl=solveMWM(slSlots,slPool,compDone);updP(15);await new Promise(r=>setTimeout(r,20));
-  const mSk=solveMWM(skSlots,skPool,compDone);updP(30);await new Promise(r=>setTimeout(r,20));
-  const mCp=solveMWM(cpSlots,cpPool,compDone);
+  const aSl=solveHungarian(slots.filter(s=>s.t==='slime'),slPool,compDone);updP(45);await new Promise(r=>setTimeout(r,15));
+  const aSk=solveHungarian(slots.filter(s=>s.t==='skill'),skPool,compDone);updP(75);await new Promise(r=>setTimeout(r,15));
+  const aCp=solveHungarian(slots.filter(s=>s.t==='comp'),cpPool,compDone);updP(100);await new Promise(r=>setTimeout(r,30));
 
-  let bestAssign={...mSl.assign,...mSk.assign,...mCp.assign};
-  let bestTotal=mSl.score+mSk.score+mCp.score;
-
-  const getPool=t=>t==='slime'?slPool:t==='skill'?skPool:cpPool;
-  slots.forEach(s=>{s.cands=getPool(s.t).filter(it=>canFit(s,it));});
-
-  const t0=Date.now(),DURATION=10000;
-  let curAssign={...bestAssign},curTotal=bestTotal;
-  while(Date.now()-t0<DURATION){
-    const elapsed=Date.now()-t0;
-    updP(30+(elapsed/DURATION)*68);
-    await new Promise(r=>setTimeout(r,40));
-    for(let step=0;step<400;step++){
-      const s=slots[Math.floor(Math.random()*slots.length)];
-      if(!s.cands.length)continue;
-      const k=s.cid+'_'+s.s,oldNm=curAssign[k];
-      const pick=Math.random()<0.15?null:s.cands[Math.floor(Math.random()*s.cands.length)];
-      const newNm=pick?pick.nm:undefined;
-      if(newNm===oldNm)continue;
-      let conflictK=null;
-      if(newNm){for(const o of slots){if(o.t===s.t&&curAssign[o.cid+'_'+o.s]===newNm){conflictK=o.cid+'_'+o.s;break;}}}
-      const oldS1=oldNm?itemScore(s,s.cands.find(x=>x.nm===oldNm),compDone):0;
-      const newS1=pick?itemScore(s,pick,compDone):0;
-      let diff=newS1-oldS1;
-      if(conflictK){
-        const os=slots.find(x=>x.cid+'_'+x.s===conflictK);
-        const oldIt=os.cands.find(x=>x.nm===newNm);
-        diff-=itemScore(os,oldIt,compDone);
-        if(oldNm&&canFit(os,s.cands.find(x=>x.nm===oldNm)))diff+=itemScore(os,s.cands.find(x=>x.nm===oldNm),compDone);
-      }
-      const temp=Math.max(1,bestTotal*0.001*(1-elapsed/DURATION));
-      if(diff>0||Math.random()<Math.exp(diff/temp)){
-        if(conflictK){
-          const os=slots.find(x=>x.cid+'_'+x.s===conflictK);
-          if(oldNm&&canFit(os,s.cands.find(x=>x.nm===oldNm)))curAssign[conflictK]=oldNm;
-          else delete curAssign[conflictK];
-        }
-        if(newNm)curAssign[k]=newNm;else delete curAssign[k];
-        curTotal+=diff;
-        if(curTotal>bestTotal){bestTotal=curTotal;bestAssign={...curAssign};}
-      }
-    }
-  }
-
-  updP(100);await new Promise(r=>setTimeout(r,60));
+  const bestAssign={...aSl,...aSk,...aCp};
   pBox.classList.add('hide');rBox.classList.remove('hide');
 
   const actConsts=Object.keys(compDone).map(id=>A_CONSTS.find(c=>c.id===id));
