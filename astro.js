@@ -140,7 +140,7 @@ const A_CONSTS=[
   {s:'β',t:'slime',eff:'basic',max:100,req:{typ:'空'}},
   {s:'γ',t:'slime',eff:'promo',max:50,req:{typ:'森'}},
   {s:'δ',t:'slime',eff:'promo',max:50,req:{typ:'魔王城'}},
-  {s:'ε',t:'comp',eff:'c_own',max:100,req:{lv:50}},
+  {s:'ε',t:'comp',eff:'c_own',max:100,req:{tag:'コウモリ',lv:50}},
   {s:'ζ',t:'slime',eff:'basic',max:100,req:{typ:'空'}},
   {s:'η',t:'slime',eff:'basic_sp',max:10,req:{typ:'魔王城'}}
 ]},
@@ -201,8 +201,8 @@ const getCompAtk=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=[
 const getSkillDmg=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=[70,120,260,650,2000,6600,55000,110000][ri];return base*(1+0.1*(lv-1));};
 const getPromoEff=(rar,pr)=>{if(pr<=0)return 0;if(rar==='SSS')return 50*pr;const step={A:25,S:30,SS:35}[rar]||35;return step*pr;};
 
-let aTab=0,aSt={axis:'thunder',main:'ゼウス',eqS:['雷','黒雲','バードアタック','憤怒','輝く彗星','鬼火'],eqC:['スノウ','クロッチ','バーディーの兄貴','ボギー','ゲルド'],sPr:{},sTyp:{},skLv:{},cpLv:{},stLv:{},subTab:'slime'};
-const initADef=()=>{A_SLIMES.forEach(([n,r,t,f])=>{if(aSt.sPr[n]===undefined)aSt.sPr[n]=-1;if(!aSt.sTyp[n])aSt.sTyp[n]=t;});A_SKILLS.forEach(([n])=>{if(aSt.skLv[n]===undefined)aSt.skLv[n]=0;});A_COMPS.forEach(([n])=>{if(aSt.cpLv[n]===undefined)aSt.cpLv[n]=0;});A_CONSTS.forEach(c=>c.stars.forEach(st=>{const k=c.id+'_'+st.s;if(aSt.stLv[k]===undefined)aSt.stLv[k]=0;}));};
+let aTab=0,aSt={axis:'thunder',main:'ゼウス',birdMask:1,frogCeladon:1,eqS:['雷','黒雲','バードアタック','憤怒','輝く彗星','鬼火'],eqC:['スノウ','クロッチ','バーディーの兄貴','ボギー','ゲルド'],sPr:{},sTyp:{},skLv:{},cpLv:{},stLv:{},subTab:'slime'};
+const initADef=()=>{if(aSt.birdMask===undefined)aSt.birdMask=1;if(aSt.frogCeladon===undefined)aSt.frogCeladon=1;A_SLIMES.forEach(([n,r,t,f])=>{if(aSt.sPr[n]===undefined)aSt.sPr[n]=-1;if(!aSt.sTyp[n])aSt.sTyp[n]=t;});A_SKILLS.forEach(([n])=>{if(aSt.skLv[n]===undefined)aSt.skLv[n]=0;});A_COMPS.forEach(([n])=>{if(aSt.cpLv[n]===undefined)aSt.cpLv[n]=0;});A_CONSTS.forEach(c=>c.stars.forEach(st=>{const k=c.id+'_'+st.s;if(aSt.stLv[k]===undefined)aSt.stLv[k]=0;}));};
 window.getAstroSt=()=>aSt;window.setAstroSt=s=>{if(s){aSt={...aSt,...s};initADef();}};
 function setATab(t){aTab=t;for(let i=0;i<4;i++)$('atab-'+i).classList.toggle('act',i===t);renderAstro();}
 function initAstro(){initADef();renderAstro();}
@@ -215,7 +215,9 @@ function renderAstro(){
       <option value="spirit" ${aSt.axis==='spirit'?'selected':''}>悪霊編成 (スキルメイン火力)</option>
       <option value="goblin" ${aSt.axis==='goblin'?'selected':''}>ゴブリン編成 (スキル＆仲間両方)</option>
     </select></div>
-    <div class="row"><span>メインスライム</span><select onchange="aSt.main=this.value;save()">${A_SLIMES.map(([n,r])=>`<option value="${n}" ${aSt.main===n?'selected':''}>[${r}] ${n}</option>`).join('')}</select></div></div>
+    <div class="row"><span>メインスライム</span><select onchange="aSt.main=this.value;save()">${A_SLIMES.map(([n,r])=>`<option value="${n}" ${aSt.main===n?'selected':''}>[${r}] ${n}</option>`).join('')}</select></div>
+    <div class="row"><span>遺物「鳥の仮面」</span><select onchange="aSt.birdMask=+this.value;save()"><option value="1" ${aSt.birdMask?'selected':''}>あり</option><option value="0" ${!aSt.birdMask?'selected':''}>なし</option></select></div>
+    <div class="row"><span>宝物「カエルの青磁」</span><select onchange="aSt.frogCeladon=+this.value;save()"><option value="1" ${aSt.frogCeladon?'selected':''}>あり</option><option value="0" ${!aSt.frogCeladon?'selected':''}>なし</option></select></div></div>
     <div class="card"><b style="font-size:13px">装備スキル (6枠)</b><div class="grid g2" style="margin-top:6px">${[0,1,2,3,4,5].map(i=>`<select onchange="aSt.eqS[${i}]=this.value;save()"><option value="">なし</option>${A_SKILLS.map(([n,r])=>`<option value="${n}" ${aSt.eqS[i]===n?'selected':''}>[${r[0]}] ${n}</option>`).join('')}</select>`).join('')}</div></div>
     <div class="card"><b style="font-size:13px">装備仲間 (5枠)</b><div class="grid g2" style="margin-top:6px">${[0,1,2,3,4].map(i=>`<select onchange="aSt.eqC[${i}]=this.value;save()"><option value="">なし</option>${A_COMPS.map(([n,r])=>`<option value="${n}" ${aSt.eqC[i]===n?'selected':''}>[${r[0]}] ${n}</option>`).join('')}</select>`).join('')}</div></div>`;
   }else if(aTab===1){
@@ -253,7 +255,7 @@ function canFit(st,item){
   if(rq.lv&&item.lv<rq.lv)return false;
   return true;
 }
-function itemScore(st,item,compDone){
+function itemScore(st,item,compDone,eqBirds){
   const v=starVal(st.eff,st.lv),ax=aSt.axis;
   const isSk=(ax==='thunder'||ax==='spirit'),isBd=(ax==='bird'),isGb=(ax==='goblin');
   const isEqS=aSt.eqS.includes(item.nm),isEqC=aSt.eqC.includes(item.nm),isMain=aSt.main===item.nm;
@@ -272,11 +274,15 @@ function itemScore(st,item,compDone){
     const om=getOwnMult(item.rar,item.lv),ri=RAR_IDX[item.rar];
     if(st.eff.startsWith('tag_')){
       const tg=st.eff.slice(4);
-      let syn=isEqC?80000:5000;
-      if(tg==='ネコ'&&compDone.gcat)syn+=60000;
-      if(tg==='鳥類'&&compDone.bbird)syn+=(isBd?120000:60000);
-      if(tg==='カエル'&&compDone.rainy)syn+=40000;
-      return syn+om*(ri>=6?2000:5);
+      if(!isEqC||item.tags.includes(tg))return 0.001;
+      if(tg==='ネコ')return compDone.gcat?9e8:5e8;
+      if(tg==='カエル')return (aSt.frogCeladon||(compDone.rainy&&aSt.eqS.includes('黒雲')))?6e8:1e7;
+      if(tg==='鳥類'){
+        if(aSt.birdMask&&eqBirds===3)return 7e8;
+        if(compDone.bbird)return isBd?2e8:5e7;
+        return 0.001;
+      }
+      return 0.001;
     }
     if(st.eff.startsWith('c_own')){
       let catB=(compDone.lovecat&&item.tags.includes('ネコ'))?(1+Math.max(0,(aSt.sPr['ラブニャン']||0)*20+100)/100):1;
@@ -288,7 +294,7 @@ function itemScore(st,item,compDone){
   }
   return v;
 }
-function solveHungarian(slots,pool,compDone){
+function solveHungarian(slots,pool,compDone,eqBirds){
   const n=slots.length,m=pool.length;
   if(!n||!m)return{};
   const sz=Math.max(n,m);
@@ -296,7 +302,7 @@ function solveHungarian(slots,pool,compDone){
   for(let i=0;i<n;i++){
     for(let j=0;j<m;j++){
       if(canFit(slots[i],pool[j])){
-        const sc=itemScore(slots[i],pool[j],compDone);
+        const sc=itemScore(slots[i],pool[j],compDone,eqBirds);
         if(sc>0)w[i][j]=sc;
       }
     }
@@ -342,6 +348,8 @@ async function runAstroOpt(){
   const skPool=A_SKILLS.filter(([n])=>(aSt.skLv[n]||0)>0).map(([n,r])=>({nm:n,rar:r,lv:aSt.skLv[n],tags:[]}));
   const cpPool=A_COMPS.filter(([n])=>(aSt.cpLv[n]||0)>0).map(([n,r,tg])=>({nm:n,rar:r,lv:aSt.cpLv[n],tags:[...tg]}));
 
+  const eqBirds=aSt.eqC.filter(nm=>{const c=A_COMPS.find(x=>x[0]===nm);return c&&c[2].includes('鳥類');}).length;
+
   let slots=[],compDone={};
   A_CONSTS.forEach(c=>{
     let allOn=true;
@@ -355,9 +363,9 @@ async function runAstroOpt(){
 
   if(!slots.length){pBox.classList.add('hide');rBox.classList.remove('hide');rBox.innerHTML='解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。';return;}
 
-  const aSl=solveHungarian(slots.filter(s=>s.t==='slime'),slPool,compDone);updP(45);await new Promise(r=>setTimeout(r,15));
-  const aSk=solveHungarian(slots.filter(s=>s.t==='skill'),skPool,compDone);updP(75);await new Promise(r=>setTimeout(r,15));
-  const aCp=solveHungarian(slots.filter(s=>s.t==='comp'),cpPool,compDone);updP(100);await new Promise(r=>setTimeout(r,30));
+  const aSl=solveHungarian(slots.filter(s=>s.t==='slime'),slPool,compDone,eqBirds);updP(45);await new Promise(r=>setTimeout(r,15));
+  const aSk=solveHungarian(slots.filter(s=>s.t==='skill'),skPool,compDone,eqBirds);updP(75);await new Promise(r=>setTimeout(r,15));
+  const aCp=solveHungarian(slots.filter(s=>s.t==='comp'),cpPool,compDone,eqBirds);updP(100);await new Promise(r=>setTimeout(r,30));
 
   const bestAssign={...aSl,...aSk,...aCp};
   pBox.classList.add('hide');rBox.classList.remove('hide');
