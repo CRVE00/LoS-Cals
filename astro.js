@@ -112,8 +112,9 @@ const A_CONSTS=[
   {s:'δ',t:'skill',eff:'cd_sp',max:20,req:{rar:'レジェンダリー'}},
   {s:'ε',t:'comp',eff:'c_atk_sp',max:20,req:{rar:'エピック'}},
   {s:'ζ',t:'slime',eff:'promo_sp',max:10,req:{lv:50}}
-]},
-
+]}
+];
+A_CONSTS.push(
 {id:'gchicken',name:'偉大な鶏座',bonus:'オルニス装着時ニワトリATK+100%',stars:[
   {s:'α',t:'comp',eff:'c_own',max:100,req:{lv:100}},
   {s:'β',t:'comp',eff:'c_own',max:100,req:{lv:100}},
@@ -161,7 +162,7 @@ const A_CONSTS=[
   {s:'α',t:'slime',eff:'promo',max:50,req:{typ:'魔王城',lv:200}},
   {s:'β',t:'slime',eff:'promo',max:50,req:{typ:'森',lv:200}},
   {s:'γ',t:'slime',eff:'promo',max:50,req:{typ:'空',lv:200}},
-  {s:'δ',t:'slime',eff:'promo_sp',max:10,req:{typ:'村',lv:200}}
+  {s:'δ',t:'slime',eff:'promo',max:50,req:{typ:'村',lv:200}}
 ]},
 {id:'sparkle',name:'煌めく力座',bonus:'古代スキル所持効果+20%',stars:[
   {s:'α',t:'skill',eff:'s_dir',max:100,req:{rar:'古代'}},
@@ -188,7 +189,7 @@ const A_CONSTS=[
   {s:'ζ',t:'slime',eff:'promo_h',max:100,req:{rar:'A',lv:300}},
   {s:'η',t:'slime',eff:'promo_h',max:100,req:{rar:'A',lv:300}}
 ]}
-];
+);
 const starVal=(eff,lv)=>{if(lv<=0)return 0;const l=lv-1;return({
   basic:50+4.505*l, basic_sp:50+50*l, uniq:50+.505*l, s_own:10+2.899*l, s_own_sp:10+15*l, s_own_h:10+3.02*l,
   s_dir:10+9.899*l, c_own:10+4.899*l, c_own_sp:10+25*l, c_own_s:10+1.796*l, c_own_h:10+2.02*l,
@@ -203,10 +204,10 @@ const getSkillDmg=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=
 const getPromoEff=(rar,pr)=>{if(pr<=0)return 0;if(rar==='SSS')return 50*pr;const step={A:25,S:30,SS:35}[rar]||35;return step*pr;};
 
 const A_I18N={
-  ja:{tabs:['①編成・軸','②星座・星Lv','③所持育成','④最適計算'],note:'',axis:'ビルド軸',axes:['鳥編成 (仲間メイン火力)','雷編成 (スキルメイン火力)','悪霊編成 (スキルメイン火力)','ゴブリン編成 (スキル＆仲間両方)'],main:'メインスライム',bmask:'遺物「鳥の仮面」',fcel:'宝物「カエルの青磁」',yes:'あり',no:'なし',eqS:'装備スキル (6枠)',eqC:'装備仲間 (5枠)',none:'なし',stHelp:'※Lv.0＝未所持。全星座を一括設定：',all0:'全てLv.0',all1:'全てLv.1',allM:'全てMAX',req:'条件',maxLv:'最大Lv.',subs:['スライム(昇級)','スキル(Lv)','仲間(Lv)'],bulkSl:'等級別 一括昇級設定：',bulkLv:'等級別 一括Lv設定 (0=未所持)：',unowned:'未所持',promo:'昇級',run:'最適振り分けを計算する',prog:'最適配置を計算中...',noStar:'解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。',compBonus:'有効な星座完成ボーナス',compTag:'[完成]',empty:'条件一致なし / 空欄最適',rar:['コモン','アンコモン','レア','エピック','レジェンダリー','神話','超越','古代'],typ:{森:'森',村:'村',空:'空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'ニワトリ',ネコ:'ネコ',コウモリ:'コウモリ',ワシ:'ワシ',ゴブリン:'ゴブリン',カタツムリ:'カタツムリ',虫:'虫',カエル:'カエル',魚:'魚',オーク:'オーク',怪物魚:'怪物魚'}},
-  en:{tabs:['①Setup','②Constellation','③Owned','④Optimize'],note:'* Machine translated (super rough!)',axis:'Build Axis',axes:['Bird Build (Comp DMG)','Lightning Build (Skill DMG)','Evil Spirit Build (Skill DMG)','Goblin Build (Hybrid)'],main:'Main Slime',bmask:'Relic: Bird Mask',fcel:'Treasure: Frog Celadon',yes:'Yes',no:'No',eqS:'Equipped Skills (6)',eqC:'Equipped Comps (5)',none:'None',stHelp:'* Lv.0 = Unowned. Bulk set all stars:',all0:'All Lv.0',all1:'All Lv.1',allM:'All MAX',req:'Req',maxLv:'Max Lv.',subs:['Slimes','Skills','Comps'],bulkSl:'Bulk Promotion by Rank:',bulkLv:'Bulk Lv by Rank (0=Unowned):',unowned:'Unowned',promo:'Promo ',run:'Calculate Optimal Astro',prog:'Calculating...',noStar:'No unlocked stars (Lv.1+). Set levels in ②Constellation.',compBonus:'Active Constellation Bonuses',compTag:'[Done]',empty:'No match / Best Empty',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Exotic','Ancient'],typ:{森:'Forest',村:'Village',空:'Sky',魔王城:'Demon Castle'},tag:{鳥類:'Bird',ニワトリ:'Chicken',ネコ:'Cat',コウモリ:'Bat',ワシ:'Eagle',ゴブリン:'Goblin',カタツムリ:'Snail',虫:'Insect',カエル:'Frog',魚:'Fish',オーク:'Orc',怪物魚:'Monster Fish'}},
-  zh:{tabs:['①編隊・核心','②星座・星級','③持有育成','④最佳計算'],note:'※日文以外的翻譯非常隨便（機器翻譯）',axis:'流派核心',axes:['鳥類流 (夥伴主力)','閃電流 (技能主力)','惡靈流 (技能主力)','哥布林流 (雙修)'],main:'主戰史萊姆',bmask:'遺物「鳥面具」',fcel:'寶物「青瓷蛙」',yes:'有',no:'無',eqS:'裝備技能 (6格)',eqC:'裝備夥伴 (5格)',none:'無',stHelp:'※Lv.0＝未持有。全星座一括設定：',all0:'全部Lv.0',all1:'全部Lv.1',allM:'全部MAX',req:'條件',maxLv:'最大Lv.',subs:['史萊姆(晉升)','技能(Lv)','夥伴(Lv)'],bulkSl:'依等級一括設定晉升：',bulkLv:'依等級一括設定Lv (0=未持有)：',unowned:'未持有',promo:'晉升',run:'計算最佳分配',prog:'計算最佳配置中...',noStar:'沒有已解鎖的星星（Lv.1以上）。請在「②星座・星級」輸入等級。',compBonus:'生效的星座完成加成',compTag:'[完成]',empty:'無符合條件 / 留空最佳',rar:['普通','高級','稀有','史詩','傳說','神話','超越','古代'],typ:{森:'森林',村:'村莊',空:'天空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'雞',ネコ:'貓',コウモリ:'蝙蝠',ワシ:'老鷹',ゴブリン:'哥布林',カタツムリ:'蝸牛',虫:'蟲',カエル:'青蛙',魚:'魚',オーク:'獸人',怪物魚:'怪物魚'}},
-  ko:{tabs:['①편성・축','②별자리・성Lv','③보유육성','④최적계산'],note:'※일본어 외 번역은 엉성합니다 (기계 번역)',axis:'빌드 축',axes:['새 편성 (동료 메인)','번개 편성 (스킬 메인)','악령 편성 (스킬 메인)','고블린 편성 (스킬&동료)'],main:'메인 슬라임',bmask:'유물 「새의 가면」',fcel:'보물 「개구리 청자」',yes:'있음',no:'없음',eqS:'장착 스킬 (6칸)',eqC:'장착 동료 (5칸)',none:'없음',stHelp:'※Lv.0＝미보유. 전체 별자리 일괄 설정:',all0:'모두 Lv.0',all1:'모두 Lv.1',allM:'모두 MAX',req:'조건',maxLv:'최대Lv.',subs:['슬라임(승급)','스킬(Lv)','동료(Lv)'],bulkSl:'등급별 일괄 승급 설정:',bulkLv:'등급별 일괄 Lv 설정 (0=미보유):',unowned:'미보유',promo:'승급',run:'최적 분배 계산하기',prog:'최적 배치 탐색 중...',noStar:'해금된 별(Lv.1 이상)이 없습니다. 「②별자리・성Lv」에서 레벨을 입력하세요.',compBonus:'활성화된 별자리 완성 보너스',compTag:'[완성]',empty:'조건 일치 없음 / 빈칸 최적',rar:['일반','고급','희귀','영웅','전설','신화','초월','고대'],typ:{森:'숲',村:'마을',空:'하늘',魔王城:'마왕성'},tag:{鳥類:'조류',ニワトリ:'닭',ネコ:'고양이',コウモリ:'박쥐',ワシ:'독수리',ゴブリン:'고블린',カタツムリ:'달팽이',虫:'벌레',カエル:'개구리',魚:'물고기',オーク:'오크',怪物魚:'괴물 물고기'}}
+  ja:{tabs:['①編成・軸','②星座・星Lv','③所持育成','④最適計算'],note:'',axis:'ビルド軸',axes:['鳥編成 (エッグスロー＆鳥火力)','雷編成 (スキルメイン火力)','悪霊編成 (スキルメイン火力)','ゴブリン編成 (固有スキル＆仲間火力)'],main:'メインスライム',bmask:'遺物「鳥の仮面」',fcel:'宝物「カエルの青磁」',yes:'あり',no:'なし',eqS:'装備スキル (6枠)',eqC:'装備仲間 (5枠)',none:'なし',stHelp:'※Lv.0＝未所持。全星座を一括設定：',all0:'全てLv.0',all1:'全てLv.1',allM:'全てMAX',req:'条件',maxLv:'最大Lv.',subs:['スライム(昇級)','スキル(Lv)','仲間(Lv)'],bulkSl:'等級別 一括昇級設定：',bulkLv:'等級別 一括Lv設定 (0=未所持)：',unowned:'未所持',promo:'昇級',run:'最適振り分けを計算する',prog:'最適配置を計算中...',noStar:'解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。',compBonus:'有効な星座完成ボーナス',compTag:'[完成]',empty:'条件一致なし / 空欄最適',rar:['コモン','アンコモン','レア','エピック','レジェンダリー','神話','超越','古代'],typ:{森:'森',村:'村',空:'空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'ニワトリ',ネコ:'ネコ',コウモリ:'コウモリ',ワシ:'ワシ',ゴブリン:'ゴブリン',カタツムリ:'カタツムリ',虫:'虫',カエル:'カエル',魚:'魚',オーク:'オーク',怪物魚:'怪物魚'}},
+  en:{tabs:['①Setup','②Constellation','③Owned','④Optimize'],note:'* Machine translated (super rough!)',axis:'Build Axis',axes:['Bird Build (Egg Throw & Bird)','Lightning Build (Skill DMG)','Evil Spirit Build (Skill DMG)','Goblin Build (Unique & Comp)'],main:'Main Slime',bmask:'Relic: Bird Mask',fcel:'Treasure: Frog Celadon',yes:'Yes',no:'No',eqS:'Equipped Skills (6)',eqC:'Equipped Comps (5)',none:'None',stHelp:'* Lv.0 = Unowned. Bulk set all stars:',all0:'All Lv.0',all1:'All Lv.1',allM:'All MAX',req:'Req',maxLv:'Max Lv.',subs:['Slimes','Skills','Comps'],bulkSl:'Bulk Promotion by Rank:',bulkLv:'Bulk Lv by Rank (0=Unowned):',unowned:'Unowned',promo:'Promo ',run:'Calculate Optimal Astro',prog:'Calculating...',noStar:'No unlocked stars (Lv.1+). Set levels in ②Constellation.',compBonus:'Active Constellation Bonuses',compTag:'[Done]',empty:'No match / Best Empty',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Exotic','Ancient'],typ:{森:'Forest',村:'Village',空:'Sky',魔王城:'Demon Castle'},tag:{鳥類:'Bird',ニワトリ:'Chicken',ネコ:'Cat',コウモリ:'Bat',ワシ:'Eagle',ゴブリン:'Goblin',カタツムリ:'Snail',虫:'Insect',カエル:'Frog',魚:'Fish',オーク:'Orc',怪物魚:'Monster Fish'}},
+  zh:{tabs:['①編隊・核心','②星座・星級','③持有育成','④最佳計算'],note:'※日文以外的翻譯非常隨便（機器翻譯）',axis:'流派核心',axes:['鳥類流 (擲蛋＆鳥火力)','閃電流 (技能主力)','惡靈流 (技能主力)','哥布林流 (固有技能＆夥伴)'],main:'主戰史萊姆',bmask:'遺物「鳥面具」',fcel:'寶物「青瓷蛙」',yes:'有',no:'無',eqS:'裝備技能 (6格)',eqC:'裝備夥伴 (5格)',none:'無',stHelp:'※Lv.0＝未持有。全星座一括設定：',all0:'全部Lv.0',all1:'全部Lv.1',allM:'全部MAX',req:'條件',maxLv:'最大Lv.',subs:['史萊姆(晉升)','技能(Lv)','夥伴(Lv)'],bulkSl:'依等級一括設定晉升：',bulkLv:'依等級一括設定Lv (0=未持有)：',unowned:'未持有',promo:'晉升',run:'計算最佳分配',prog:'計算最佳配置中...',noStar:'沒有已解鎖的星星（Lv.1以上）。請在「②星座・星級」輸入等級。',compBonus:'生效的星座完成加成',compTag:'[完成]',empty:'無符合條件 / 留空最佳',rar:['普通','高級','稀有','史詩','傳說','神話','超越','古代'],typ:{森:'森林',村:'村莊',空:'天空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'雞',ネコ:'貓',コウモリ:'蝙蝠',ワシ:'老鷹',ゴブリン:'哥布林',カタツムリ:'蝸牛',虫:'蟲',カエル:'青蛙',魚:'魚',オーク:'獸人',怪物魚:'怪物魚'}},
+  ko:{tabs:['①편성・축','②별자리・성Lv','③보유육성','④최적계산'],note:'※일본어 외 번역은 엉성합니다 (기계 번역)',axis:'빌드 축',axes:['새 편성 (달걀던지기&새 화력)','번개 편성 (스킬 메인)','악령 편성 (스킬 메인)','고블린 편성 (고유스킬&동료)'],main:'메인 슬라임',bmask:'유물 「새의 가면」',fcel:'보물 「개구리 청자」',yes:'있음',no:'없음',eqS:'장착 스킬 (6칸)',eqC:'장착 동료 (5칸)',none:'없음',stHelp:'※Lv.0＝미보유. 전체 별자리 일괄 설정:',all0:'모두 Lv.0',all1:'모두 Lv.1',allM:'모두 MAX',req:'조건',maxLv:'최대Lv.',subs:['슬라임(승급)','스킬(Lv)','동료(Lv)'],bulkSl:'등급별 일괄 승급 설정:',bulkLv:'등급별 일괄 Lv 설정 (0=미보유):',unowned:'미보유',promo:'승급',run:'최적 분배 계산하기',prog:'최적 배치 탐색 중...',noStar:'해금된 별(Lv.1 이상)이 없습니다. 「②별자리・성Lv」에서 레벨을 입력하세요.',compBonus:'활성화된 별자리 완성 보너스',compTag:'[완성]',empty:'조건 일치 없음 / 빈칸 최적',rar:['일반','고급','희귀','영웅','전설','신화','초월','고대'],typ:{森:'숲',村:'마을',空:'하늘',魔王城:'마왕성'},tag:{鳥類:'조류',ニワトリ:'닭',ネコ:'고양이',コウモリ:'박쥐',ワシ:'독수리',ゴブリン:'고블린',カタツムリ:'달팽이',虫:'벌레',カエル:'개구리',魚:'물고기',オーク:'오크',怪物魚:'괴물 물고기'}}
 };
 const AT=k=>(A_I18N[lang]||A_I18N.ja)[k];
 const trRar=r=>AT('rar')[A_RAR.indexOf(r)]||r,trTyp=t=>AT('typ')[t]||t,trTag=g=>AT('tag')[g]||g;
@@ -216,6 +217,7 @@ const EFF_TR={
   ko:{basic:'기본 데미지',basic_sp:'기본 데미지',uniq:'고유 스킬 데미지',s_own:'스킬 보유 효과',s_own_sp:'스킬 보유 효과',s_own_h:'스킬 보유 효과',s_dir:'직접 스킬 데미지',c_own:'동료 보유 효과',c_own_sp:'동료 보유 효과',c_own_s:'동료 보유 효과',c_own_h:'동료 보유 효과',c_atk:'동료 공격력',c_atk_sp:'동료 공격력',c_atk_h:'동료 공격력',pick:'곡괭이 속도',cd:'스킬 쿨타임 감소',cd_sp:'스킬 쿨타임 감소',promo_s:'슬라임 승급 효과',promo:'슬라임 승급 효과',promo_sp:'슬라임 승급 효과',promo_h:'슬라임 승급 효과',tag_鳥類:'조류 태그 추가',tag_ネコ:'고양이 태그 추가',tag_カエル:'개구리 태그 추가'}
 };
 const trEff=e=>(EFF_TR[lang]&&EFF_TR[lang][e])||EFF_LBL[e];
+
 window.updateAstroLang=()=>{const ts=AT('tabs');for(let i=0;i<4;i++)if($('atab-'+i))$('atab-'+i).textContent=ts[i];if(!$('v-astro').classList.contains('hide'))renderAstro();};
 let aTab=0,aSt={axis:'thunder',main:'ゼウス',birdMask:1,frogCeladon:1,eqS:['雷','黒雲','バードアタック','憤怒','輝く彗星','鬼火'],eqC:['スノウ','クロッチ','バーディーの兄貴','ボギー','ゲルド'],sPr:{},sTyp:{},skLv:{},cpLv:{},stLv:{},subTab:'slime'};
 const initADef=()=>{if(aSt.birdMask===undefined)aSt.birdMask=1;if(aSt.frogCeladon===undefined)aSt.frogCeladon=1;A_SLIMES.forEach(([n,r,t,f])=>{if(aSt.sPr[n]===undefined)aSt.sPr[n]=-1;if(!aSt.sTyp[n])aSt.sTyp[n]=t;});A_SKILLS.forEach(([n])=>{if(aSt.skLv[n]===undefined)aSt.skLv[n]=0;});A_COMPS.forEach(([n])=>{if(aSt.cpLv[n]===undefined)aSt.cpLv[n]=0;});A_CONSTS.forEach(c=>c.stars.forEach(st=>{const k=c.id+'_'+st.s;if(aSt.stLv[k]===undefined)aSt.stLv[k]=0;}));};
@@ -259,6 +261,7 @@ const setAllSt=v=>{A_CONSTS.forEach(c=>c.stars.forEach(st=>{aSt.stLv[c.id+'_'+st
 const setCSt=(cid,v)=>{const c=A_CONSTS.find(x=>x.id===cid);if(c)c.stars.forEach(st=>{aSt.stLv[cid+'_'+st.s]=v===999?st.max:v;});save();renderAstro();};
 const bulkSlime=(r,v)=>{A_SLIMES.forEach(([n,sr])=>{if(sr===r)aSt.sPr[n]=v;});save();renderAstro();};
 const bulkItem=(k,r,v)=>{(k==='sk'?A_SKILLS:A_COMPS).forEach(([n,sr])=>{if(sr===r)(k==='sk'?aSt.skLv:aSt.cpLv)[n]=v;});save();renderAstro();};
+
 function canFit(st,item){
   const rq=st.req;
   if(rq.nm&&item.nm!==rq.nm)return false;
@@ -268,19 +271,38 @@ function canFit(st,item){
   if(rq.lv&&item.lv<rq.lv)return false;
   return true;
 }
-function itemScore(st,item,compDone,eqBirds){
+function itemScore(st,item,compDone,eqBirds,bestMainUniq){
   const v=starVal(st.eff,st.lv),ax=aSt.axis;
-  const isSk=(ax==='thunder'||ax==='spirit'),isBd=(ax==='bird'),isGb=(ax==='goblin');
+  const isTh=(ax==='thunder'),isSp=(ax==='spirit'),isSk=(isTh||isSp),isBd=(ax==='bird'),isGb=(ax==='goblin');
   const isEqS=aSt.eqS.includes(item.nm),isEqC=aSt.eqC.includes(item.nm),isMain=aSt.main===item.nm;
   if(st.t==='slime'){
-    if(st.eff.startsWith('promo'))return getPromoEff(item.rar,item.pr)*(1+v/100)*1000+(isMain?500:0);
-    return (isMain?10000:50)*v*(isGb?1.2:0.5);
+    if(isGb&&isMain){
+      if(item.rar==='SSS'&&st.cid==='jelly'&&st.s==='α')return 1e12;
+      if(st.eff==='uniq'&&v>=bestMainUniq)return 8e11+v*1e6;
+    }
+    if(st.eff.startsWith('promo'))return getPromoEff(item.rar,item.pr)*v*20000+(isMain?5000:0);
+    if(st.eff==='uniq')return (isMain?(isGb?5e9:2e7):100)*v;
+    return (isMain?1e6:200)*v;
   }
   if(st.t==='skill'){
     const om=getOwnMult(item.rar,item.lv),ri=RAR_IDX[item.rar];
-    if(st.eff.startsWith('s_own'))return (ri>=6?om*8000:om*12)*(v/100)*(isSk?3.0:isGb?2.2:1.5);
-    if(st.eff.startsWith('cd'))return (isEqS?5000:10)*v*(isSk?2.5:isGb?1.8:1.0);
-    if(st.eff==='s_dir')return (isEqS?getSkillDmg(item.rar,item.lv)*0.5:10)*v*(isSk?2.8:isGb?2.0:0.5);
+    const isEgg=item.nm==='エッグスロー',isCoreSk=(isTh&&item.nm==='雷')||(isSp&&item.nm==='悪霊召喚');
+    if(st.eff.startsWith('s_own')){
+      let sc=(ri>=6?om*15000:om*30)*(v/100)*(isSk?3.0:2.2);
+      if(isBd&&isEgg)sc+=5e8*v;
+      if(isCoreSk)sc+=6e8*v;
+      return sc;
+    }
+    if(st.eff==='s_dir'){
+      if(isBd&&isEgg)return 8e8*v;
+      if(isCoreSk)return 9e8*v;
+      return (isEqS?getSkillDmg(item.rar,item.lv)*0.5:10)*v*(isSk?2.5:0.4);
+    }
+    if(st.eff.startsWith('cd')){
+      if(isSk)return 0.01*v;
+      if(isBd&&isEgg)return 3e8*v;
+      return (isEqS?5000:10)*v*0.8;
+    }
     return v*10;
   }
   if(st.t==='comp'){
@@ -288,10 +310,10 @@ function itemScore(st,item,compDone,eqBirds){
     if(st.eff.startsWith('tag_')){
       const tg=st.eff.slice(4);
       if(!isEqC||item.tags.includes(tg))return 0.001;
-      if(tg==='ネコ')return compDone.gcat?9e8:5e8;
+      if(tg==='ネコ')return isGb?9e10:(compDone.gcat?9e8:5e8);
       if(tg==='カエル')return (aSt.frogCeladon||(compDone.rainy&&aSt.eqS.includes('黒雲')))?6e8:1e7;
       if(tg==='鳥類'){
-        if(aSt.birdMask&&eqBirds===3)return 7e8;
+        if(isBd&&aSt.birdMask&&eqBirds===3)return 9e10;
         if(compDone.bbird)return isBd?2e8:5e7;
         return 0.001;
       }
@@ -299,15 +321,19 @@ function itemScore(st,item,compDone,eqBirds){
     }
     if(st.eff.startsWith('c_own')){
       let catB=(compDone.lovecat&&item.tags.includes('ネコ'))?(1+Math.max(0,(aSt.sPr['ラブニャン']||0)*20+100)/100):1;
-      return (ri>=6?om*9000:om*15)*catB*(v/100)*(isSk?3.2:isGb?2.4:2.0);
+      return (ri>=6?om*16000:om*35)*catB*(v/100)*(isSk?3.0:2.4);
     }
     if(st.eff.startsWith('c_atk')){
-      return (isEqC?getCompAtk(item.rar,item.lv)*2:10)*(v/100)*(isBd?4.0:isGb?2.2:0.1);
+      if(!isEqC)return 10*(v/100);
+      const atkVal=getCompAtk(item.rar,item.lv);
+      if(isBd)return item.tags.includes('鳥類')?atkVal*v*50000:atkVal*v*200;
+      if(isGb)return atkVal*v*40000;
+      return atkVal*v*20;
     }
   }
   return v;
 }
-function solveHungarian(slots,pool,compDone,eqBirds){
+function solveHungarian(slots,pool,compDone,eqBirds,bestMainUniq){
   const n=slots.length,m=pool.length;
   if(!n||!m)return{};
   const sz=Math.max(n,m);
@@ -315,7 +341,7 @@ function solveHungarian(slots,pool,compDone,eqBirds){
   for(let i=0;i<n;i++){
     for(let j=0;j<m;j++){
       if(canFit(slots[i],pool[j])){
-        const sc=itemScore(slots[i],pool[j],compDone,eqBirds);
+        const sc=itemScore(slots[i],pool[j],compDone,eqBirds,bestMainUniq);
         if(sc>0)w[i][j]=sc;
       }
     }
@@ -376,24 +402,30 @@ async function runAstroOpt(){
 
   if(!slots.length){pBox.classList.add('hide');rBox.classList.remove('hide');rBox.innerHTML=AT('noStar');return;}
 
-  const aSl=solveHungarian(slots.filter(s=>s.t==='slime'),slPool,compDone,eqBirds);updP(45);await new Promise(r=>setTimeout(r,15));
-  const aSk=solveHungarian(slots.filter(s=>s.t==='skill'),skPool,compDone,eqBirds);updP(75);await new Promise(r=>setTimeout(r,15));
-  const aCp=solveHungarian(slots.filter(s=>s.t==='comp'),cpPool,compDone,eqBirds);updP(100);await new Promise(r=>setTimeout(r,30));
+  const mainSlime=slPool.find(s=>s.nm===aSt.main);
+  let bestMainUniq=0;
+  if(mainSlime){
+    slots.filter(s=>s.t==='slime'&&s.eff==='uniq'&&canFit(s,mainSlime)).forEach(s=>{if(s.val>bestMainUniq)bestMainUniq=s.val;});
+  }
+
+  const aSl=solveHungarian(slots.filter(s=>s.t==='slime'),slPool,compDone,eqBirds,bestMainUniq);updP(45);await new Promise(r=>setTimeout(r,15));
+  const aSk=solveHungarian(slots.filter(s=>s.t==='skill'),skPool,compDone,eqBirds,bestMainUniq);updP(75);await new Promise(r=>setTimeout(r,15));
+  const aCp=solveHungarian(slots.filter(s=>s.t==='comp'),cpPool,compDone,eqBirds,bestMainUniq);updP(100);await new Promise(r=>setTimeout(r,30));
 
   const bestAssign={...aSl,...aSk,...aCp};
   pBox.classList.add('hide');rBox.classList.remove('hide');
 
   const actConsts=Object.keys(compDone).map(id=>A_CONSTS.find(c=>c.id===id));
-  let out=`<div><b>${AT('compBonus')} (${actConsts.length}):</b><br><span style="font-size:12px;color:#81c784">${actConsts.length?actConsts.map(c=>`・${c.name}: ${c.bonus}`).join('<br>'):AT('none')}</span><\/div>`;
+  let out=`<div><b>${AT('compBonus')} (${actConsts.length}):</b><br><span style="font-size:12px;color:#81c784">${actConsts.length?actConsts.map(c=>`・${c.name}: ${c.bonus}`).join('<br>'):AT('none')}</span></div>`;
   A_CONSTS.forEach(c=>{
     const active=c.stars.filter(st=>(aSt.stLv[c.id+'_'+st.s]||0)>0);
     if(!active.length)return;
     out+=`<div style="margin-top:8px;border-top:1px solid #353;padding-top:6px"><b>${c.name}</b> ${compDone[c.id]?`<span style="color:#ffd54f;font-size:11px">${AT('compTag')}</span>`:''}<br>`;
     active.forEach(st=>{
       const k=c.id+'_'+st.s,nm=bestAssign[k];
-      out+=`<div style="font-size:12px;margin:2px 0">・<b>${st.s}</b> (Lv.${aSt.stLv[k]} / ${trEff(st.eff)}): ${nm?`<b style="color:#fff">${nm}</b>`:`<span style="color:#ff8a80">${AT('empty')}</span>`}<\/div>`;
+      out+=`<div style="font-size:12px;margin:2px 0">・<b>${st.s}</b> (Lv.${aSt.stLv[k]} / ${trEff(st.eff)}): ${nm?`<b style="color:#fff">${nm}</b>`:`<span style="color:#ff8a80">${AT('empty')}</span>`}</div>`;
     });
-    out+=`<\/div>`;
+    out+=`</div>`;
   });
   rBox.innerHTML=out;
 }
