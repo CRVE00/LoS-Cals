@@ -113,6 +113,7 @@ const A_CONSTS=[
   {s:'ε',t:'comp',eff:'c_atk_sp',max:20,req:{rar:'エピック'}},
   {s:'ζ',t:'slime',eff:'promo_sp',max:10,req:{lv:50}}
 ]},
+
 {id:'gchicken',name:'偉大な鶏座',bonus:'オルニス装着時ニワトリATK+100%',stars:[
   {s:'α',t:'comp',eff:'c_own',max:100,req:{lv:100}},
   {s:'β',t:'comp',eff:'c_own',max:100,req:{lv:100}},
@@ -201,45 +202,57 @@ const getCompAtk=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=[
 const getSkillDmg=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=[70,120,260,650,2000,6600,55000,110000][ri];return base*(1+0.1*(lv-1));};
 const getPromoEff=(rar,pr)=>{if(pr<=0)return 0;if(rar==='SSS')return 50*pr;const step={A:25,S:30,SS:35}[rar]||35;return step*pr;};
 
+const A_I18N={
+  ja:{tabs:['①編成・軸','②星座・星Lv','③所持育成','④最適計算'],note:'',axis:'ビルド軸',axes:['鳥編成 (仲間メイン火力)','雷編成 (スキルメイン火力)','悪霊編成 (スキルメイン火力)','ゴブリン編成 (スキル＆仲間両方)'],main:'メインスライム',bmask:'遺物「鳥の仮面」',fcel:'宝物「カエルの青磁」',yes:'あり',no:'なし',eqS:'装備スキル (6枠)',eqC:'装備仲間 (5枠)',none:'なし',stHelp:'※Lv.0＝未所持。全星座を一括設定：',all0:'全てLv.0',all1:'全てLv.1',allM:'全てMAX',req:'条件',maxLv:'最大Lv.',subs:['スライム(昇級)','スキル(Lv)','仲間(Lv)'],bulkSl:'等級別 一括昇級設定：',bulkLv:'等級別 一括Lv設定 (0=未所持)：',unowned:'未所持',promo:'昇級',run:'最適振り分けを計算する',prog:'最適配置を計算中...',noStar:'解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。',compBonus:'有効な星座完成ボーナス',compTag:'[完成]',empty:'条件一致なし / 空欄最適',rar:['コモン','アンコモン','レア','エピック','レジェンダリー','神話','超越','古代'],typ:{森:'森',村:'村',空:'空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'ニワトリ',ネコ:'ネコ',コウモリ:'コウモリ',ワシ:'ワシ',ゴブリン:'ゴブリン',カタツムリ:'カタツムリ',虫:'虫',カエル:'カエル',魚:'魚',オーク:'オーク',怪物魚:'怪物魚'}},
+  en:{tabs:['①Setup','②Constellation','③Owned','④Optimize'],note:'* Machine translated (super rough!)',axis:'Build Axis',axes:['Bird Build (Comp DMG)','Lightning Build (Skill DMG)','Evil Spirit Build (Skill DMG)','Goblin Build (Hybrid)'],main:'Main Slime',bmask:'Relic: Bird Mask',fcel:'Treasure: Frog Celadon',yes:'Yes',no:'No',eqS:'Equipped Skills (6)',eqC:'Equipped Comps (5)',none:'None',stHelp:'* Lv.0 = Unowned. Bulk set all stars:',all0:'All Lv.0',all1:'All Lv.1',allM:'All MAX',req:'Req',maxLv:'Max Lv.',subs:['Slimes','Skills','Comps'],bulkSl:'Bulk Promotion by Rank:',bulkLv:'Bulk Lv by Rank (0=Unowned):',unowned:'Unowned',promo:'Promo ',run:'Calculate Optimal Astro',prog:'Calculating...',noStar:'No unlocked stars (Lv.1+). Set levels in ②Constellation.',compBonus:'Active Constellation Bonuses',compTag:'[Done]',empty:'No match / Best Empty',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Exotic','Ancient'],typ:{森:'Forest',村:'Village',空:'Sky',魔王城:'Demon Castle'},tag:{鳥類:'Bird',ニワトリ:'Chicken',ネコ:'Cat',コウモリ:'Bat',ワシ:'Eagle',ゴブリン:'Goblin',カタツムリ:'Snail',虫:'Insect',カエル:'Frog',魚:'Fish',オーク:'Orc',怪物魚:'Monster Fish'}},
+  zh:{tabs:['①編隊・核心','②星座・星級','③持有育成','④最佳計算'],note:'※日文以外的翻譯非常隨便（機器翻譯）',axis:'流派核心',axes:['鳥類流 (夥伴主力)','閃電流 (技能主力)','惡靈流 (技能主力)','哥布林流 (雙修)'],main:'主戰史萊姆',bmask:'遺物「鳥面具」',fcel:'寶物「青瓷蛙」',yes:'有',no:'無',eqS:'裝備技能 (6格)',eqC:'裝備夥伴 (5格)',none:'無',stHelp:'※Lv.0＝未持有。全星座一括設定：',all0:'全部Lv.0',all1:'全部Lv.1',allM:'全部MAX',req:'條件',maxLv:'最大Lv.',subs:['史萊姆(晉升)','技能(Lv)','夥伴(Lv)'],bulkSl:'依等級一括設定晉升：',bulkLv:'依等級一括設定Lv (0=未持有)：',unowned:'未持有',promo:'晉升',run:'計算最佳分配',prog:'計算最佳配置中...',noStar:'沒有已解鎖的星星（Lv.1以上）。請在「②星座・星級」輸入等級。',compBonus:'生效的星座完成加成',compTag:'[完成]',empty:'無符合條件 / 留空最佳',rar:['普通','高級','稀有','史詩','傳說','神話','超越','古代'],typ:{森:'森林',村:'村莊',空:'天空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'雞',ネコ:'貓',コウモリ:'蝙蝠',ワシ:'老鷹',ゴブリン:'哥布林',カタツムリ:'蝸牛',虫:'蟲',カエル:'青蛙',魚:'魚',オーク:'獸人',怪物魚:'怪物魚'}},
+  ko:{tabs:['①편성・축','②별자리・성Lv','③보유육성','④최적계산'],note:'※일본어 외 번역은 엉성합니다 (기계 번역)',axis:'빌드 축',axes:['새 편성 (동료 메인)','번개 편성 (스킬 메인)','악령 편성 (스킬 메인)','고블린 편성 (스킬&동료)'],main:'메인 슬라임',bmask:'유물 「새의 가면」',fcel:'보물 「개구리 청자」',yes:'있음',no:'없음',eqS:'장착 스킬 (6칸)',eqC:'장착 동료 (5칸)',none:'없음',stHelp:'※Lv.0＝미보유. 전체 별자리 일괄 설정:',all0:'모두 Lv.0',all1:'모두 Lv.1',allM:'모두 MAX',req:'조건',maxLv:'최대Lv.',subs:['슬라임(승급)','스킬(Lv)','동료(Lv)'],bulkSl:'등급별 일괄 승급 설정:',bulkLv:'등급별 일괄 Lv 설정 (0=미보유):',unowned:'미보유',promo:'승급',run:'최적 분배 계산하기',prog:'최적 배치 탐색 중...',noStar:'해금된 별(Lv.1 이상)이 없습니다. 「②별자리・성Lv」에서 레벨을 입력하세요.',compBonus:'활성화된 별자리 완성 보너스',compTag:'[완성]',empty:'조건 일치 없음 / 빈칸 최적',rar:['일반','고급','희귀','영웅','전설','신화','초월','고대'],typ:{森:'숲',村:'마을',空:'하늘',魔王城:'마왕성'},tag:{鳥類:'조류',ニワトリ:'닭',ネコ:'고양이',コウモリ:'박쥐',ワシ:'독수리',ゴブリン:'고블린',カタツムリ:'달팽이',虫:'벌레',カエル:'개구리',魚:'물고기',オーク:'오크',怪物魚:'괴물 물고기'}}
+};
+const AT=k=>(A_I18N[lang]||A_I18N.ja)[k];
+const trRar=r=>AT('rar')[A_RAR.indexOf(r)]||r,trTyp=t=>AT('typ')[t]||t,trTag=g=>AT('tag')[g]||g;
+const EFF_TR={
+  en:{basic:'Basic DMG',basic_sp:'Basic DMG',uniq:'Unique Skill DMG',s_own:'Skill Owned Eff',s_own_sp:'Skill Owned Eff',s_own_h:'Skill Owned Eff',s_dir:'Direct Skill DMG',c_own:'Comp Owned Eff',c_own_sp:'Comp Owned Eff',c_own_s:'Comp Owned Eff',c_own_h:'Comp Owned Eff',c_atk:'Comp ATK',c_atk_sp:'Comp ATK',c_atk_h:'Comp ATK',pick:'Pickaxe Speed',cd:'Skill CD Red.',cd_sp:'Skill CD Red.',promo_s:'Slime Promo Eff',promo:'Slime Promo Eff',promo_sp:'Slime Promo Eff',promo_h:'Slime Promo Eff',tag_鳥類:'Add Bird Tag',tag_ネコ:'Add Cat Tag',tag_カエル:'Add Frog Tag'},
+  zh:{basic:'基本傷害',basic_sp:'基本傷害',uniq:'固有技能傷害',s_own:'技能持有效果',s_own_sp:'技能持有效果',s_own_h:'技能持有效果',s_dir:'直接技能傷害',c_own:'夥伴持有效果',c_own_sp:'夥伴持有效果',c_own_s:'夥伴持有效果',c_own_h:'夥伴持有效果',c_atk:'夥伴攻擊力',c_atk_sp:'夥伴攻擊力',c_atk_h:'夥伴攻擊力',pick:'十字鎬速度',cd:'技能冷卻縮減',cd_sp:'技能冷卻縮減',promo_s:'史萊姆晉升效果',promo:'史萊姆晉升效果',promo_sp:'史萊姆晉升效果',promo_h:'史萊姆晉升效果',tag_鳥類:'追加鳥類標籤',tag_ネコ:'追加貓標籤',tag_カエル:'追加青蛙標籤'},
+  ko:{basic:'기본 데미지',basic_sp:'기본 데미지',uniq:'고유 스킬 데미지',s_own:'스킬 보유 효과',s_own_sp:'스킬 보유 효과',s_own_h:'스킬 보유 효과',s_dir:'직접 스킬 데미지',c_own:'동료 보유 효과',c_own_sp:'동료 보유 효과',c_own_s:'동료 보유 효과',c_own_h:'동료 보유 효과',c_atk:'동료 공격력',c_atk_sp:'동료 공격력',c_atk_h:'동료 공격력',pick:'곡괭이 속도',cd:'스킬 쿨타임 감소',cd_sp:'스킬 쿨타임 감소',promo_s:'슬라임 승급 효과',promo:'슬라임 승급 효과',promo_sp:'슬라임 승급 효과',promo_h:'슬라임 승급 효과',tag_鳥類:'조류 태그 추가',tag_ネコ:'고양이 태그 추가',tag_カエル:'개구리 태그 추가'}
+};
+const trEff=e=>(EFF_TR[lang]&&EFF_TR[lang][e])||EFF_LBL[e];
+window.updateAstroLang=()=>{const ts=AT('tabs');for(let i=0;i<4;i++)if($('atab-'+i))$('atab-'+i).textContent=ts[i];if(!$('v-astro').classList.contains('hide'))renderAstro();};
 let aTab=0,aSt={axis:'thunder',main:'ゼウス',birdMask:1,frogCeladon:1,eqS:['雷','黒雲','バードアタック','憤怒','輝く彗星','鬼火'],eqC:['スノウ','クロッチ','バーディーの兄貴','ボギー','ゲルド'],sPr:{},sTyp:{},skLv:{},cpLv:{},stLv:{},subTab:'slime'};
 const initADef=()=>{if(aSt.birdMask===undefined)aSt.birdMask=1;if(aSt.frogCeladon===undefined)aSt.frogCeladon=1;A_SLIMES.forEach(([n,r,t,f])=>{if(aSt.sPr[n]===undefined)aSt.sPr[n]=-1;if(!aSt.sTyp[n])aSt.sTyp[n]=t;});A_SKILLS.forEach(([n])=>{if(aSt.skLv[n]===undefined)aSt.skLv[n]=0;});A_COMPS.forEach(([n])=>{if(aSt.cpLv[n]===undefined)aSt.cpLv[n]=0;});A_CONSTS.forEach(c=>c.stars.forEach(st=>{const k=c.id+'_'+st.s;if(aSt.stLv[k]===undefined)aSt.stLv[k]=0;}));};
 window.getAstroSt=()=>aSt;window.setAstroSt=s=>{if(s){aSt={...aSt,...s};initADef();}};
 function setATab(t){aTab=t;for(let i=0;i<4;i++)$('atab-'+i).classList.toggle('act',i===t);renderAstro();}
-function initAstro(){initADef();renderAstro();}
+function initAstro(){initADef();updateAstroLang();renderAstro();}
 function renderAstro(){
   const b=$('astro-body');if(!b)return;
+  const note=AT('note')?`<div style="font-size:11px;color:#ff8a80;margin-bottom:6px">${AT('note')}</div>`:'';
   if(aTab===0){
-    b.innerHTML=`<div class="card"><div class="row"><span>ビルド軸</span><select onchange="aSt.axis=this.value;save()">
-      <option value="bird" ${aSt.axis==='bird'?'selected':''}>鳥編成 (仲間メイン火力)</option>
-      <option value="thunder" ${aSt.axis==='thunder'?'selected':''}>雷編成 (スキルメイン火力)</option>
-      <option value="spirit" ${aSt.axis==='spirit'?'selected':''}>悪霊編成 (スキルメイン火力)</option>
-      <option value="goblin" ${aSt.axis==='goblin'?'selected':''}>ゴブリン編成 (スキル＆仲間両方)</option>
-    </select></div>
-    <div class="row"><span>メインスライム</span><select onchange="aSt.main=this.value;save()">${A_SLIMES.map(([n,r])=>`<option value="${n}" ${aSt.main===n?'selected':''}>[${r}] ${n}</option>`).join('')}</select></div>
-    <div class="row"><span>遺物「鳥の仮面」</span><select onchange="aSt.birdMask=+this.value;save()"><option value="1" ${aSt.birdMask?'selected':''}>あり</option><option value="0" ${!aSt.birdMask?'selected':''}>なし</option></select></div>
-    <div class="row"><span>宝物「カエルの青磁」</span><select onchange="aSt.frogCeladon=+this.value;save()"><option value="1" ${aSt.frogCeladon?'selected':''}>あり</option><option value="0" ${!aSt.frogCeladon?'selected':''}>なし</option></select></div></div>
-    <div class="card"><b style="font-size:13px">装備スキル (6枠)</b><div class="grid g2" style="margin-top:6px">${[0,1,2,3,4,5].map(i=>`<select onchange="aSt.eqS[${i}]=this.value;save()"><option value="">なし</option>${A_SKILLS.map(([n,r])=>`<option value="${n}" ${aSt.eqS[i]===n?'selected':''}>[${r[0]}] ${n}</option>`).join('')}</select>`).join('')}</div></div>
-    <div class="card"><b style="font-size:13px">装備仲間 (5枠)</b><div class="grid g2" style="margin-top:6px">${[0,1,2,3,4].map(i=>`<select onchange="aSt.eqC[${i}]=this.value;save()"><option value="">なし</option>${A_COMPS.map(([n,r])=>`<option value="${n}" ${aSt.eqC[i]===n?'selected':''}>[${r[0]}] ${n}</option>`).join('')}</select>`).join('')}</div></div>`;
+    const axVals=['bird','thunder','spirit','goblin'],axLbls=AT('axes');
+    b.innerHTML=note+`<div class="card"><div class="row"><span>${AT('axis')}</span><select onchange="aSt.axis=this.value;save()">${axVals.map((v,i)=>`<option value="${v}" ${aSt.axis===v?'selected':''}>${axLbls[i]}</option>`).join('')}</select></div>
+    <div class="row"><span>${AT('main')}</span><select onchange="aSt.main=this.value;save()">${A_SLIMES.map(([n,r])=>`<option value="${n}" ${aSt.main===n?'selected':''}>[${r}] ${n}</option>`).join('')}</select></div>
+    <div class="row"><span>${AT('bmask')}</span><select onchange="aSt.birdMask=+this.value;save()"><option value="1" ${aSt.birdMask?'selected':''}>${AT('yes')}</option><option value="0" ${!aSt.birdMask?'selected':''}>${AT('no')}</option></select></div>
+    <div class="row"><span>${AT('fcel')}</span><select onchange="aSt.frogCeladon=+this.value;save()"><option value="1" ${aSt.frogCeladon?'selected':''}>${AT('yes')}</option><option value="0" ${!aSt.frogCeladon?'selected':''}>${AT('no')}</option></select></div></div>
+    <div class="card"><b style="font-size:13px">${AT('eqS')}</b><div class="grid g2" style="margin-top:6px">${[0,1,2,3,4,5].map(i=>`<select onchange="aSt.eqS[${i}]=this.value;save()"><option value="">${AT('none')}</option>${A_SKILLS.map(([n,r])=>`<option value="${n}" ${aSt.eqS[i]===n?'selected':''}>[${trRar(r)[0]}] ${n}</option>`).join('')}</select>`).join('')}</div></div>
+    <div class="card"><b style="font-size:13px">${AT('eqC')}</b><div class="grid g2" style="margin-top:6px">${[0,1,2,3,4].map(i=>`<select onchange="aSt.eqC[${i}]=this.value;save()"><option value="">${AT('none')}</option>${A_COMPS.map(([n,r])=>`<option value="${n}" ${aSt.eqC[i]===n?'selected':''}>[${trRar(r)[0]}] ${n}</option>`).join('')}</select>`).join('')}</div></div>`;
   }else if(aTab===1){
-    b.innerHTML=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#aaa;margin-bottom:6px">※Lv.0＝未所持。全星座を一括設定：</div><div class="grid g3"><button class="sub" onclick="setAllSt(0)">全てLv.0</button><button class="sub" onclick="setAllSt(1)">全てLv.1</button><button class="sub" onclick="setAllSt(999)">全てMAX</button></div></div>`+
+    b.innerHTML=note+`<div class="card" style="padding:10px"><div style="font-size:12px;color:#aaa;margin-bottom:6px">${AT('stHelp')}</div><div class="grid g3"><button class="sub" onclick="setAllSt(0)">${AT('all0')}</button><button class="sub" onclick="setAllSt(1)">${AT('all1')}</button><button class="sub" onclick="setAllSt(999)">${AT('allM')}</button></div></div>`+
     A_CONSTS.map(c=>`<div class="card" style="padding:10px"><div class="row" style="margin-bottom:4px"><b style="font-size:13px">${c.name}</b><div><button class="sub" style="padding:3px 6px;font-size:11px" onclick="setCSt('${c.id}',0)">0</button> <button class="sub" style="padding:3px 6px;font-size:11px" onclick="setCSt('${c.id}',999)">MAX</button></div></div><div style="font-size:11px;color:#81c784;margin-bottom:6px">${c.bonus}</div>`+
-    c.stars.map(st=>{const k=c.id+'_'+st.s,rq=[st.req.nm,st.req.rar,st.req.typ,st.req.tag,st.req.lv?`Lv.${st.req.lv}↑`:''].filter(Boolean).join('/');return`<div class="arow"><span><b>${st.s}</b> (${EFF_LBL[st.eff]})<br><small style="color:#888">条件: ${rq||'なし'} / 最大Lv.${st.max}</small></span><input type="number" min="0" max="${st.max}" value="${aSt.stLv[k]||0}" style="width:68px" onchange="aSt.stLv['${k}']=Math.max(0,Math.min(${st.max},+this.value||0));save()"></div>`;}).join('')+`</div>`).join('');
+    c.stars.map(st=>{const k=c.id+'_'+st.s,rq=[st.req.nm,st.req.rar?trRar(st.req.rar):'',st.req.typ?trTyp(st.req.typ):'',st.req.tag?trTag(st.req.tag):'',st.req.lv?`Lv.${st.req.lv}↑`:''].filter(Boolean).join('/');return`<div class="arow"><span><b>${st.s}</b> (${trEff(st.eff)})<br><small style="color:#888">${AT('req')}: ${rq||AT('none')} / ${AT('maxLv')}${st.max}</small></span><input type="number" min="0" max="${st.max}" value="${aSt.stLv[k]||0}" style="width:68px" onchange="aSt.stLv['${k}']=Math.max(0,Math.min(${st.max},+this.value||0));save()"></div>`;}).join('')+`</div>`).join('');
   }else if(aTab===2){
-    const sub=aSt.subTab||'slime';
-    let h=`<div class="grid g3" style="margin-bottom:8px"><button class="sub ${sub==='slime'?'act':''}" onclick="aSt.subTab='slime';renderAstro()">スライム(昇級)</button><button class="sub ${sub==='skill'?'act':''}" onclick="aSt.subTab='skill';renderAstro()">スキル(Lv)</button><button class="sub ${sub==='comp'?'act':''}" onclick="aSt.subTab='comp';renderAstro()">仲間(Lv)</button></div>`;
+    const sub=aSt.subTab||'slime',sbs=AT('subs');
+    let h=note+`<div class="grid g3" style="margin-bottom:8px"><button class="sub ${sub==='slime'?'act':''}" onclick="aSt.subTab='slime';renderAstro()">${sbs[0]}</button><button class="sub ${sub==='skill'?'act':''}" onclick="aSt.subTab='skill';renderAstro()">${sbs[1]}</button><button class="sub ${sub==='comp'?'act':''}" onclick="aSt.subTab='comp';renderAstro()">${sbs[2]}</button></div>`;
     if(sub==='slime'){
-      h+=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#aaa;margin-bottom:6px">等級別 一括昇級設定：</div><div class="grid g4">${['A','S','SS','SSS'].map(r=>`<select onchange="if(this.value!=='')bulkSlime('${r}',+this.value)"><option value="">${r}一括</option><option value="-1">未所持</option>${Array.from({length:11},(_,i)=>`<option value="${i}">昇級${i}</option>`).join('')}</select>`).join('')}</div></div><div class="card" style="padding:10px">`+
-      A_SLIMES.map(([n,r,t,f])=>`<div class="arow"><span><span class="rk-${r}">[${r}]</span> ${n}</span><div style="display:flex;gap:4px">${!f?`<select style="width:66px" onchange="aSt.sTyp['${n}']=this.value;save()">${A_TYP.map(tp=>`<option value="${tp}" ${aSt.sTyp[n]===tp?'selected':''}>${tp}</option>`).join('')}</select>`:`<span style="font-size:11px;color:#888;padding:6px 4px">${t}</span>`}<select style="width:82px" onchange="aSt.sPr['${n}']=+this.value;save()"><option value="-1" ${aSt.sPr[n]===-1?'selected':''}>未所持</option>${Array.from({length:11},(_,i)=>`<option value="${i}" ${aSt.sPr[n]===i?'selected':''}>昇級${i}(Lv${100+i*20})</option>`).join('')}</select></div></div>`).join('')+`</div>`;
+      h+=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#aaa;margin-bottom:6px">${AT('bulkSl')}</div><div class="grid g4">${['A','S','SS','SSS'].map(r=>`<select onchange="if(this.value!=='')bulkSlime('${r}',+this.value)"><option value="">${r}</option><option value="-1">${AT('unowned')}</option>${Array.from({length:11},(_,i)=>`<option value="${i}">${AT('promo')}${i}</option>`).join('')}</select>`).join('')}</div></div><div class="card" style="padding:10px">`+
+      A_SLIMES.map(([n,r,t,f])=>`<div class="arow"><span><span class="rk-${r}">[${r}]</span> ${n}</span><div style="display:flex;gap:4px">${!f?`<select style="width:66px" onchange="aSt.sTyp['${n}']=this.value;save()">${A_TYP.map(tp=>`<option value="${tp}" ${aSt.sTyp[n]===tp?'selected':''}>${trTyp(tp)}</option>`).join('')}</select>`:`<span style="font-size:11px;color:#888;padding:6px 4px">${trTyp(t)}</span>`}<select style="width:86px" onchange="aSt.sPr['${n}']=+this.value;save()"><option value="-1" ${aSt.sPr[n]===-1?'selected':''}>${AT('unowned')}</option>${Array.from({length:11},(_,i)=>`<option value="${i}" ${aSt.sPr[n]===i?'selected':''}>${AT('promo')}${i}(Lv${100+i*20})</option>`).join('')}</select></div></div>`).join('')+`</div>`;
     }else if(sub==='skill'){
-      h+=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#aaa;margin-bottom:6px">等級別 一括Lv設定 (0=未所持)：</div><div class="grid g4">${A_RAR.map(r=>`<select onchange="if(this.value!=='')bulkItem('sk','${r}',+this.value)"><option value="">${r.slice(0,3)}</option><option value="0">Lv.0</option><option value="1">Lv.1</option><option value="50">Lv.50</option><option value="100">Lv.100</option></select>`).join('')}</div></div><div class="card" style="padding:10px">`+
-      A_SKILLS.map(([n,r])=>`<div class="arow"><span>[${r.slice(0,3)}] ${n}</span><input type="number" min="0" max="100" value="${aSt.skLv[n]||0}" style="width:68px" onchange="aSt.skLv['${n}']=Math.max(0,Math.min(100,+this.value||0));save()"></div>`).join('')+`</div>`;
+      h+=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#aaa;margin-bottom:6px">${AT('bulkLv')}</div><div class="grid g4">${A_RAR.map(r=>`<select onchange="if(this.value!=='')bulkItem('sk','${r}',+this.value)"><option value="">${trRar(r).slice(0,3)}</option><option value="0">Lv.0</option><option value="1">Lv.1</option><option value="50">Lv.50</option><option value="100">Lv.100</option></select>`).join('')}</div></div><div class="card" style="padding:10px">`+
+      A_SKILLS.map(([n,r])=>`<div class="arow"><span>[${trRar(r).slice(0,3)}] ${n}</span><input type="number" min="0" max="100" value="${aSt.skLv[n]||0}" style="width:68px" onchange="aSt.skLv['${n}']=Math.max(0,Math.min(100,+this.value||0));save()"></div>`).join('')+`</div>`;
     }else{
-      h+=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#aaa;margin-bottom:6px">等級別 一括Lv設定 (0=未所持)：</div><div class="grid g4">${A_RAR.map(r=>`<select onchange="if(this.value!=='')bulkItem('cp','${r}',+this.value)"><option value="">${r.slice(0,3)}</option><option value="0">Lv.0</option><option value="1">Lv.1</option><option value="50">Lv.50</option><option value="100">Lv.100</option></select>`).join('')}</div></div><div class="card" style="padding:10px">`+
-      A_COMPS.map(([n,r,tg])=>`<div class="arow"><span>[${r.slice(0,3)}] ${n} <small style="color:#888">${tg.join('/')}</small></span><input type="number" min="0" max="100" value="${aSt.cpLv[n]||0}" style="width:68px" onchange="aSt.cpLv['${n}']=Math.max(0,Math.min(100,+this.value||0));save()"></div>`).join('')+`</div>`;
+      h+=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#aaa;margin-bottom:6px">${AT('bulkLv')}</div><div class="grid g4">${A_RAR.map(r=>`<select onchange="if(this.value!=='')bulkItem('cp','${r}',+this.value)"><option value="">${trRar(r).slice(0,3)}</option><option value="0">Lv.0</option><option value="1">Lv.1</option><option value="50">Lv.50</option><option value="100">Lv.100</option></select>`).join('')}</div></div><div class="card" style="padding:10px">`+
+      A_COMPS.map(([n,r,tg])=>`<div class="arow"><span>[${trRar(r).slice(0,3)}] ${n} <small style="color:#888">${tg.map(trTag).join('/')}</small></span><input type="number" min="0" max="100" value="${aSt.cpLv[n]||0}" style="width:68px" onchange="aSt.cpLv['${n}']=Math.max(0,Math.min(100,+this.value||0));save()"></div>`).join('')+`</div>`;
     }
     b.innerHTML=h;
   }else{
-    b.innerHTML=`<div class="card"><button style="width:100%" onclick="runAstroOpt()">最適振り分けを計算する</button><div id="a-prog" class="hide" style="margin-top:10px"><div id="a-ptxt" style="font-size:13px;color:#81c784;text-align:center">準備中... 0%</div><div class="pbar"><div id="a-pfill" class="pfill"></div></div></div><div id="a-res" class="res hide"></div></div>`;
+    b.innerHTML=note+`<div class="card"><button style="width:100%" onclick="runAstroOpt()">${AT('run')}</button><div id="a-prog" class="hide" style="margin-top:10px"><div id="a-ptxt" style="font-size:13px;color:#81c784;text-align:center">0%</div><div class="pbar"><div id="a-pfill" class="pfill"></div></div></div><div id="a-res" class="res hide"></div></div>`;
   }
 }
 const setAllSt=v=>{A_CONSTS.forEach(c=>c.stars.forEach(st=>{aSt.stLv[c.id+'_'+st.s]=v===999?st.max:v;}));save();renderAstro();};
@@ -341,7 +354,7 @@ async function runAstroOpt(){
   initADef();
   const pBox=$('a-prog'),pTxt=$('a-ptxt'),pFill=$('a-pfill'),rBox=$('a-res');
   pBox.classList.remove('hide');rBox.classList.add('hide');
-  const updP=p=>{pTxt.textContent=`最適配置を計算中... ${Math.round(p)}%`;pFill.style.width=Math.round(p)+'%';};
+  const updP=p=>{pTxt.textContent=`${AT('prog')} ${Math.round(p)}%`;pFill.style.width=Math.round(p)+'%';};
   updP(15);await new Promise(r=>setTimeout(r,20));
 
   const slPool=A_SLIMES.filter(([n])=>(aSt.sPr[n]??-1)>=0).map(([n,r])=>({nm:n,rar:r,typ:aSt.sTyp[n]||'森',pr:aSt.sPr[n],lv:100+(aSt.sPr[n]*20),tags:[]}));
@@ -361,7 +374,7 @@ async function runAstroOpt(){
     if(allOn&&c.stars.length)compDone[c.id]=true;
   });
 
-  if(!slots.length){pBox.classList.add('hide');rBox.classList.remove('hide');rBox.innerHTML='解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。';return;}
+  if(!slots.length){pBox.classList.add('hide');rBox.classList.remove('hide');rBox.innerHTML=AT('noStar');return;}
 
   const aSl=solveHungarian(slots.filter(s=>s.t==='slime'),slPool,compDone,eqBirds);updP(45);await new Promise(r=>setTimeout(r,15));
   const aSk=solveHungarian(slots.filter(s=>s.t==='skill'),skPool,compDone,eqBirds);updP(75);await new Promise(r=>setTimeout(r,15));
@@ -371,14 +384,14 @@ async function runAstroOpt(){
   pBox.classList.add('hide');rBox.classList.remove('hide');
 
   const actConsts=Object.keys(compDone).map(id=>A_CONSTS.find(c=>c.id===id));
-  let out=`<div><b>有効な星座完成ボーナス (${actConsts.length}個):</b><br><span style="font-size:12px;color:#81c784">${actConsts.length?actConsts.map(c=>`・${c.name}: ${c.bonus}`).join('<br>'):'なし'}</span><\/div>`;
+  let out=`<div><b>${AT('compBonus')} (${actConsts.length}):</b><br><span style="font-size:12px;color:#81c784">${actConsts.length?actConsts.map(c=>`・${c.name}: ${c.bonus}`).join('<br>'):AT('none')}</span><\/div>`;
   A_CONSTS.forEach(c=>{
     const active=c.stars.filter(st=>(aSt.stLv[c.id+'_'+st.s]||0)>0);
     if(!active.length)return;
-    out+=`<div style="margin-top:8px;border-top:1px solid #353;padding-top:6px"><b>${c.name}</b> ${compDone[c.id]?'<span style="color:#ffd54f;font-size:11px">[完成]</span>':''}<br>`;
+    out+=`<div style="margin-top:8px;border-top:1px solid #353;padding-top:6px"><b>${c.name}</b> ${compDone[c.id]?`<span style="color:#ffd54f;font-size:11px">${AT('compTag')}</span>`:''}<br>`;
     active.forEach(st=>{
       const k=c.id+'_'+st.s,nm=bestAssign[k];
-      out+=`<div style="font-size:12px;margin:2px 0">・<b>${st.s}</b> (Lv.${aSt.stLv[k]} / ${EFF_LBL[st.eff]}): ${nm?`<b style="color:#fff">${nm}</b>`:'<span style="color:#ff8a80">条件一致なし / 空欄最適</span>'}<\/div>`;
+      out+=`<div style="font-size:12px;margin:2px 0">・<b>${st.s}</b> (Lv.${aSt.stLv[k]} / ${trEff(st.eff)}): ${nm?`<b style="color:#fff">${nm}</b>`:`<span style="color:#ff8a80">${AT('empty')}</span>`}<\/div>`;
     });
     out+=`<\/div>`;
   });
