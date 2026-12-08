@@ -31,6 +31,10 @@ button:active{transform:scale(.98)}
 .arow input,.arow select{padding:6px 8px;font-size:13px}
 .pbar{width:100%;height:8px;background:#07090c;border:1px solid var(--border);border-radius:99px;overflow:hidden;margin:8px 0}.pfill{height:100%;background:var(--accent);width:0%;transition:width .15s}
 .dex-grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.dex-it{font-size:11px;padding:3px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface2)}.dex-it.un{opacity:.3;filter:grayscale(1)}
+#loader{position:fixed;inset:0;background:rgba(9,11,15,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .12s ease}
+#loader.show{opacity:1;pointer-events:auto}
+.spin{width:30px;height:30px;border:2.5px solid rgba(52,211,153,.2);border-top-color:#34d399;border-radius:50%;animation:sp .6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body>
 <div id="v-home">
   <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px"><h2 id="t-title" style="margin:0">スライム伝説 統合ツール</h2><button class="sub" style="padding:4px 10px;font-size:12px;color:#34d399;border-color:rgba(52,211,153,.35)" onclick="go('ver')">version α</button></div>
@@ -50,4 +54,5 @@ button:active{transform:scale(.98)}
 </div>
 <div id="v-memo" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-memo">メモ帳</h2><div class="card"><div class="row"><select id="memo-sel" style="width:42%" onchange="selMemo(+this.value)"></select><input id="memo-title" style="width:56%" placeholder="題名" oninput="updMemo()"></div><textarea id="memo-txt" rows="13" style="width:100%" placeholder="メモ（自動保存）" oninput="updMemo()"></textarea></div></div>
 <div id="v-ver" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-ver">バージョン情報・更新履歴</h2><div class="card" id="ver-list"></div></div>
-<script src="calc.js?v=16"></script><script src="astro.js?v=7"></script><script src="lang.js?v=3"></script></body></html>
+<div id="loader"><div class="spin"></div><div style="font-size:11px;letter-spacing:.12em;color:#34d399;font-weight:700">LOADING...</div></div>
+<script src="calc.js?v=17"></script><script src="astro.js?v=8"></script><script src="lang.js?v=4"></script></body></html>
