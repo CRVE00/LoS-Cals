@@ -7,8 +7,10 @@
 body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 50% -10%,rgba(52,211,153,.14),transparent 55%),radial-gradient(rgba(255,255,255,.065) 1px,transparent 1px);background-size:100% 100%,22px 22px;background-attachment:fixed;animation:bgDrift 18s linear infinite;color:var(--text);padding:16px 14px 32px;max-width:480px;margin:auto;line-height:1.5;font-size:14px}
 h2{margin:10px 0 14px;font-size:1.1rem;font-weight:700;letter-spacing:.02em;color:#fff;display:flex;align-items:center;gap:8px}
 h2::before{content:"";display:inline-block;width:3px;height:16px;background:var(--accent);border-radius:2px}
-button,input,select,textarea{font-family:inherit;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13.5px;transition:background .15s,border-color .15s,transform .1s;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);background:#1f242e}
+button,input,select,textarea{font-family:inherit;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13.5px;transition:all .18s ease;outline:none}
+select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:30px;font-weight:600;color:#e2e8f0;background-color:#151922;background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0)),url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat,no-repeat;background-position:0 0,right 9px center;background-size:100% 100%,14px 14px;border:1px solid rgba(52,211,153,.28);border-left:3px solid #34d399;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.25)}
+select:hover{border-color:rgba(52,211,153,.65);background-color:#1a202c;box-shadow:0 0 12px rgba(52,211,153,.18)}
+select:focus,input:focus,textarea:focus{border-color:var(--accent);background-color:#1e2533;box-shadow:0 0 0 2px rgba(52,211,153,.22)}
 button{cursor:pointer;background:#10b981;color:#052e16;border:1px solid #34d399;font-weight:700}
 button:hover{background:#34d399}
 button:active{transform:scale(.98)}
@@ -44,7 +46,21 @@ button:active{transform:scale(.98)}
 </style></head><body>
 <canvas id="bg-fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1"></canvas>
 <div id="v-splash" style="position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,rgba(16,185,129,.18),#07090d 72%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;z-index:9998;transition:opacity .45s ease,transform .45s ease">
-  <div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,rgba(52,211,153,.28),rgba(56,189,248,.15));border:1px solid rgba(52,211,153,.55);box-shadow:0 0 32px rgba(52,211,153,.3),inset 0 0 16px rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:18px;animation:floatY 3s ease-in-out infinite">💧</div>
+  <div style="position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;animation:floatY 3s ease-in-out infinite">
+    <div style="position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(52,211,153,.45);animation:sp 14s linear infinite"></div>
+    <div style="position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.25),transparent 70%)"></div>
+    <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org" style="filter:drop-shadow(0 0 10px rgba(52,211,153,.65))">
+      <defs>
+        <linearGradient id="slimeGrad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#6ee7b7"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 10C18 10 8 23 8 37C8 48 17 54 32 54C47 54 56 48 56 37C56 23 46 10 32 10Z" fill="url(#slimeGrad)" stroke="#a7f3d0" stroke-width="2"/>
+      <path d="M21 21C24 17 29 15 34 15" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      <circle cx="24" cy="36" r="3.2" fill="#052e16"/><circle cx="40" cy="36" r="3.2" fill="#052e16"/>
+      <path d="M28 42Q32 45 36 42" stroke="#052e16" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  </div>
   <div style="font-size:11px;letter-spacing:.25em;color:#34d399;font-weight:700;margin-bottom:6px">LEGEND OF SLIME // SUITE</div>
   <h1 style="margin:0 0 8px;font-size:1.65rem;font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,#fff,#a7f3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent">スライム伝説 統合ツール</h1>
   <div style="font-size:12px;color:#94a3b8;margin-bottom:28px">Astrology Optimizer &amp; Theorycraft Utility <span style="color:#34d399;border:1px solid rgba(52,211,153,.4);padding:1px 7px;border-radius:99px;font-size:11px;margin-left:4px">version α</span></div>
@@ -73,22 +89,49 @@ button:active{transform:scale(.98)}
 <div id="v-memo" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-memo">メモ帳</h2><div class="card"><div class="row"><select id="memo-sel" style="width:42%" onchange="selMemo(+this.value)"></select><input id="memo-title" style="width:56%" placeholder="題名" oninput="updMemo()"></div><textarea id="memo-txt" rows="13" style="width:100%" placeholder="メモ（自動保存）" oninput="updMemo()"></textarea></div></div>
 <div id="v-ver" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-ver">バージョン情報・更新履歴</h2><div class="card" id="ver-list"></div></div>
 <div id="loader"><div class="spin"></div><div style="font-size:11px;letter-spacing:.12em;color:#34d399;font-weight:700">LOADING...</div></div>
-<script src="calc.js?v=18"></script><script src="astro.js?v=9"></script><script src="lang.js?v=5"></script>
+<script src="calc.js?v=19"></script><script src="astro.js?v=10"></script><script src="lang.js?v=5"></script>
 <script>
+function spawnFx(x,y,cnt=9,big=false){
+  const r=document.createElement('div');
+  r.className='fx-rip';r.style.left=x+'px';r.style.top=y+'px';
+  if(big){r.style.borderWidth='3px';r.style.borderColor='#a7f3d0';r.style.transform='translate(-50%,-50%) scale(2.8)';}
+  document.body.appendChild(r);setTimeout(()=>r.remove(),650);
+  const shapes=['polygon(50% 0%,0% 100%,100% 80%)','polygon(10% 0%,100% 20%,75% 100%,0% 85%)','polygon(50% 0%,100% 100%,0% 100%)'];
+  for(let i=0;i<cnt;i++){
+    const s=document.createElement('div');s.className='fx-shd';
+    const sz=(big?8:5)+Math.random()*(big?10:7),ang=Math.random()*Math.PI*2,spd=(big?70:35)+Math.random()*(big?120:65);
+    const dx=Math.cos(ang)*spd,dy=Math.sin(ang)*spd-(big?30:20),rot=(Math.random()-.5)*600;
+    s.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;clip-path:${shapes[i%3]};opacity:1;transform:translate(-50%,-50%) rotate(0deg);transition:transform .65s cubic-bezier(.15,.85,.35,1),opacity .65s ease-out`;
+    document.body.appendChild(s);
+    requestAnimationFrame(()=>{s.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+50}px)) rotate(${rot}deg) scale(.15)`;s.style.opacity='0';});
+    setTimeout(()=>s.remove(),660);
+  }
+}
 function startApp(){
   const b=$('btn-start'),box=$('boot-box'),bar=$('boot-bar'),pct=$('boot-pct'),msg=$('boot-msg'),sp=$('v-splash');
   if(!b||!box)return;
   b.classList.add('hide');box.classList.remove('hide');
-  const msgs=['INITIALIZING ASTROLOGY ENGINE...','LOADING SLIME & SKILL DATABASE...','SYNCING CONSTELLATION TABLES...','CALIBRATING THEORYCRAFT CORE...','SYSTEM READY.'];
-  const st=performance.now(),dur=5000;
-  const tick=now=>{
-    const p=Math.min(100,((now-st)/dur)*100);
+  const msgs=['INITIALIZING ASTROLOGY ENGINE...','LOADING SLIME & SKILL DATABASE...','SYNCING CONSTELLATION TABLES...','CALIBRATING THEORYCRAFT CORE...','FINALIZING SYSTEM...'];
+  let cur=0,pause=0;
+  const step=()=>{
+    if(pause>0){pause--;setTimeout(step,60);return;}
+    if(cur<38)cur+=2+Math.random()*5;
+    else if(cur<75){cur+=0.5+Math.random()*3.5;if(Math.random()<.18)pause=4;}
+    else if(cur<98){cur+=0.4+Math.random()*2.2;if(cur>=98){cur=98;pause=15;}}
+    else cur=100;
+    const p=Math.min(100,cur);
     bar.style.width=p+'%';pct.textContent=Math.floor(p)+'%';
-    msg.textContent=msgs[Math.min(msgs.length-1,Math.floor(p/22))];
-    if(p<100)requestAnimationFrame(tick);
-    else setTimeout(()=>{sp.style.opacity='0';sp.style.transform='scale(1.04)';setTimeout(()=>sp.remove(),460);},220);
+    msg.textContent=p<100?msgs[Math.min(msgs.length-1,Math.floor(p/22))]:'100% COMPLETE!';
+    if(p<100)setTimeout(step,55+Math.random()*55);
+    else{
+      bar.style.background='linear-gradient(90deg,#34d399,#fef08a,#ffffff)';
+      bar.style.boxShadow='0 0 18px #34d399';
+      pct.style.color='#fef08a';pct.style.transform='scale(1.2)';pct.style.transition='transform .2s';
+      spawnFx(innerWidth/2,innerHeight*0.42,22,true);
+      setTimeout(()=>{sp.style.opacity='0';sp.style.transform='scale(1.06)';setTimeout(()=>sp.remove(),480);},480);
+    }
   };
-  requestAnimationFrame(tick);
+  step();
 }
 (function(){
   const cv=$('bg-fx');if(!cv)return;
@@ -108,20 +151,5 @@ function startApp(){
   };
   loop();
 })();
-document.addEventListener('pointerdown',e=>{
-  const x=e.clientX,y=e.clientY;
-  const r=document.createElement('div');
-  r.className='fx-rip';r.style.left=x+'px';r.style.top=y+'px';
-  document.body.appendChild(r);setTimeout(()=>r.remove(),600);
-  const shapes=['polygon(50% 0%,0% 100%,100% 80%)','polygon(10% 0%,100% 20%,75% 100%,0% 85%)','polygon(50% 0%,100% 100%,0% 100%)'];
-  for(let i=0;i<9;i++){
-    const s=document.createElement('div');s.className='fx-shd';
-    const sz=5+Math.random()*7,ang=Math.random()*Math.PI*2,spd=35+Math.random()*65;
-    const dx=Math.cos(ang)*spd,dy=Math.sin(ang)*spd-20,rot=(Math.random()-.5)*540;
-    s.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;clip-path:${shapes[i%3]};opacity:1;transform:translate(-50%,-50%) rotate(0deg);transition:transform .58s cubic-bezier(.15,.85,.35,1),opacity .58s ease-out`;
-    document.body.appendChild(s);
-    requestAnimationFrame(()=>{s.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+45}px)) rotate(${rot}deg) scale(.2)`;s.style.opacity='0';});
-    setTimeout(()=>s.remove(),600);
-  }
-},{passive:true});
+document.addEventListener('pointerdown',e=>spawnFx(e.clientX,e.clientY,9,false),{passive:true});
 </script></body></html>
