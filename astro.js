@@ -165,38 +165,42 @@ A_CONSTS.push(
   {s:'δ',t:'slime',eff:'promo',max:50,req:{typ:'村',lv:200}}
 ]},
 {id:'sparkle',name:'煌めく力座',bonus:'古代スキル所持効果+20%',stars:[
-  {s:'α',t:'skill',eff:'s_dir',max:100,req:{rar:'古代'}},
-  {s:'β',t:'skill',eff:'s_own_h',max:100,req:{rar:'古代'}},
-  {s:'γ',t:'skill',eff:'cd',max:100,req:{rar:'超越'}},
-  {s:'δ',t:'skill',eff:'s_own_h',max:100,req:{rar:'超越'}},
-  {s:'ε',t:'skill',eff:'s_own_h',max:100,req:{rar:'神話'}},
-  {s:'ζ',t:'skill',eff:'s_own_h',max:100,req:{rar:'神話'}}
+  {s:'α',t:'skill',eff:'sp_a',max:100,req:{rar:'古代'}},
+  {s:'β',t:'skill',eff:'sp_b',max:100,req:{rar:'古代'}},
+  {s:'γ',t:'skill',eff:'sp_c',max:100,req:{rar:'超越'}},
+  {s:'δ',t:'skill',eff:'sp_d',max:100,req:{rar:'超越'}},
+  {s:'ε',t:'skill',eff:'sp_e',max:100,req:{rar:'神話'}},
+  {s:'ζ',t:'skill',eff:'sp_e',max:100,req:{rar:'神話'}}
 ]},
 {id:'hands',name:'握り合った手座',bonus:'古代仲間所持効果+20%',stars:[
-  {s:'α',t:'comp',eff:'c_atk_h',max:100,req:{rar:'古代'}},
-  {s:'β',t:'comp',eff:'c_own_h',max:100,req:{rar:'古代'}},
-  {s:'γ',t:'comp',eff:'c_atk_h',max:100,req:{rar:'超越'}},
-  {s:'δ',t:'comp',eff:'c_own_h',max:100,req:{rar:'超越'}},
-  {s:'ε',t:'comp',eff:'c_own_h',max:100,req:{rar:'神話'}},
-  {s:'ζ',t:'comp',eff:'c_own_h',max:100,req:{rar:'神話'}}
+  {s:'α',t:'comp',eff:'hd_a',max:100,req:{rar:'古代'}},
+  {s:'β',t:'comp',eff:'hd_b',max:100,req:{rar:'古代'}},
+  {s:'γ',t:'comp',eff:'hd_c',max:100,req:{rar:'超越'}},
+  {s:'δ',t:'comp',eff:'hd_d',max:100,req:{rar:'超越'}},
+  {s:'ε',t:'comp',eff:'hd_e',max:100,req:{rar:'神話'}},
+  {s:'ζ',t:'comp',eff:'hd_e',max:100,req:{rar:'神話'}}
 ]},
 {id:'jelly',name:'輝くゼリー座',bonus:'全スライム固有スキルDMG+1000%',stars:[
-  {s:'α',t:'slime',eff:'uniq',max:100,req:{rar:'SSS',lv:300}},
-  {s:'β',t:'slime',eff:'uniq',max:100,req:{rar:'SS',lv:300}},
-  {s:'γ',t:'slime',eff:'promo_h',max:100,req:{rar:'SS',lv:300}},
-  {s:'δ',t:'slime',eff:'promo_h',max:100,req:{rar:'S',lv:300}},
-  {s:'ε',t:'slime',eff:'promo_h',max:100,req:{rar:'S',lv:300}},
-  {s:'ζ',t:'slime',eff:'promo_h',max:100,req:{rar:'A',lv:300}},
-  {s:'η',t:'slime',eff:'promo_h',max:100,req:{rar:'A',lv:300}}
+  {s:'α',t:'slime',eff:'jl_a',max:100,req:{rar:'SSS',lv:300}},
+  {s:'β',t:'slime',eff:'jl_b',max:100,req:{rar:'SS',lv:300}},
+  {s:'γ',t:'slime',eff:'jl_c',max:100,req:{rar:'SS',lv:300}},
+  {s:'δ',t:'slime',eff:'jl_d',max:100,req:{rar:'S',lv:300}},
+  {s:'ε',t:'slime',eff:'jl_d',max:100,req:{rar:'S',lv:300}},
+  {s:'ζ',t:'slime',eff:'jl_e',max:100,req:{rar:'A',lv:300}},
+  {s:'η',t:'slime',eff:'jl_e',max:100,req:{rar:'A',lv:300}}
 ]}
 );
 const starVal=(eff,lv)=>{if(lv<=0)return 0;const l=lv-1;return({
-  basic:50+4.505*l, basic_sp:50+50*l, uniq:50+.505*l, s_own:10+2.899*l, s_own_sp:10+15*l, s_own_h:10+3.02*l,
-  s_dir:10+9.899*l, c_own:10+4.899*l, c_own_sp:10+25*l, c_own_s:10+1.796*l, c_own_h:10+2.02*l,
-  c_atk:20+1.798*l, c_atk_sp:20+9*l, c_atk_h:20+1.92*l, pick:1+.091*l, cd:1+.192*l, cd_sp:1+l,
-  promo_s:10+1.796*l, promo:10+1.837*l, promo_sp:10+10*l, promo_h:10+1.505*l
+  basic:50+4.505*l, basic_sp:50+50*l, uniq:50+.505*l, s_own:10+2.899*l, s_own_sp:10+15*l,
+  s_dir:10+9.899*l, c_own:10+4.899*l, c_own_sp:10+25*l, c_own_s:10+1.796*l,
+  c_atk:20+1.798*l, c_atk_sp:20+9*l, pick:1+.091*l, cd:1+.192*l, cd_sp:1+l,
+  promo_s:10+1.796*l, promo:10+1.837*l, promo_sp:10+10*l,
+  sp_a:15+10*l, sp_b:15+5*l, sp_c:1+(20/99)*l, sp_d:15+(347/99)*l, sp_e:12+3*l,
+  hd_a:30+15*l, hd_b:10+2*l, hd_c:20+9*l, hd_d:15+(218/99)*l, hd_e:12+2*l,
+  jl_a:30+(20/99)*l, jl_b:25+(10/99)*l, jl_c:20+3*l, jl_d:15+2*l, jl_e:10+(149/99)*l
 }[eff]||0);};
-const EFF_LBL={basic:'基本DMG',basic_sp:'基本DMG',uniq:'固有スキルDMG',s_own:'スキル所持効果',s_own_sp:'スキル所持効果',s_own_h:'スキル所持効果',s_dir:'直接スキルDMG',c_own:'仲間所持効果',c_own_sp:'仲間所持効果',c_own_s:'仲間所持効果',c_own_h:'仲間所持効果',c_atk:'仲間ATK',c_atk_sp:'仲間ATK',c_atk_h:'仲間ATK',pick:'ピッケル速度',cd:'スキルCT短縮',cd_sp:'スキルCT短縮',promo_s:'スライム昇級効果',promo:'スライム昇級効果',promo_sp:'スライム昇級効果',promo_h:'スライム昇級効果',tag_鳥類:'鳥類タグ追加',tag_ネコ:'ネコタグ追加',tag_カエル:'カエルタグ追加'};
+const EFF_LBL={basic:'基本DMG',basic_sp:'基本DMG',uniq:'固有スキルDMG',jl_a:'固有スキルDMG',jl_b:'固有スキルDMG',s_own:'スキル所持効果',s_own_sp:'スキル所持効果',sp_b:'スキル所持効果',sp_d:'スキル所持効果',sp_e:'スキル所持効果',s_dir:'直接スキルDMG',sp_a:'直接スキルDMG',c_own:'仲間所持効果',c_own_sp:'仲間所持効果',c_own_s:'仲間所持効果',hd_b:'仲間所持効果',hd_d:'仲間所持効果',hd_e:'仲間所持効果',c_atk:'仲間ATK',c_atk_sp:'仲間ATK',hd_a:'仲間ATK',hd_c:'仲間ATK',pick:'ピッケル速度',cd:'スキルCT短縮',cd_sp:'スキルCT短縮',sp_c:'スキルCT短縮',promo_s:'スライム昇級効果',promo:'スライム昇級効果',promo_sp:'スライム昇級効果',jl_c:'スライム昇級効果',jl_d:'スライム昇級効果',jl_e:'スライム昇級効果',tag_鳥類:'鳥類タグ追加',tag_ネコ:'ネコタグ追加',tag_カエル:'カエルタグ追加'};
+const isEff=(e,t)=>({s_own:['s_own','s_own_sp','sp_b','sp_d','sp_e'],s_dir:['s_dir','sp_a'],c_own:['c_own','c_own_sp','c_own_s','hd_b','hd_d','hd_e'],c_atk:['c_atk','c_atk_sp','hd_a','hd_c'],promo:['promo','promo_s','promo_sp','jl_c','jl_d','jl_e'],uniq:['uniq','jl_a','jl_b']}[t]||[]).includes(e);
 const RAR_IDX=Object.fromEntries(A_RAR.map((r,i)=>[r,i]));
 const getOwnMult=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];if(ri>=6)return ri===6?2.3+0.03*(lv-1):3.0+0.06*(lv-1);const base=[5,22.5,101.24,455.58,2050.13,9225.59][ri],step=[0.486,5.682,25.57,115.07,517.77,2329.97][ri];return base+step*(lv-1);};
 const getCompAtk=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=[21.3,48.99,112.68,259.16,596.06,1370.94,3153.16,12665.95][ri];return base*(1+0.2*(lv-1));};
@@ -211,9 +215,9 @@ const A_I18N={
 const AT=k=>(A_I18N[lang]||A_I18N.ja)[k];
 const trRar=r=>AT('rar')[A_RAR.indexOf(r)]||r,trTyp=t=>AT('typ')[t]||t,trTag=g=>AT('tag')[g]||g;
 const EFF_TR={
-  en:{basic:'Basic DMG',basic_sp:'Basic DMG',uniq:'Unique Skill DMG',s_own:'Skill Owned Eff',s_own_sp:'Skill Owned Eff',s_own_h:'Skill Owned Eff',s_dir:'Direct Skill DMG',c_own:'Comp Owned Eff',c_own_sp:'Comp Owned Eff',c_own_s:'Comp Owned Eff',c_own_h:'Comp Owned Eff',c_atk:'Comp ATK',c_atk_sp:'Comp ATK',c_atk_h:'Comp ATK',pick:'Pickaxe Speed',cd:'Skill CD Red.',cd_sp:'Skill CD Red.',promo_s:'Slime Promo Eff',promo:'Slime Promo Eff',promo_sp:'Slime Promo Eff',promo_h:'Slime Promo Eff',tag_鳥類:'Add Bird Tag',tag_ネコ:'Add Cat Tag',tag_カエル:'Add Frog Tag'},
-  zh:{basic:'基本傷害',basic_sp:'基本傷害',uniq:'固有技能傷害',s_own:'技能持有效果',s_own_sp:'技能持有效果',s_own_h:'技能持有效果',s_dir:'直接技能傷害',c_own:'夥伴持有效果',c_own_sp:'夥伴持有效果',c_own_s:'夥伴持有效果',c_own_h:'夥伴持有效果',c_atk:'夥伴攻擊力',c_atk_sp:'夥伴攻擊力',c_atk_h:'夥伴攻擊力',pick:'十字鎬速度',cd:'技能冷卻縮減',cd_sp:'技能冷卻縮減',promo_s:'史萊姆晉升效果',promo:'史萊姆晉升效果',promo_sp:'史萊姆晉升效果',promo_h:'史萊姆晉升效果',tag_鳥類:'追加鳥類標籤',tag_ネコ:'追加貓標籤',tag_カエル:'追加青蛙標籤'},
-  ko:{basic:'기본 데미지',basic_sp:'기본 데미지',uniq:'고유 스킬 데미지',s_own:'스킬 보유 효과',s_own_sp:'스킬 보유 효과',s_own_h:'스킬 보유 효과',s_dir:'직접 스킬 데미지',c_own:'동료 보유 효과',c_own_sp:'동료 보유 효과',c_own_s:'동료 보유 효과',c_own_h:'동료 보유 효과',c_atk:'동료 공격력',c_atk_sp:'동료 공격력',c_atk_h:'동료 공격력',pick:'곡괭이 속도',cd:'스킬 쿨타임 감소',cd_sp:'스킬 쿨타임 감소',promo_s:'슬라임 승급 효과',promo:'슬라임 승급 효과',promo_sp:'슬라임 승급 효과',promo_h:'슬라임 승급 효과',tag_鳥類:'조류 태그 추가',tag_ネコ:'고양이 태그 추가',tag_カエル:'개구리 태그 추가'}
+  en:{basic:'Basic DMG',basic_sp:'Basic DMG',uniq:'Unique Skill DMG',jl_a:'Unique Skill DMG',jl_b:'Unique Skill DMG',s_own:'Skill Owned Eff',s_own_sp:'Skill Owned Eff',sp_b:'Skill Owned Eff',sp_d:'Skill Owned Eff',sp_e:'Skill Owned Eff',s_dir:'Direct Skill DMG',sp_a:'Direct Skill DMG',c_own:'Comp Owned Eff',c_own_sp:'Comp Owned Eff',c_own_s:'Comp Owned Eff',hd_b:'Comp Owned Eff',hd_d:'Comp Owned Eff',hd_e:'Comp Owned Eff',c_atk:'Comp ATK',c_atk_sp:'Comp ATK',hd_a:'Comp ATK',hd_c:'Comp ATK',pick:'Pickaxe Speed',cd:'Skill CD Red.',cd_sp:'Skill CD Red.',sp_c:'Skill CD Red.',promo_s:'Slime Promo Eff',promo:'Slime Promo Eff',promo_sp:'Slime Promo Eff',jl_c:'Slime Promo Eff',jl_d:'Slime Promo Eff',jl_e:'Slime Promo Eff',tag_鳥類:'Add Bird Tag',tag_ネコ:'Add Cat Tag',tag_カエル:'Add Frog Tag'},
+  zh:{basic:'基本傷害',basic_sp:'基本傷害',uniq:'固有技能傷害',jl_a:'固有技能傷害',jl_b:'固有技能傷害',s_own:'技能持有效果',s_own_sp:'技能持有效果',sp_b:'技能持有效果',sp_d:'技能持有效果',sp_e:'技能持有效果',s_dir:'直接技能傷害',sp_a:'直接技能傷害',c_own:'夥伴持有效果',c_own_sp:'夥伴持有效果',c_own_s:'夥伴持有效果',hd_b:'夥伴持有效果',hd_d:'夥伴持有效果',hd_e:'夥伴持有效果',c_atk:'夥伴攻擊力',c_atk_sp:'夥伴攻擊力',hd_a:'夥伴攻擊力',hd_c:'夥伴攻擊力',pick:'十字鎬速度',cd:'技能冷卻縮減',cd_sp:'技能冷卻縮減',sp_c:'技能冷卻縮減',promo_s:'史萊姆晉升效果',promo:'史萊姆晉升效果',promo_sp:'史萊姆晉升效果',jl_c:'史萊姆晉升效果',jl_d:'史萊姆晉升效果',jl_e:'史萊姆晉升效果',tag_鳥類:'追加鳥類標籤',tag_ネコ:'追加貓標籤',tag_カエル:'追加青蛙標籤'},
+  ko:{basic:'기본 데미지',basic_sp:'기본 데미지',uniq:'고유 스킬 데미지',jl_a:'고유 스킬 데미지',jl_b:'고유 스킬 데미지',s_own:'스킬 보유 효과',s_own_sp:'스킬 보유 효과',sp_b:'스킬 보유 효과',sp_d:'스킬 보유 효과',sp_e:'스킬 보유 효과',s_dir:'직접 스킬 데미지',sp_a:'직접 스킬 데미지',c_own:'동료 보유 효과',c_own_sp:'동료 보유 효과',c_own_s:'동료 보유 효과',hd_b:'동료 보유 효과',hd_d:'동료 보유 효과',hd_e:'동료 보유 효과',c_atk:'동료 공격력',c_atk_sp:'동료 공격력',hd_a:'동료 공격력',hd_c:'동료 공격력',pick:'곡괭이 속도',cd:'스킬 쿨타임 감소',cd_sp:'스킬 쿨타임 감소',sp_c:'스킬 쿨타임 감소',promo_s:'슬라임 승급 효과',promo:'슬라임 승급 효과',promo_sp:'슬라임 승급 효과',jl_c:'슬라임 승급 효과',jl_d:'슬라임 승급 효과',jl_e:'슬라임 승급 효과',tag_鳥類:'조류 태그 추가',tag_ネコ:'고양이 태그 추가',tag_カエル:'개구리 태그 추가'}
 };
 const trEff=e=>(EFF_TR[lang]&&EFF_TR[lang][e])||EFF_LBL[e];
 window.updateAstroLang=()=>{const ts=AT('tabs');for(let i=0;i<4;i++)if($('atab-'+i))$('atab-'+i).textContent=ts[i];if(!$('v-astro').classList.contains('hide'))renderAstro();};
@@ -283,7 +287,7 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
     let base=getOwnMult(it.rar,it.lv);
     if(compDone.lovecat&&it.tags.includes('ネコ'))base*=(1+lovecatLv*0.01);
     if(ri>=6)base*=ancCpB;
-    const bonus=(st&&st.eff.startsWith('c_own'))?(1+st.val/100):1;
+    const bonus=(st&&isEff(st.eff,'c_own'))?(1+st.val/100):1;
     const eff=base*bonus;
     if(ri>=6)cpMul*=(1+eff/100);else cpAdd+=eff/100;
   });
@@ -294,7 +298,7 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
     const st=starMap[it.nm],ri=RAR_IDX[it.rar];
     let base=getOwnMult(it.rar,it.lv);
     if(ri>=6)base*=ancSkB;
-    const bonus=(st&&st.eff.startsWith('s_own'))?(1+st.val/100):1;
+    const bonus=(st&&isEff(st.eff,'s_own'))?(1+st.val/100):1;
     const eff=base*bonus;
     if(ri>=6)skMul*=(1+eff/100);else skAdd+=eff/100;
   });
@@ -303,7 +307,7 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
   slPool.forEach(it=>{
     const st=starMap[it.nm];
     const base=getPromoEff(it.rar,it.pr);
-    const bonus=(st&&st.eff.startsWith('promo'))?(1+st.val/100):1;
+    const bonus=(st&&isEff(st.eff,'promo'))?(1+st.val/100):1;
     slMul*=(1+(base*bonus)/100);
   });
 
@@ -317,11 +321,9 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
   if(isGb){
     const mainIt=slPool.find(s=>s.nm===aSt.main);
     if(mainIt&&mainIt.rar==='SSS'&&mainSt&&mainSt.cid==='jelly'&&mainSt.s==='α')total+=25;
-    if(mainSt&&mainSt.eff==='uniq')total+=15+Math.log(1+mainSt.val/100)*4;
+    if(mainSt&&isEff(mainSt.eff,'uniq'))total+=15+Math.log(1+mainSt.val/100)*4;
     if(compDone.jelly)total+=Math.log(11);
     if(compDone.sgrade&&mainIt&&mainIt.rar==='S')total+=Math.log(51);
-  }else if(mainSt&&mainSt.eff==='uniq'){
-    total+=Math.log(1+mainSt.val/100)*0.3;
   }
 
   let eqBirds=0,eqCats=0,compAtkSum=0,birdAtkSum=0;
@@ -332,7 +334,7 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
     if(st&&st.eff.startsWith('tag_'))tgs.add(st.eff.slice(4));
     if(tgs.has('鳥類'))eqBirds++;
     if(tgs.has('ネコ'))eqCats++;
-    let atk=getCompAtk(it.rar,it.lv)*(1+(st&&st.eff.startsWith('c_atk')?st.val/100:0));
+    let atk=getCompAtk(it.rar,it.lv)*(1+(st&&isEff(st.eff,'c_atk')?st.val/100:0));
     if(tgs.has('カエル')&&compDone.rainy&&aSt.eqS.includes('黒雲'))atk*=4;
     if(tgs.has('ニワトリ')&&compDone.gchicken&&aSt.main==='オルニス')atk*=2;
     compAtkSum+=atk;
@@ -354,7 +356,7 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
     const coreNm=isTh?'雷':'悪霊召喚';
     aSt.eqS.forEach(nm=>{
       const sSt=starMap[nm];
-      if(sSt&&sSt.eff==='s_dir'){
+      if(sSt&&isEff(sSt.eff,'s_dir')){
         const w=(nm===coreNm)?2.5:(nm==='スライムプレス'||nm==='死神')?2.0:1.2;
         total+=Math.log(1+sSt.val/100)*w;
       }
