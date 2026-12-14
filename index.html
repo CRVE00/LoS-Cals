@@ -76,25 +76,27 @@ button:active{transform:scale(.98)}
     <div style="width:100%;height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden"><div id="boot-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#10b981,#38bdf8);transition:width .1s linear"></div></div>
   </div>
   <div id="splash-ready" class="hide" style="display:flex;flex-direction:column;align-items:center;position:relative;z-index:2">
-    <div id="sp-d0" class="sp-drop" style="position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;animation:floatY 3s ease-in-out infinite">
-      <div style="position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(52,211,153,.45);animation:sp 14s linear infinite"></div>
-      <div style="position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.25),transparent 70%)"></div>
-      <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org" style="filter:drop-shadow(0 0 10px rgba(52,211,153,.65))">
-        <defs>
-          <linearGradient id="slimeGrad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#6ee7b7"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#0284c7"/>
-          </linearGradient>
-        </defs>
-        <path d="M32 10C18 10 8 23 8 37C8 48 17 54 32 54C47 54 56 48 56 37C56 23 46 10 32 10Z" fill="url(#slimeGrad)" stroke="#a7f3d0" stroke-width="2"/>
-        <path d="M21 21C24 17 29 15 34 15" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-        <circle cx="24" cy="36" r="3.2" fill="#052e16"/><circle cx="40" cy="36" r="3.2" fill="#052e16"/>
-        <path d="M28 42Q32 45 36 42" stroke="#052e16" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
+    <div id="sp-d0" class="sp-drop" style="margin-bottom:18px">
+      <div style="position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;animation:floatY 3s ease-in-out infinite">
+        <div style="position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(52,211,153,.45);animation:sp 14s linear infinite"></div>
+        <div style="position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.25),transparent 70%)"></div>
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org" style="filter:drop-shadow(0 0 10px rgba(52,211,153,.65))">
+          <defs>
+            <linearGradient id="slimeGrad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6ee7b7"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 10C18 10 8 23 8 37C8 48 17 54 32 54C47 54 56 48 56 37C56 23 46 10 32 10Z" fill="url(#slimeGrad)" stroke="#a7f3d0" stroke-width="2"/>
+          <path d="M21 21C24 17 29 15 34 15" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+          <circle cx="24" cy="36" r="3.2" fill="#052e16"/><circle cx="40" cy="36" r="3.2" fill="#052e16"/>
+          <path d="M28 42Q32 45 36 42" stroke="#052e16" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
     </div>
     <div id="sp-d1" class="sp-drop" style="font-size:11px;letter-spacing:.25em;color:#34d399;font-weight:700;margin-bottom:6px">LEGEND OF SLIME // SUITE</div>
     <h1 id="sp-d2" class="sp-drop" style="margin:0 0 8px;font-size:1.65rem;font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,#fff,#a7f3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Legend of Slime Integrated Tool</h1>
     <div id="sp-d3" class="sp-drop" style="font-size:12px;color:#94a3b8;margin-bottom:28px">Astrology Optimizer &amp; Theorycraft Utility <span style="color:#34d399;border:1px solid rgba(52,211,153,.4);padding:1px 7px;border-radius:99px;font-size:11px;margin-left:4px">version α</span></div>
-    <button type="button" id="btn-start" class="sp-drop" onclick="startApp(event)" style="padding:14px 48px;font-size:15px;letter-spacing:.18em;border-radius:99px;box-shadow:0 0 24px rgba(16,185,129,.45);animation:pulseBtn 2s infinite;cursor:pointer;position:relative;z-index:5">START</button>
+    <button type="button" id="btn-start" class="sp-drop" onclick="startApp(event)" style="padding:14px 48px;font-size:15px;letter-spacing:.18em;border-radius:99px;box-shadow:0 0 24px rgba(16,185,129,.45);cursor:pointer;position:relative;z-index:5">START</button>
   </div>
 </div>
 <div id="v-home">
