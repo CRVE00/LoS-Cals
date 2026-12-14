@@ -1,155 +1,285 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>スライム伝説 統合ツール</title>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Slime Legend Integrated Tool</title>
 <style>
-:root{--bg:#090b0f;--surface:rgba(19,22,28,.84);--surface2:#1b1f27;--border:rgba(255,255,255,.08);--border-hi:#384050;--text:#f1f5f9;--muted:#94a3b8;--accent:#34d399;--accent-bg:rgba(52,211,153,.12);--danger:#f87171}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 50% -10%,rgba(52,211,153,.14),transparent 55%),radial-gradient(rgba(255,255,255,.065) 1px,transparent 1px);background-size:100% 100%,22px 22px;background-attachment:fixed;animation:bgDrift 18s linear infinite;color:var(--text);padding:16px 14px 32px;max-width:480px;margin:auto;line-height:1.5;font-size:14px}
-h2{margin:10px 0 14px;font-size:1.1rem;font-weight:700;letter-spacing:.02em;color:#fff;display:flex;align-items:center;gap:8px}
-h2::before{content:"";display:inline-block;width:3px;height:16px;background:var(--accent);border-radius:2px}
-button,input,select,textarea{font-family:inherit;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13.5px;transition:all .18s ease;outline:none}
-select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:30px;font-weight:600;color:#e2e8f0;background-color:#151922;background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0)),url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat,no-repeat;background-position:0 0,right 9px center;background-size:100% 100%,14px 14px;border:1px solid rgba(52,211,153,.28);border-left:3px solid #34d399;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.25)}
-select:hover{border-color:rgba(52,211,153,.65);background-color:#1a202c;box-shadow:0 0 12px rgba(52,211,153,.18)}
-select:focus,input:focus,textarea:focus{border-color:var(--accent);background-color:#1e2533;box-shadow:0 0 0 2px rgba(52,211,153,.22)}
-button{cursor:pointer;background:#10b981;color:#052e16;border:1px solid #34d399;font-weight:700}
-button:hover{background:#34d399}
-button:active{transform:scale(.98)}
-.sub{background:var(--surface2);color:var(--text);border:1px solid var(--border);font-weight:500}
-.sub:hover{background:#232833;border-color:var(--border-hi)}
-.grid{display:grid;gap:8px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
-#v-home>.grid:first-of-type{grid-template-columns:1fr 1fr;gap:9px}
-#v-home>.grid:first-of-type button{background:var(--surface);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);border:1px solid var(--border);padding:14px 10px;text-align:left;font-weight:600;font-size:13px;border-radius:10px}
-#v-home>.grid:first-of-type button:hover{border-color:var(--accent);background:var(--surface2)}
-.card{background:var(--surface);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border);padding:14px;border-radius:12px;margin-bottom:12px}
-.hide{display:none!important}
-.res{background:rgba(13,18,24,.9);border:1px solid var(--border-hi);border-left:3px solid var(--accent);padding:12px 14px;border-radius:8px;margin-top:12px;line-height:1.65;font-size:13.5px;word-break:break-word}
-.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}.row:last-child{margin-bottom:0}.row input,.row select{width:52%}
-#disp{width:100%;text-align:right;font-size:21px;margin-bottom:4px;background:#07090c;border-color:var(--border);padding:12px;font-family:monospace;border-radius:8px}
-#ans{text-align:right;font-size:19px;font-weight:700;color:var(--accent);min-height:28px;margin-bottom:10px;padding-right:4px;font-family:monospace;word-break:break-all}
-.tag{display:inline-flex;align-items:center;background:var(--accent-bg);border:1px solid rgba(52,211,153,.35);color:var(--accent);border-radius:6px;padding:4px 8px;margin:2px;font-size:12px}.tag b{margin-left:6px;color:var(--danger);cursor:pointer}
-.rk-SH{color:#94a3b8}.rk-F{color:#9ca3af;font-weight:700}.rk-A{color:#fbbf24;font-weight:700}.rk-S{color:#2dd4bf;font-weight:700}.rk-SS,.rk-PU{color:#fb7185;font-weight:700}.rk-SSS{display:inline-block;line-height:1.15;background:linear-gradient(90deg,#38bdf8,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:800}
-.atab{padding:8px 4px;font-size:12px;text-align:center;border-radius:7px}.atab.act{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent);font-weight:700}
-.arow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;gap:6px}
-.arow input,.arow select{padding:6px 8px;font-size:13px}
-.pbar{width:100%;height:8px;background:#07090c;border:1px solid var(--border);border-radius:99px;overflow:hidden;margin:8px 0}.pfill{height:100%;background:var(--accent);width:0%;transition:width .15s}
-.dex-grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.dex-it{font-size:11px;padding:3px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface2)}.dex-it.un{opacity:.3;filter:grayscale(1)}
-#loader{position:fixed;inset:0;background:rgba(9,11,15,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .12s ease}
-#loader.show{opacity:1;pointer-events:auto}
-.spin{width:30px;height:30px;border:2.5px solid rgba(52,211,153,.2);border-top-color:#34d399;border-radius:50%;animation:sp .6s linear infinite}
-.fx-rip{position:fixed;border-radius:50%;border:2px solid rgba(52,211,153,.85);box-shadow:0 0 12px rgba(52,211,153,.5),inset 0 0 8px rgba(255,255,255,.3);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:10000;animation:fxRip .55s cubic-bezier(.16,1,.3,1) forwards}
-.fx-shd{position:fixed;pointer-events:none;z-index:10001;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(52,211,153,.38) 55%,rgba(56,189,248,.22));border:1px solid rgba(255,255,255,.65);box-shadow:0 0 6px rgba(52,211,153,.4);will-change:transform,opacity}
-@keyframes sp{to{transform:rotate(360deg)}}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes pulseBtn{0%,100%{box-shadow:0 0 20px rgba(16,185,129,.45)}50%{box-shadow:0 0 34px rgba(52,211,153,.85)}}
-@keyframes bgDrift{0%{background-position:0 0,0 0}100%{background-position:0 0,44px 44px}}
-@keyframes fxRip{0%{width:0;height:0;opacity:1}100%{width:110px;height:110px;opacity:0}}
-</style></head><body>
-<canvas id="bg-fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1"></canvas>
-<div id="v-splash" style="position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,rgba(16,185,129,.18),#07090d 72%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;z-index:9998;transition:opacity .45s ease,transform .45s ease">
-  <div style="position:relative;width:88px;height:88px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;animation:floatY 3s ease-in-out infinite">
-    <div style="position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(52,211,153,.45);animation:sp 14s linear infinite"></div>
-    <div style="position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.25),transparent 70%)"></div>
-    <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org" style="filter:drop-shadow(0 0 10px rgba(52,211,153,.65))">
-      <defs>
-        <linearGradient id="slimeGrad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#6ee7b7"/><stop offset="55%" stop-color="#10b981"/><stop offset="100%" stop-color="#0284c7"/>
-        </linearGradient>
-      </defs>
-      <path d="M32 10C18 10 8 23 8 37C8 48 17 54 32 54C47 54 56 48 56 37C56 23 46 10 32 10Z" fill="url(#slimeGrad)" stroke="#a7f3d0" stroke-width="2"/>
-      <path d="M21 21C24 17 29 15 34 15" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-      <circle cx="24" cy="36" r="3.2" fill="#052e16"/><circle cx="40" cy="36" r="3.2" fill="#052e16"/>
-      <path d="M28 42Q32 45 36 42" stroke="#052e16" stroke-width="2.4" stroke-linecap="round"/>
+@import url('https://googleapis.com');
+:root{--bg:#0b0e11;--card:#151a21;--in:#0d1015;--bd:#28313d;--tx:#e2e8f0;--sub:#8b95a5;--acc:#10b981;--gold:#f59e0b;--red:#ef4444;--blue:#3b82f6;--purp:#a855f7}
+*{box-sizing:border-box;font-family:'Noto Sans JP',sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--tx);margin:0;padding:0;user-select:none}
+#bg-cvs,#fx-cvs{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg-cvs{z-index:0}#fx-cvs{z-index:9998}
+
+/* スタート＆ローディング画面（英語固定） */
+#splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#17202b 0%,#0b0e11 100%);z-index:9000;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;overflow:hidden}
+.sp-inner{width:100%;max-width:360px;text-align:center;position:relative}
+#load-wrap{width:100%;transition:opacity .3s ease,transform .3s ease}
+#load-wrap.hide{opacity:0;transform:scale(.95);pointer-events:none;position:absolute;inset:0}
+.bar-bg{width:100%;height:6px;background:#1e2631;border-radius:3px;overflow:hidden;border:1px solid #2d3748;margin-bottom:10px}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--acc),#34d399);box-shadow:0 0 12px var(--acc);transition:width .05s linear}
+.sp-load-row{display:flex;justify-content:space-between;font-family:'Orbitron',sans-serif;font-size:11px;color:var(--acc);letter-spacing:1px}
+#start-drop{display:none;flex-direction:column;align-items:center}
+#start-drop.show{display:flex}
+.drop-item{opacity:0;transform:translateY(-140px)}
+.drop-item.fall{animation:dropBounce .65s cubic-bezier(.22,1.25,.36,1) forwards}
+@keyframes dropBounce{0%{opacity:0;transform:translateY(-140px)}65%{opacity:1;transform:translateY(8px)}82%{transform:translateY(-4px)}100%{opacity:1;transform:translateY(0)}}
+.sp-icon{width:76px;height:76px;margin:0 auto 14px;filter:drop-shadow(0 0 16px rgba(16,185,129,.45))}
+.sp-title{font-family:'Orbitron',sans-serif;font-size:32px;font-weight:900;letter-spacing:3px;color:#fff;text-shadow:0 0 18px rgba(16,185,129,.45);margin-bottom:4px}
+.sp-sub{font-family:'Orbitron',sans-serif;font-size:11px;color:var(--acc);letter-spacing:2.5px;margin-bottom:26px;font-weight:800}
+.sp-btn{background:linear-gradient(135deg,var(--acc),#059669);color:#051b11;font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900;letter-spacing:2px;padding:16px 32px;border-radius:12px;border:none;box-shadow:0 0 24px rgba(16,185,129,.4);cursor:pointer;width:100%}
+.sp-btn:active{transform:scale(.97)}
+.sp-sys{font-family:'Orbitron',sans-serif;font-size:10px;color:var(--sub);letter-spacing:1.5px;margin-top:20px}
+
+/* 白い衝撃波＆上下シャッター暗転 */
+#shockwave{position:fixed;width:40px;height:40px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 70%);box-shadow:0 0 40px #fff,inset 0 0 25px #fff;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;z-index:9500}
+#shockwave.boom{animation:shockExpand .55s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes shockExpand{0%{transform:translate(-50%,-50%) scale(0);opacity:1}70%{opacity:.85}100%{transform:translate(-50%,-50%) scale(45);opacity:0}}
+#curtain{position:fixed;inset:0;background:#000;z-index:9600;transform:translateY(-100%);pointer-events:none}
+#curtain.close{transition:transform .34s cubic-bezier(.4,0,.2,1);transform:translateY(0%)}
+#curtain.open{transition:transform .38s cubic-bezier(.4,0,.2,1);transform:translateY(100%)}
+
+#app{display:none;max-width:480px;margin:0 auto;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 60px;position:relative;z-index:1;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* ヘッダー＆タイトル */
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.header-row h2{margin:0;flex:1}
+.ver-badge{background:var(--card);border:1px solid var(--bd);color:var(--acc);padding:4px 10px;border-radius:12px;font-size:11px;font-weight:900;letter-spacing:.5px;white-space:nowrap}
+h2{font-size:17px;border-left:4px solid var(--acc);padding-left:10px;margin:0 0 14px;color:#fff;letter-spacing:.5px}
+
+/* フラットメニュー（左背景アイコン＋右名称） */
+.menu-grid{display:flex;flex-direction:column;gap:9px}
+.m-btn{position:relative;display:flex;align-items:center;justify-content:flex-end;height:54px;padding:0 16px 0 92px;background-color:#0e1217;border:1px solid #26303d;border-radius:10px;color:#f1f5f9;font-size:14px;font-weight:800;text-align:right;cursor:pointer;overflow:hidden;transition:border-color .15s,background-color .15s}
+.m-btn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:88px;background-repeat:no-repeat;background-position:left center;background-size:auto 100%;opacity:.92;pointer-events:none}
+.m-btn::after{content:'';position:absolute;left:42px;top:0;bottom:0;width:54px;background:linear-gradient(90deg,rgba(14,18,23,0) 0%,#0e1217 100%);pointer-events:none}
+.m-btn span{position:relative;z-index:2;letter-spacing:.3px}
+.m-btn:active{background-color:#161d26;border-color:var(--acc)}
+.m-btn:active::after{background:linear-gradient(90deg,rgba(22,29,38,0) 0%,#161d26 100%)}
+
+/* 各機能アイコン（icons/ フォルダ内の黒背景透過PNG） */
+.m-btn.ic-magic::before{background-image:url('icons/magic.png')}
+.m-btn.ic-gear::before{background-image:url('icons/gear.png')}
+.m-btn.ic-rush::before{background-image:url('icons/rush.png')}
+.m-btn.ic-boss::before{background-image:url('icons/boss.png')}
+.m-btn.ic-alchemy::before{background-image:url('icons/alchemy.png')}
+.m-btn.ic-astro::before{background-image:url('icons/astro.png')}
+.m-btn.ic-tool{padding-left:18px;border-left:3px solid #3b4758}
+.m-btn.ic-tool::before,.m-btn.ic-tool::after{display:none}
+
+/* 汎用UIパーツ */
+.btn{background:var(--acc);color:#062117;border:none;padding:12px;border-radius:8px;font-weight:900;font-size:13px;cursor:pointer;width:100%}
+.btn:active{opacity:.85}
+.btn-sub{background:#232b36;color:var(--tx)}
+.btn-gold{background:var(--gold);color:#271500}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-purp{background:var(--purp);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.back{background:var(--card);color:var(--sub);border:1px solid var(--bd);padding:8px 14px;border-radius:6px;margin-bottom:14px;font-size:13px;font-weight:bold;cursor:pointer;display:inline-block}
+.back:active{background:#1e2631}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center}
+label{display:block;font-size:11px;color:var(--sub);margin:6px 0 4px;font-weight:bold}
+input,select,textarea{width:100%;padding:10px;background:var(--in);border:1px solid var(--bd);border-radius:6px;color:#fff;font-size:14px;outline:none;user-select:text}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%238b95a5' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 10px center;background-size:14px;padding-right:30px}
+
+/* 言語・引き継ぎエリア */
+.lang-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
+.lang-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lang-row label{margin:0;font-size:12px;color:var(--tx)}
+.lang-row select{width:140px;padding:8px 28px 8px 10px;font-size:13px}
+.lang-note{font-size:11px;color:var(--sub);margin-top:8px;line-height:1.4}
+.io-box{margin-top:12px;padding-top:12px;border-top:1px dashed var(--bd)}
+.io-box textarea{height:44px;font-size:11px;font-family:monospace;resize:none;margin-bottom:8px}
+/* 計算結果・ログ */
+.res{background:var(--in);border-left:4px solid var(--acc);padding:12px;margin-top:12px;border-radius:0 8px 8px 0;font-size:13px;line-height:1.6}
+.res.gold{border-color:var(--gold)}.res.purp{border-color:var(--purp)}.res.blue{border-color:var(--blue)}
+.val{font-size:20px;font-weight:900;color:var(--acc)}.val.gold{color:var(--gold)}.val.purp{color:var(--purp)}.val.blue{color:var(--blue)}
+.log{max-height:160px;overflow-y:auto;background:var(--in);border:1px solid var(--bd);border-radius:6px;padding:8px;margin-top:10px;font-size:12px;line-height:1.5;user-select:text}
+.log div{border-bottom:1px solid #1a212b;padding:3px 0}.log div:last-child{border:none}
+.c-ss{color:var(--gold);font-weight:bold}.c-sss{color:#f43f5e;font-weight:bold}.c-s{color:var(--purp)}.c-a{color:var(--blue)}
+
+/* 計算機・メモ帳 */
+.c-tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--bd)}
+.c-tab{background:#1c232d;color:var(--sub);border:1px solid var(--bd);padding:6px 12px;border-radius:6px;font-size:12px;font-weight:bold;white-space:nowrap;cursor:pointer}
+.c-tab.act{background:var(--acc);color:#062117;border-color:var(--acc)}
+.c-disp{width:100%;background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:12px;text-align:right;font-family:monospace;margin-bottom:10px}
+.c-expr{font-size:14px;color:var(--sub);min-height:20px;word-break:break-all}
+.c-ans{font-size:24px;font-weight:900;color:#fff;margin-top:4px;word-break:break-all}
+.c-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.c-key{background:#1c232d;color:#fff;border:1px solid var(--bd);border-radius:8px;padding:13px 0;font-size:15px;font-weight:bold;text-align:center;cursor:pointer}
+.c-key:active{background:#2d3748}
+.c-key.op{background:#172536;color:#60a5fa}.c-key.eq{background:var(--acc);color:#062117;border:none}.c-key.cl{background:#2c181d;color:#f87171}
+.adv-box{display:none;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed var(--bd)}
+.adv-box.open{display:grid}
+.c-key.adv{background:#1b1829;color:#c084fc;font-size:12px;padding:10px 0}
+.var-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.var-chip{background:#172536;border:1px solid #2b4464;color:#93c5fd;padding:4px 8px;border-radius:6px;font-size:11px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.var-chip span{color:#f87171;font-weight:bold;padding:0 2px}
+#memo-txt{height:240px;font-size:14px;line-height:1.6;resize:none}
+
+/* 占星術用スタイル */
+.a-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}
+.a-tab{background:#1c232d;color:var(--sub);border:1px solid var(--bd);padding:8px 0;border-radius:6px;font-size:12px;font-weight:bold;text-align:center;cursor:pointer}
+.a-tab.act{background:var(--purp);color:#fff;border-color:var(--purp)}
+.a-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-height:260px;overflow-y:auto;padding-right:2px}
+.a-chk{display:flex;align-items:center;gap:6px;background:var(--in);border:1px solid var(--bd);padding:7px 8px;border-radius:6px;font-size:12px;cursor:pointer}
+.a-chk input{width:auto;margin:0;accent-color:var(--purp)}
+.a-chk.on{border-color:var(--purp);background:#1e162b}
+.a-slot{background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:10px;margin-bottom:8px}
+.a-slot-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:bold;color:var(--purp)}
+.a-eff{font-size:11px;color:var(--gold);background:#241c11;border:1px solid #4d3818;padding:4px 8px;border-radius:4px;margin-top:6px}
+.a-res-card{background:var(--in);border:1px solid #3b2854;border-left:4px solid var(--purp);border-radius:6px;padding:10px;margin-bottom:8px;font-size:12px;line-height:1.6}
+.a-badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:bold;margin-right:4px}
+.b-SSS{background:#4c1d24;color:#fda4af}.b-SS{background:#452c11;color:#fcd34d}.b-S{background:#361d4c;color:#d8b4fe}.b-A{background:#172a4c;color:#93c5fd}
+.view{display:none}.view.act{display:block}
+</style>
+</head>
+<body>
+<canvas id="bg-cvs"></canvas>
+<canvas id="fx-cvs"></canvas>
+<div id="shockwave"></div>
+<div id="curtain"></div>
+
+<!-- スタート画面（英語固定・自動ロード→落下→白衝撃波→上下シャッター） -->
+<div id="splash">
+ <div class="sp-inner">
+  <div id="load-wrap">
+   <div class="bar-bg"><div class="bar-fill" id="bar-fill"></div></div>
+   <div class="sp-load-row"><span>LOADING SYSTEM...</span><span id="load-pct">0%</span></div>
+  </div>
+  <div id="start-drop">
+   <div class="sp-icon drop-item" id="d-icon">
+    <svg viewBox="0 0 100 100" width="100%" height="100%">
+     <path d="M50 15 C22 15 10 42 10 68 C10 85 25 90 50 90 C75 90 90 85 90 68 C90 42 78 15 50 15 Z" fill="#10b981" stroke="#34d399" stroke-width="3"/>
+     <path d="M26 35 Q36 22 48 24" fill="none" stroke="#a7f3d0" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+     <ellipse cx="36" cy="56" rx="4.5" ry="7" fill="#051b11"/><ellipse cx="64" cy="56" rx="4.5" ry="7" fill="#051b11"/>
+     <circle cx="34.5" cy="53.5" r="1.8" fill="#fff"/><circle cx="62.5" cy="53.5" r="1.8" fill="#fff"/>
     </svg>
+   </div>
+   <div class="sp-title drop-item" id="d-title">SLIME OS</div>
+   <div class="sp-sub drop-item" id="d-sub">LEGEND OF SLIME TOOLKIT</div>
+   <button class="sp-btn drop-item" id="d-btn" onclick="launchApp(event)">LAUNCH SYSTEM</button>
+   <div class="sp-sys drop-item" id="d-sys">SYSTEM READY // VER 2.0</div>
   </div>
-  <div style="font-size:11px;letter-spacing:.25em;color:#34d399;font-weight:700;margin-bottom:6px">LEGEND OF SLIME // SUITE</div>
-  <h1 style="margin:0 0 8px;font-size:1.65rem;font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,#fff,#a7f3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent">スライム伝説 統合ツール</h1>
-  <div style="font-size:12px;color:#94a3b8;margin-bottom:28px">Astrology Optimizer &amp; Theorycraft Utility <span style="color:#34d399;border:1px solid rgba(52,211,153,.4);padding:1px 7px;border-radius:99px;font-size:11px;margin-left:4px">version α</span></div>
-  <button id="btn-start" onclick="startApp()" style="padding:14px 48px;font-size:15px;letter-spacing:.18em;border-radius:99px;box-shadow:0 0 24px rgba(16,185,129,.45);animation:pulseBtn 2s infinite">START</button>
-  <div id="boot-box" class="hide" style="width:100%;max-width:300px;margin-top:20px">
-    <div style="display:flex;justify-content:space-between;font-size:11px;font-family:monospace;color:#34d399;margin-bottom:6px"><span id="boot-msg">INITIALIZING...</span><span id="boot-pct">0%</span></div>
-    <div style="width:100%;height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden"><div id="boot-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#10b981,#38bdf8);transition:width .1s linear"></div></div>
+ </div>
+</div>
+
+<div id="app">
+ <!-- ホーム画面 -->
+ <div id="v-home" class="view act">
+  <div class="header-row">
+   <h2>スライム伝説 統合ツール</h2>
+   <span class="ver-badge">version α</span>
   </div>
+  <div class="menu-grid">
+   <button class="m-btn ic-magic" onclick="go('v-magic')"><span>マジック理論値</span></button>
+   <button class="m-btn ic-gear" onclick="go('v-gear')"><span>武具理論値</span></button>
+   <button class="m-btn ic-rush" onclick="go('v-rush')"><span>水晶ラッシュ (426~)</span></button>
+   <button class="m-btn ic-boss" onclick="go('v-boss')"><span>ボスHP推定</span></button>
+   <button class="m-btn ic-alchemy" onclick="go('v-gacha')"><span>黄金の錬金釜</span></button>
+   <button class="m-btn ic-astro" onclick="go('v-astro')"><span>占星術最適化</span></button>
+   <button class="m-btn ic-tool" onclick="go('v-calc')"><span>計算機 (拡張付)</span></button>
+   <button class="m-btn ic-tool" onclick="go('v-memo')"><span>メモ帳</span></button>
+  </div>
+  <div class="lang-box">
+   <div class="lang-row">
+    <label for="lang-sel">Language</label>
+    <select id="lang-sel" onchange="setLang(this.value)">
+     <option value="ja">日本語</option>
+     <option value="en">English</option>
+     <option value="zh">繁體中文</option>
+     <option value="ko">한국어</option>
+    </select>
+   </div>
+   <div class="lang-note">* English names follow the global version.</div>
+   <div class="io-box">
+    <textarea id="io-txt" placeholder="引き継ぎコード出力 / 貼り付けて復元"></textarea>
+    <div class="row">
+     <button class="btn btn-sub" style="padding:8px;font-size:12px" onclick="expData()">発行＆コピー</button>
+     <button class="btn btn-blue" style="padding:8px;font-size:12px" onclick="impData()">コード復元</button>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div id="v-magic" class="view"></div>
+ <div id="v-gear" class="view"></div>
+ <div id="v-rush" class="view"></div>
+ <div id="v-boss" class="view"></div>
+ <div id="v-gacha" class="view"></div>
+ <div id="v-astro" class="view"></div>
+ <div id="v-calc" class="view"></div>
+ <div id="v-memo" class="view"></div>
 </div>
-<div id="v-home">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px"><h2 id="t-title" style="margin:0">スライム伝説 統合ツール</h2><button class="sub" style="padding:4px 10px;font-size:12px;color:#34d399;border-color:rgba(52,211,153,.35)" onclick="go('ver')">version α</button></div>
-  <div class="grid"><button id="b-magic" onclick="go('magic')">マジック理論値</button><button id="b-gear" onclick="go('gear')">武具理論値</button><button id="b-crystal" onclick="go('crystal')">水晶ラッシュ (426~)</button><button id="b-stage" onclick="go('stage')">ボスHP推定</button><button id="b-gacha" onclick="go('gacha')">黄金の錬金釜</button><button id="b-astro" onclick="go('astro')">占星術 最適振り分け</button><button id="b-calc" onclick="go('calc')">計算機 (拡張付)</button><button id="b-memo" onclick="go('memo')">メモ帳</button></div>
-  <div class="card" style="margin-top:12px"><div class="row"><span>Language</span><select id="sel-lang" onchange="setLang(this.value)"><option value="ja">日本語</option><option value="en">English (翻訳ガバガバ)</option><option value="zh">繁體中文 (翻譯超隨便)</option><option value="ko">한국어 (번역 엉성함)</option></select></div><div id="lang-note" style="font-size:11px;color:#fb7185;margin-bottom:8px">※日本語以外の翻訳はガバガバです（機械翻訳）</div><textarea id="code-io" rows="2" style="width:100%" placeholder="引き継ぎコード出力 / 貼り付けて復元"></textarea><div class="grid g2" style="margin-top:8px"><button id="b-exp" class="sub" onclick="expData()">発行＆コピー</button><button id="b-imp" class="sub" onclick="impData()">コード復元</button></div></div>
-</div>
-<div id="v-magic" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-magic">マジックアイテム理論値</h2><div class="card"><div class="row"><span id="l-mcore">総核数 (A-Z可)</span><input id="m-core" value="1000" oninput="save()"></div><div id="m-inputs"></div><button id="b-mcalc" style="width:100%" onclick="calcOpt('m')">理論値を計算</button><div id="m-res" class="res hide"></div></div></div>
-<div id="v-gear" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-gear">武具理論値</h2><div class="card"><div class="row"><span id="l-gcore">総ハンマー数 (A-Z可)</span><input id="g-core" value="1000" oninput="save()"></div><div id="g-inputs"></div><button id="b-gcalc" style="width:100%" onclick="calcOpt('g')">理論値を計算</button><div id="g-res" class="res hide"></div></div></div>
-<div id="v-crystal" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-crystal">水晶ラッシュ (426個以降)</h2><div class="card"><div class="row"><span id="l-cin">426以降の所持水晶</span><input id="c-in" value="100" oninput="calcCry()"></div><div id="c-res" class="res"></div></div></div>
-<div id="v-stage" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-stage">ボスHP推定</h2><div class="card"><div class="row"><span id="l-sin">ステージ数 (1~)</span><input id="s-in" value="1000" oninput="calcStg()"></div><div id="s-res" class="res"></div></div></div>
-<div id="v-gacha" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-gacha">黄金の錬金釜</h2><div class="card"><div class="row" style="margin-bottom:6px"><b id="g-jel">所持金ゼリー: 100</b><span id="g-utc" style="font-size:12px;color:#94a3b8"></span></div><div id="g-pity" style="font-size:13px;color:#fb7185;margin-bottom:8px"></div><div class="card" style="padding:8px;margin-bottom:8px;background:rgba(10,12,16,.6)"><div id="l-pu" style="font-size:12px;color:#94a3b8;margin-bottom:4px">ピックアップ設定 (なし / SS 3体選択)</div><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:4px"><select id="pu0" onchange="setPu()"></select><select id="pu1" onchange="setPu()"></select><select id="pu2" onchange="setPu()"></select></div></div><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px"><button id="b-g1" onclick="pullG(1)">1回召喚 (1)</button><button id="b-g10" onclick="pullG(10)">10回召喚 (10)</button><button id="b-gss" onclick="pullG(-1)">SS出るまで</button></div><div id="g-cur" class="res hide"></div><div class="grid g2" style="margin-top:8px"><button id="gtab-0" class="sub atab act" onclick="setGTab(0)">累計獲得リスト</button><button id="gtab-1" class="sub atab" onclick="setGTab(1)">スライム図鑑</button></div><div id="g-bag" class="res" style="margin-top:6px"></div><button id="b-grst" class="sub" style="width:100%;margin-top:8px" onclick="rstG()">履歴リセット</button></div></div>
-<div id="v-astro" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-astro">占星術 最適振り分け</h2><div class="grid g4" style="margin-bottom:8px"><button id="atab-0" class="sub atab act" onclick="setATab(0)">①編成・軸</button><button id="atab-1" class="sub atab" onclick="setATab(1)">②星座・星Lv</button><button id="atab-2" class="sub atab" onclick="setATab(2)">③所持育成</button><button id="atab-3" class="sub atab" onclick="setATab(3)">④最適計算</button></div><div id="astro-body"></div></div>
-<div id="v-calc" class="hide">
-  <div class="row"><button class="sub b-back" onclick="go('home')">← ホーム</button><div><button class="sub" id="btn-deg" onclick="toggleDeg()">RAD</button> <button class="sub" id="btn-fmt" onclick="toggleFmt()">表記: A-Z</button> <button class="sub" id="btn-ext" onclick="toggleExt()">拡張機能</button></div></div>
-  <div id="calc-tabs" style="display:flex;gap:4px;overflow-x:auto;margin-bottom:6px;padding-bottom:2px"></div>
-  <div class="card"><input id="disp" placeholder="式を入力" oninput="save()"><div id="ans">0</div><div id="ext-panel" class="hide" style="margin-bottom:8px;border-bottom:1px solid #333;padding-bottom:8px"><div id="ext-btns" class="grid g5" style="margin-bottom:6px"></div><div class="row"><input id="v-name" placeholder="変数名" style="width:28%"><input id="v-val" placeholder="値 (例:10A)" style="width:48%"><button id="b-vadd" onclick="addVar()" style="width:22%">追加</button></div><div id="var-list"></div></div><div id="std-btns" class="grid g4"></div></div>
-</div>
-<div id="v-memo" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-memo">メモ帳</h2><div class="card"><div class="row"><select id="memo-sel" style="width:42%" onchange="selMemo(+this.value)"></select><input id="memo-title" style="width:56%" placeholder="題名" oninput="updMemo()"></div><textarea id="memo-txt" rows="13" style="width:100%" placeholder="メモ（自動保存）" oninput="updMemo()"></textarea></div></div>
-<div id="v-ver" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-ver">バージョン情報・更新履歴</h2><div class="card" id="ver-list"></div></div>
-<div id="loader"><div class="spin"></div><div style="font-size:11px;letter-spacing:.12em;color:#34d399;font-weight:700">LOADING...</div></div>
-<script src="calc.js?v=19"></script><script src="astro.js?v=10"></script><script src="lang.js?v=5"></script>
+
 <script>
-function spawnFx(x,y,cnt=9,big=false){
-  const r=document.createElement('div');
-  r.className='fx-rip';r.style.left=x+'px';r.style.top=y+'px';
-  if(big){r.style.borderWidth='3px';r.style.borderColor='#a7f3d0';r.style.transform='translate(-50%,-50%) scale(2.8)';}
-  document.body.appendChild(r);setTimeout(()=>r.remove(),650);
-  const shapes=['polygon(50% 0%,0% 100%,100% 80%)','polygon(10% 0%,100% 20%,75% 100%,0% 85%)','polygon(50% 0%,100% 100%,0% 100%)'];
-  for(let i=0;i<cnt;i++){
-    const s=document.createElement('div');s.className='fx-shd';
-    const sz=(big?8:5)+Math.random()*(big?10:7),ang=Math.random()*Math.PI*2,spd=(big?70:35)+Math.random()*(big?120:65);
-    const dx=Math.cos(ang)*spd,dy=Math.sin(ang)*spd-(big?30:20),rot=(Math.random()-.5)*600;
-    s.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;clip-path:${shapes[i%3]};opacity:1;transform:translate(-50%,-50%) rotate(0deg);transition:transform .65s cubic-bezier(.15,.85,.35,1),opacity .65s ease-out`;
-    document.body.appendChild(s);
-    requestAnimationFrame(()=>{s.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+50}px)) rotate(${rot}deg) scale(.15)`;s.style.opacity='0';});
-    setTimeout(()=>s.remove(),660);
+// 起動時自動ロード → 落下登場演出
+window.addEventListener('DOMContentLoaded',()=>{
+ let p=0;
+ const bar=document.getElementById('bar-fill'),pct=document.getElementById('load-pct');
+ const iv=setInterval(()=>{
+  p+=(p<85)?Math.floor(Math.random()*8)+4:Math.floor(Math.random()*3)+1;
+  if(p>=100){
+   p=100;clearInterval(iv);
+   bar.style.width='100%';pct.textContent='100%';
+   setTimeout(()=>{
+    document.getElementById('load-wrap').classList.add('hide');
+    const sd=document.getElementById('start-drop');
+    sd.classList.add('show');
+    ['d-icon','d-title','d-sub','d-btn','d-sys'].forEach((id,idx)=>{
+     setTimeout(()=>document.getElementById(id).classList.add('fall'),idx*95);
+    });
+   },180);
+  }else{
+   bar.style.width=p+'%';pct.textContent=p+'%';
   }
+ },26);
+});
+
+// スタート押下 → 白い衝撃波 → 上から下に暗転 → 上から下に開く
+let launched=false;
+function launchApp(e){
+ if(launched)return;
+ launched=true;
+ const sw=document.getElementById('shockwave');
+ const rect=e.currentTarget.getBoundingClientRect();
+ sw.style.left=(rect.left+rect.width/2)+'px';
+ sw.style.top=(rect.top+rect.height/2)+'px';
+ sw.classList.add('boom');
+
+ const ct=document.getElementById('curtain');
+ setTimeout(()=>{
+  ct.classList.add('close');
+  setTimeout(()=>{
+   document.getElementById('splash').style.display='none';
+   document.getElementById('app').style.display='block';
+   ct.classList.remove('close');
+   ct.classList.add('open');
+   setTimeout(()=>ct.style.display='none',420);
+  },360);
+ },220);
 }
-function startApp(){
-  const b=$('btn-start'),box=$('boot-box'),bar=$('boot-bar'),pct=$('boot-pct'),msg=$('boot-msg'),sp=$('v-splash');
-  if(!b||!box)return;
-  b.classList.add('hide');box.classList.remove('hide');
-  const msgs=['INITIALIZING ASTROLOGY ENGINE...','LOADING SLIME & SKILL DATABASE...','SYNCING CONSTELLATION TABLES...','CALIBRATING THEORYCRAFT CORE...','FINALIZING SYSTEM...'];
-  let cur=0,pause=0;
-  const step=()=>{
-    if(pause>0){pause--;setTimeout(step,60);return;}
-    if(cur<38)cur+=2+Math.random()*5;
-    else if(cur<75){cur+=0.5+Math.random()*3.5;if(Math.random()<.18)pause=4;}
-    else if(cur<98){cur+=0.4+Math.random()*2.2;if(cur>=98){cur=98;pause=15;}}
-    else cur=100;
-    const p=Math.min(100,cur);
-    bar.style.width=p+'%';pct.textContent=Math.floor(p)+'%';
-    msg.textContent=p<100?msgs[Math.min(msgs.length-1,Math.floor(p/22))]:'100% COMPLETE!';
-    if(p<100)setTimeout(step,55+Math.random()*55);
-    else{
-      bar.style.background='linear-gradient(90deg,#34d399,#fef08a,#ffffff)';
-      bar.style.boxShadow='0 0 18px #34d399';
-      pct.style.color='#fef08a';pct.style.transform='scale(1.2)';pct.style.transition='transform .2s';
-      spawnFx(innerWidth/2,innerHeight*0.42,22,true);
-      setTimeout(()=>{sp.style.opacity='0';sp.style.transform='scale(1.06)';setTimeout(()=>sp.remove(),480);},480);
-    }
-  };
-  step();
-}
-(function(){
-  const cv=$('bg-fx');if(!cv)return;
-  const ctx=cv.getContext('2d');let w,h;
-  const rsz=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight;};rsz();addEventListener('resize',rsz);
-  const pts=Array.from({length:28},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.2,vy:-.18-Math.random()*.35,vx:(Math.random()-.5)*.2,a:.15+Math.random()*.45}));
-  const loop=()=>{
-    ctx.clearRect(0,0,w,h);
-    for(const p of pts){
-      p.x+=p.vx;p.y+=p.vy;
-      if(p.y<-10){p.y=h+10;p.x=Math.random()*w;}
-      if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(52,211,153,${p.a})`;ctx.fill();
-    }
-    requestAnimationFrame(loop);
-  };
-  loop();
+
+// 背景パーティクル＆タップ破片エフェクト
+const bgC=document.getElementById('bg-cvs'),bgX=bgC.getContext('2d'),fxC=document.getElementById('fx-cvs'),fxX=fxC.getContext('2d');
+let W,H,pts=[],fxs=[];
+function rsz(){W=bgC.width=fxC.width=innerWidth;H=bgC.height=fxC.height=innerHeight}
+addEventListener('resize',rsz);rsz();
+for(let i=0;i<26;i++)pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.6,vx:(Math.random()-.5)*.25,vy:-Math.random()*.35-.1,a:Math.random()*.4+.1});
+function spawnFx(x,y){for(let i=0;i<14;i++){const ag=Math.random()*Math.PI*2,sp=Math.random()*3.5+1;fxs.push({x,y,vx:Math.cos(ag)*sp,vy:Math.sin(ag)*sp,sz:Math.random()*4+2,life:1,c:Math.random()>.3?'#10b981':'#34d399',rot:Math.random()*6,vr:(Math.random()-.5)*.2})}}
+addEventListener('pointerdown',e=>spawnFx(e.clientX,e.clientY));
+(function loop(){
+ bgX.clearRect(0,0,W,H);
+ pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<0){p.y=H;p.x=Math.random()*W}if(p.x<0)p.x=W;if(p.x>W)p.x=0;bgX.beginPath();bgX.arc(p.x,p.y,p.r,0,Math.PI*2);bgX.fillStyle=`rgba(16,185,129,${p.a})`;bgX.fill()});
+ fxX.clearRect(0,0,W,H);
+ for(let i=fxs.length-1;i>=0;i--){const f=fxs[i];f.x+=f.vx;f.y+=f.vy;f.vy+=.08;f.rot+=f.vr;f.life-=.035;if(f.life<=0){fxs.splice(i,1);continue}fxX.save();fxX.translate(f.x,f.y);fxX.rotate(f.rot);fxX.globalAlpha=f.life;fxX.fillStyle=f.c;fxX.fillRect(-f.sz/2,-f.sz/2,f.sz,f.sz);fxX.restore()}
+ requestAnimationFrame(loop);
 })();
-document.addEventListener('pointerdown',e=>spawnFx(e.clientX,e.clientY,9,false),{passive:true});
-</script></body></html>
+</script>
+<script src="calc.js"></script>
+<script src="astro.js"></script>
+<script src="lang.js"></script>
+</body>
+</html>
