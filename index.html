@@ -118,7 +118,7 @@ button:active{transform:scale(.98)}
 <div id="v-memo" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-memo">メモ帳</h2><div class="card"><div class="row"><select id="memo-sel" style="width:42%" onchange="selMemo(+this.value)"></select><input id="memo-title" style="width:56%" placeholder="題名" oninput="updMemo()"></div><textarea id="memo-txt" rows="13" style="width:100%" placeholder="メモ（自動保存）" oninput="updMemo()"></textarea></div></div>
 <div id="v-ver" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-ver">バージョン情報・更新履歴</h2><div class="card" id="ver-list"></div></div>
 <div id="loader"><div class="spin"></div><div style="font-size:11px;letter-spacing:.12em;color:#34d399;font-weight:700">LOADING...</div></div>
-<script src="calc.js?v=21"></script><script src="astro.js?v=12"></script><script src="lang.js?v=7"></script>
+<script src="calc.js?v=25"></script><script src="astro.js?v=15"></script><script src="lang.js?v=10"></script>
 <script>
 function spawnFx(x,y,cnt=9,big=false){
   const r=document.createElement('div');
@@ -140,32 +140,41 @@ function spawnFx(x,y,cnt=9,big=false){
 (function(){
   const gid=id=>document.getElementById(id);
   const box=gid('boot-box'),bar=gid('boot-bar'),pct=gid('boot-pct'),msg=gid('boot-msg'),rdy=gid('splash-ready');
-  if(!box||!bar)return;
+  if(!box||!bar||!rdy)return;
+  const ids=['sp-d0','sp-d1','sp-d2','sp-d3','btn-start'];
+  ids.forEach(id=>{
+    const el=gid(id);
+    if(el){el.classList.remove('sp-drop');el.style.opacity='0';el.style.transform='translateY(-140px)';}
+  });
   const msgs=['INITIALIZING ASTROLOGY ENGINE...','LOADING SLIME & SKILL DATABASE...','SYNCING CONSTELLATION TABLES...','CALIBRATING THEORYCRAFT CORE...','FINALIZING SYSTEM...'];
-  let cur=0,pause=0;
-  const step=()=>{
-    if(pause>0){pause--;setTimeout(step,50);return;}
-    if(cur<38)cur+=4+Math.random()*6;
-    else if(cur<75){cur+=2+Math.random()*4;if(Math.random()<.15)pause=2;}
-    else if(cur<98){cur+=1.2+Math.random()*2.5;if(cur>=98){cur=98;pause=8;}}
-    else cur=100;
-    const p=Math.min(100,cur);
-    bar.style.width=p+'%';pct.textContent=Math.floor(p)+'%';
-    msg.textContent=p<100?msgs[Math.min(msgs.length-1,Math.floor(p/22))]:'100% COMPLETE!';
-    if(p<100)setTimeout(step,40+Math.random()*40);
-    else{
+  let cur=0;
+  const iv=setInterval(()=>{
+    cur+=cur<80?8:5;
+    if(cur>=100){
+      cur=100;clearInterval(iv);
+      bar.style.width='100%';pct.textContent='100%';msg.textContent='100% COMPLETE!';
       bar.style.background='linear-gradient(90deg,#34d399,#fef08a,#ffffff)';
       pct.style.color='#fef08a';
       setTimeout(()=>{
-        box.classList.add('hide');
+        box.style.display='none';
         rdy.classList.remove('hide');
-        ['sp-d0','sp-d1','sp-d2','sp-d3','btn-start'].forEach((id,idx)=>{
-          setTimeout(()=>gid(id)?.classList.add('fall'),idx*90);
+        rdy.style.display='flex';
+        ids.forEach((id,idx)=>{
+          setTimeout(()=>{
+            const el=gid(id);
+            if(el){
+              el.style.transition='transform 0.55s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.35s ease';
+              el.style.opacity='1';
+              el.style.transform='translateY(0px)';
+            }
+          },idx*95);
         });
-      },200);
+      },180);
+    }else{
+      bar.style.width=cur+'%';pct.textContent=cur+'%';
+      msg.textContent=msgs[Math.min(msgs.length-1,Math.floor(cur/22))];
     }
-  };
-  step();
+  },35);
 })();
 
 let appStarted=false;
