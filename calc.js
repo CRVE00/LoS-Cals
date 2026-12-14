@@ -1,75 +1,420 @@
-const $=id=>document.getElementById(id),SFX=['','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'],I18N={
-  ja:{title:'スライム伝説 統合ツール',magic:'マジック理論値',gear:'武具理論値',crystal:'水晶ラッシュ (426~)',stage:'ボスHP推定',gacha:'黄金の錬金釜',astro:'占星術 最適振り分け',calc:'計算機 (拡張付)',memo:'メモ帳',back:'← ホーム',mcore:'総核数 (A-Z可)',gcore:'総ハンマー数 (A-Z可)',cin:'426以降の所持水晶',sin:'ステージ数 (1~)',mcalc:'理論値を計算',gcalc:'理論値を計算',ext:'拡張機能',vname:'変数名',vval:'値 (例:10A)',vadd:'追加',mtitle:'題名',mtxt:'メモ（自動保存）',cph:'式を入力',exp:'発行＆コピー',imp:'コード復元',cph2:'引き継ぎコード出力 / 貼り付けて復元',expOk:'コピーしました',impOk:'復元しました',impErr:'無効なコード',mItems:['スタッフ','スクロール','バッグ','フラスコ','ランタン'],gItems:['月','星'],optHdr:'【最適投資】 残り:',optLv:'Lv.',optAdd:'+',optAtk:'攻撃力倍率: ',optCd:'クリダメ倍率: ',optTotal:'総合火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選回数: <b>${t}回</b><br>（還元合計: <b>+${r}個</b> / 最終余り: <b>${rem}個</b>）`,stgMsg:(area,old,hp,boss)=>`エリア: <b>${area}</b> <small style="color:#aaa">(${old})</small><br>このステージの推定ボスHP: <b>${hp}</b><br>エリアラスボスHP: <b>${boss}</b>`,jel:'所持金ゼリー',pity:'SS確定天井まであと',pityHit:'次回SS以上確定！',pu:'ピックアップ設定 (なし / SS 3体選択)',puNone:'なし (均等)',g1:'1回召喚 (1)',g10:'10回召喚 (10)',gss:'SS出るまで',grst:'履歴リセット',gNoJel:'金ゼリーが不足しています（毎日UTC 0:00に100個補充）',gCur:'【今回の召喚結果】',gBag:'【累計獲得リスト】総召喚:',gTab0:'累計獲得リスト',gTab1:'スライム図鑑',gDex:'図鑑達成率:',gRstOk:'履歴をリセットしました'},
-  en:{title:'Legend of Slime Tools',magic:'Magic Item Opt',gear:'Gear Opt',crystal:'Crystal Rush (426+)',stage:'Boss HP Est.',gacha:'Golden Alchemy',astro:'Astrology Opt',calc:'Calculator',memo:'Memo',back:'← Home',mcore:'Total Cores (A-Z)',gcore:'Total Hammers (A-Z)',cin:'Crystals after 426',sin:'Stage (1+)',mcalc:'Calculate',gcalc:'Calculate',ext:'Ext',vname:'Var',vval:'Val (e.g. 10A)',vadd:'Add',mtitle:'Title',mtxt:'Memo (Auto-saved)',cph:'Enter expression',exp:'Export & Copy',imp:'Import',cph2:'Export / Paste code to restore',expOk:'Copied!',impOk:'Restored!',impErr:'Invalid code',mItems:['Staff','Scroll','Bag','Flask','Lantern'],gItems:['Moon','Star'],optHdr:'[Optimal] Rem:',optLv:'Lv.',optAdd:'+',optAtk:'ATK Mult: ',optCd:'Crit DMG Mult: ',optTotal:'Total DMG Mult: ',cryMsg:(t,r,rem)=>`Max Pulls: <b>${t}</b><br>(Refunded: <b>+${r}</b> / Rem: <b>${rem}</b>)`,stgMsg:(area,old,hp,boss)=>`Area: <b>${area}</b> <small style="color:#aaa">(${old})</small><br>Est. Stage Boss HP: <b>${hp}</b><br>Area Final Boss HP: <b>${boss}</b>`,jel:'Gold Jelly',pity:'Pity (SS+) in',pityHit:'Next pull guaranteed SS+!',pu:'Pick-Up (None / 3 SS)',puNone:'None',g1:'Summon 1 (1)',g10:'Summon 10 (10)',gss:'Until SS',grst:'Reset History',gNoJel:'Not enough Gold Jelly (Refills 100 at UTC 0:00)',gCur:'[Summon Result]',gBag:'[Total Obtained] Pulls:',gTab0:'Obtained List',gTab1:'Slime Dex',gDex:'Dex Completion:',gRstOk:'History reset'},
-  zh:{title:'史萊姆傳說 整合工具',magic:'魔法物品理論值',gear:'裝備理論值',crystal:'水晶衝刺 (426~)',stage:'首領HP推算',gacha:'黃金煉金釜',astro:'占星術最佳分配',calc:'計算機 (含擴充)',memo:'記事本',back:'← 首頁',mcore:'總核心數 (可用A-Z)',gcore:'總鐵鎚數 (可用A-Z)',cin:'426以後持有水晶',sin:'關卡數 (1~)',mcalc:'計算理論值',gcalc:'計算理論值',ext:'擴充功能',vname:'變數名',vval:'值 (例:10A)',vadd:'新增',mtitle:'標題',mtxt:'備忘錄（自動儲存）',cph:'輸入算式',exp:'匯出並複製',imp:'匯入代碼',cph2:'匯出 / 貼上代碼以還原',expOk:'已複製',impOk:'已還原',impErr:'無效代碼',mItems:['法杖','卷軸','背包','燒瓶','燈籠'],gItems:['月亮','星星'],optHdr:'【最佳投資】 剩餘:',optLv:'Lv.',optAdd:'+',optAtk:'攻擊力倍率: ',optCd:'暴擊傷害倍率: ',optTotal:'總火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選次數: <b>${t}次</b><br>（回饋總計: <b>+${r}個</b> / 剩餘: <b>${rem}個</b>）`,stgMsg:(area,old,hp,boss)=>`區域: <b>${area}</b> <small style="color:#aaa">(${old})</small><br>本關推算首領HP: <b>${hp}</b><br>區域最終首領HP: <b>${boss}</b>`,jel:'持有金果凍',pity:'距離SS保底還剩',pityHit:'下次必出SS以上！',pu:'精選設定 (無 / 自選3隻SS)',puNone:'無 (均等)',g1:'召喚1次 (1)',g10:'召喚10次 (10)',gss:'抽到SS為止',grst:'重置紀錄',gNoJel:'金果凍不足（每日UTC 0:00補充100個）',gCur:'【本次召喚結果】',gBag:'【累計獲得清單】總召喚:',gTab0:'累計獲得',gTab1:'史萊姆圖鑑',gDex:'圖鑑達成率:',gRstOk:'紀錄已重置'},
-  ko:{title:'슬라임 전설 통합 툴',magic:'마법 아이템 이론치',gear:'장비 이론치',crystal:'수정 러시 (426~)',stage:'보스 HP 추정',gacha:'황금 연금솥',astro:'점성술 최적 분배',calc:'계산기 (확장)',memo:'메모장',back:'← 홈',mcore:'총 코어 수 (A-Z 가능)',gcore:'총 망치 수 (A-Z 가능)',cin:'426 이후 보유 수정',sin:'스테이지 수 (1~)',mcalc:'이론치 계산',gcalc:'이론치 계산',ext:'확장 기능',vname:'변수명',vval:'값 (예:10A)',vadd:'추가',mtitle:'제목',mtxt:'메모 (자동 저장)',cph:'수식 입력',exp:'발행 및 복사',imp:'코드 복원',cph2:'인계 코드 출력 / 붙여넣기 복원',expOk:'복사되었습니다',impOk:'복원되었습니다',impErr:'잘못된 코드',mItems:['지팡이','스크롤','가방','플라스크','랜턴'],gItems:['달','별'],optHdr:'【최적 투자】 남은 수량:',optLv:'Lv.',optAdd:'+',optAtk:'공격력 배율: ',optCd:'치명타 피해 배율: ',optTotal:'종합 화력 배율: ',cryMsg:(t,r,rem)=>`최대 뽑기 횟수: <b>${t}회</b><br>（환급 합계: <b>+${r}개</b> / 최종 잔여: <b>${rem}개</b>）`,stgMsg:(area,old,hp,boss)=>`지역: <b>${area}</b> <small style="color:#aaa">(${old})</small><br>현재 스테이지 추정 보스 HP: <b>${hp}</b><br>지역 최종 보스 HP: <b>${boss}</b>`,jel:'보유 황금 젤리',pity:'SS 확정 천장까지',pityHit:'다음 소환 SS 이상 확정!',pu:'픽업 설정 (없음 / SS 3종 선택)',puNone:'없음 (균등)',g1:'1회 소환 (1)',g10:'10회 소환 (10)',gss:'SS 나올 때까지',grst:'기록 초기화',gNoJel:'황금 젤리가 부족합니다 (매일 UTC 0:00에 100개 충전)',gCur:'【이번 소환 결과】',gBag:'【누적 획득 목록】총 소환:',gTab0:'누적 획득',gTab1:'슬라임 도감',gDex:'도감 달성률:',gRstOk:'기록이 초기화되었습니다'}
-};let lang='ja';const T=k=>I18N[lang][k];
-const G_PU=['赤兎','パラディン','メリッサ'],G_SS=['メロニ','トッケビ','モール','ターキ','グレツキー','ヴァイパー','ユニ','クロニャン','カポ','ゼロン','シャイン','スカー','ダッキー','モリー','ヴラド','カシム','ジンジェル','グラフィ','サクラ','スカーレット','悟空','スウィーティー','ティンバー','シャーキー','メデューサ','族長','ジョーカー','コバロス','クロービー','デバ','オステオン','ゴースト','メカ','ペンギン','イグニス','ヒーロー','バニー','鉱夫','紳士','ツバメ','ポセイドン','ラボフ','月ウサギ','ゾンビスタイン','アリ','ルドルフ4世','タオ','豊作の王','ロビン','オオガ','ケロ','ブリキの木こり','ゴードン','セイバー'],G_SS_ALL=[...G_PU,...G_SS];
-const G_S=['セルフィン','アストリエ','オルニス','アンバー','サンタ','農民','ラブニャン','ケトス','ドラゴ','カササギ','ベルカ','ボロちゃん','ブリニ','ママ','パパ','レオン','イエティ','ピザボーイ','ピエロ'],G_A=['アーク','イチ','スラッガー','天桃'],G_F=['ニュービー','オヤジ'],G_SSS=['レオニダス','ラムセス','クタン','ゼウス','ハデス'],G_SH=['魔王城の欠片','空の欠片','森の欠片','村の欠片'];
-const G_ALL_SLIMES=[...G_SSS,...G_SS_ALL,...G_S,...G_A,...G_F];
-const G_RK=Object.fromEntries([...G_SSS.map(x=>[x,'SSS']),...G_PU.map(x=>[x,'PU']),...G_SS.map(x=>[x,'SS']),...G_S.map(x=>[x,'S']),...G_A.map(x=>[x,'A']),...G_F.map(x=>[x,'F']),...G_SH.map(x=>[x,'SH'])]);
-let gCnt=0,gBag={},gJel=100,gDay='',gPity=100,gPu=['','',''],gTab=0;
-const utcDay=()=>new Date().toISOString().slice(0,10),chkUtc=()=>{const d=utcDay();if(gDay!==d){gDay=d;gJel=100;save();}if($('g-utc'))$('g-utc').textContent='UTC: '+d;};
-const pk=a=>a[Math.floor(Math.random()*a.length)],rollSS=()=>gPu[0]?(Math.random()<.5?[pk(gPu),'PU']:[pk(G_SS_ALL.filter(x=>!gPu.includes(x))),'SS']):[pk(G_SS_ALL),'SS'],roll1=c=>{if(gPity<=1)return rollSS();let r=Math.random();if(c%10===0)return r<.978?[pk(G_S),'S']:r<.998?rollSS():[pk(G_SSS),'SSS'];return r<.8?[pk(G_SH),'SH']:r<.808?[pk(G_F),'F']:r<.918?[pk(G_A),'A']:r<.978?[pk(G_S),'S']:r<.998?rollSS():[pk(G_SSS),'SSS'];};
-const setPu=()=>{gPu=[0,1,2].map(i=>$('pu'+i).value);if(gPu[0]&&(!gPu[1]||!gPu[2]||new Set(gPu).size<3)){const pool=G_SS_ALL.filter(x=>x!==gPu[0]);if(!gPu[1]||gPu[1]===gPu[0])gPu[1]=pool[0];if(!gPu[2]||gPu[2]===gPu[0]||gPu[2]===gPu[1])gPu[2]=pool.find(x=>x!==gPu[1]);[0,1,2].forEach(i=>$('pu'+i).value=gPu[i]);}if(!gPu[0]){gPu=['','',''];[0,1,2].forEach(i=>$('pu'+i).value='');}save();};
-const renderPu=()=>[0,1,2].forEach(i=>{const s=$('pu'+i);if(!s)return;s.innerHTML=`<option value="">${i?'-':T('puNone')}</option>`+G_SS_ALL.map(x=>`<option value="${x}" ${gPu[i]===x?'selected':''}>${x}</option>`).join('');});
-const setGTab=t=>{gTab=t;[0,1].forEach(i=>$('gtab-'+i)?.classList.toggle('act',i===t));renderG();};
-const pullG=n=>{chkUtc();if(gJel<=0)return alert(T('gNoJel'));let cur={},used=0;if(n>0){const m=Math.min(n,gJel);for(let i=0;i<m;i++){gCnt++;used++;const[nm,rk]=roll1(gCnt);gPity=(rk==='SS'||rk==='PU'||rk==='SSS')?100:gPity-1;const add=rk==='SH'?10:1;cur[nm]=(cur[nm]||0)+add;gBag[nm]=(gBag[nm]||0)+add;}}else{while(gJel-used>0){gCnt++;used++;const[nm,rk]=roll1(gCnt);gPity=(rk==='SS'||rk==='PU'||rk==='SSS')?100:gPity-1;const add=rk==='SH'?10:1;cur[nm]=(cur[nm]||0)+add;gBag[nm]=(gBag[nm]||0)+add;if(rk==='SS'||rk==='PU'||rk==='SSS')break;}}gJel-=used;save();renderG(cur);};
-const fmtG=o=>{const ord={SSS:0,PU:1,SS:2,S:3,A:4,F:5,SH:6};return Object.entries(o).sort((a,b)=>(ord[G_RK[a[0]]]??9)-(ord[G_RK[b[0]]]??9)||b[1]-a[1]).map(([k,v])=>`<span class="rk-${G_RK[k]}">[${G_RK[k]==='SH'?'欠片':G_RK[k]}] ${k} ×${v}</span>`).join('<br>')||'なし';};
-const renderDex=()=>{const own=G_ALL_SLIMES.filter(x=>(gBag[x]||0)>0).length,tot=G_ALL_SLIMES.length,pct=(own/tot*100).toFixed(1);const secs=[['SSS',G_SSS],['SS',G_SS_ALL],['S',G_S],['A',G_A],['F',G_F]];return`<b>${T('gDex')} ${own} / ${tot} (${pct}%)</b>`+secs.map(([rk,arr])=>{const c=arr.filter(x=>(gBag[x]||0)>0).length;return`<div style="margin-top:6px"><span class="rk-${rk}">[${rk}] (${c}/${arr.length})</span><div class="dex-grid">`+arr.map(x=>{const n=gBag[x]||0;return`<span class="dex-it ${n?'':'un'} rk-${rk}">${x}${n>1?`×${n}`:''}</span>`;}).join('')+`</div></div>`;}).join('');};
-const renderG=cur=>{chkUtc();$('g-jel').textContent=`${T('jel')}: ${gJel}`;$('g-pity').textContent=gPity<=1?T('pityHit'):`${T('pity')} ${gPity}`;renderPu();if(cur){$('g-cur').classList.remove('hide');$('g-cur').innerHTML=`<b>${T('gCur')}</b><br>${fmtG(cur)}`;}else $('g-cur').classList.add('hide');$('g-bag').innerHTML=gTab===0?`<b>${T('gBag')} ${gCnt}回</b><br>${fmtG(gBag)}`:renderDex();};
-const rstG=()=>{gCnt=0;gBag={};gPity=100;save();renderG();alert(T('gRstOk'));};
-const EXT_SFX=['','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
-for(let a=0;a<26;a++)for(let b=0;b<26;b++)EXT_SFX.push(String.fromCharCode(65+a)+String.fromCharCode(65+b));
-const pNum=s=>{s=String(s).trim().toUpperCase().replace(/,/g,'');const m=s.match(/^([+-]?\d*\.?\d+(?:E[+-]?\d+)?)([A-Z]*)$/);if(!m)return NaN;const idx=EXT_SFX.indexOf(m[2]);return parseFloat(m[1])*Math.pow(1000,idx>=0?idx:0);};
-const fNum=(n,m=0)=>{if(!isFinite(n))return'Error';if(n===0)return'0';if(m===1)return n.toExponential(4);if(m===2)return n.toLocaleString('en-US',{maximumFractionDigits:4});const a=Math.abs(n);if(a<1000)return Number(n.toFixed(4)).toString();const i=Math.min(Math.floor(Math.log10(a)/3),EXT_SFX.length-1);return Number((n/Math.pow(1000,i)).toFixed(3))+EXT_SFX[i];};
-const UP_COST=[0,10,15,20,25,30,40,50,60,70,80,95,110,125,140,155,175,195,215,235,255,280,305,330,355,380,410,440,470,500,530,565,600,635,670,705,745,785,825,865,905,950,995,1040,1085,1130,1180,1230,1280,1330,1380,1435,1490,1545,1600,1655,1715,1775,1835,1895,1955,2020,2085,2150,2215,2280,2350,2420,2490,2560,2630,2705,2780,2855,2930];
-const RANKS=[{n:'コモン',m:5,mb:35,gb:50},{n:'アンコモン',m:10,mb:50,gb:75},{n:'レア',m:15,mb:60,gb:102},{n:'エピック1',m:20,mb:134,gb:294},{n:'エピック2',m:25,mb:342,gb:959},{n:'エピック3',m:30,mb:524,gb:1788},{n:'レジェンダリー1',m:35,mb:829,gb:3436},{n:'レジェンダリー2',m:40,mb:1283,gb:6437},{n:'レジェンダリー3',m:45,mb:1959,gb:11866},{n:'神話1',m:50,mb:3132,gb:22877},{n:'神話2',m:55,mb:4974,gb:43733},{n:'神話3',m:60,mb:7865,gb:83165},{n:'超越1',m:65,mb:15362,gb:195270},{n:'超越2',m:70,mb:29914,gb:456745},{n:'超越3',m:75,mb:58163,gb:1066300}];
-const getVal=(t,rk,lv)=>{if(lv<=0)return 0;const r=RANKS[rk];if(t==='m')return Math.round(r.mb*Math.pow(1.03425,lv-1));return Math.round(r.gb*Math.pow(1.041379,lv-1));};
-const bldIn=()=>{['m','g'].forEach(t=>{const ns=T(t+'Items');$(t+'-inputs').innerHTML=ns.map((n,i)=>`<div class="row"><span style="width:34%">${n}</span><select id="${t}-rk${i}" style="width:40%" onchange="save()">${RANKS.map((r,ri)=>`<option value="${ri}" ${ri===14?'selected':''}>${r.n}(最大${r.m})</option>`).join('')}</select><input id="${t}-r${i}" type="number" min="1" max="75" value="1" style="width:22%" oninput="save()"></div>`).join('');});};
-const calcOpt=t=>{let rem=pNum($(t+'-core').value);if(isNaN(rem)||rem<0)return;const ns=T(t+'Items'),rks=ns.map((_,i)=>+($(t+'-rk'+i)?.value??14)),lvs=ns.map((_,i)=>Math.max(1,Math.min(RANKS[rks[i]].m,parseInt($(t+'-r'+i).value)||1))),add=Array(ns.length).fill(0);const itemMult=(i,lv)=>1+getVal(t,rks[i],lv)/100;const totMult=a=>ns.reduce((p,_,i)=>p*itemMult(i,lvs[i]+a[i]),1);while(true){let bi=-1,br=0;for(let i=0;i<ns.length;i++){const l=lvs[i]+add[i];if(l>=RANKS[rks[i]].m)continue;const c=UP_COST[l];if(c<=rem){const r=(itemMult(i,l+1)/itemMult(i,l)-1)/c;if(r>br){br=r;bi=i;}}}if(bi<0)break;rem-=UP_COST[lvs[bi]+add[bi]];add[bi]++;}const res=$(t+'-res');res.classList.remove('hide');res.innerHTML=`<b>${T('optHdr')} ${fNum(rem)}</b><br>`+ns.map((n,i)=>`${n}: ${T('optLv')}${lvs[i]} → <b>${T('optLv')}${lvs[i]+add[i]}</b> (${T('optAdd')}${add[i]} / ${fNum(itemMult(i,lvs[i]+add[i]))}x)`).join('<br>')+`<br><br>${T('optTotal')}<b>${fNum(totMult(add))}x</b>`;};
-const calcCry=()=>{let cur=Math.max(0,Math.floor(pNum($('c-in').value)||0)),tot=0,ref=0;while(cur>=25){const n=Math.floor(cur/25),use=n*25,bk=n*10;tot+=use;ref+=bk;cur=cur-use+bk;}tot+=cur;$('c-res').innerHTML=T('cryMsg')(tot.toLocaleString(),ref.toLocaleString(),cur.toLocaleString());};
+const $=id=>document.getElementById(id);
+const SUF=['','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+function sIdx(s){if(!s)return 0;s=s.toUpperCase();let n=0;for(let i=0;i<s.length;i++)n=n*26+(s.charCodeAt(i)-64);return n}
+function iSuf(n){if(n<=0)return'';let s='';while(n>0){let r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
+function pVal(v){
+ v=String(v).trim();if(!v)return NaN;
+ let m=v.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s*([a-zA-Z]*)$/i);
+ if(!m)return NaN;
+ let num=parseFloat(m[1]),sf=m[2];
+ if(!sf)return num;
+ return num*Math.pow(1000,sIdx(sf));
+}
+function fVal(n){
+ if(!isFinite(n)||isNaN(n))return'Error';
+ if(n===0)return'0';
+ let sg=n<0?'-':'';n=Math.abs(n);
+ if(n<1000)return sg+(Number.isInteger(n)?n:parseFloat(n.toPrecision(4)));
+ let idx=Math.floor(Math.log10(n)/3);
+ if(idx>150)return sg+n.toExponential(3);
+ let sc=n/Math.pow(1000,idx);
+ if(sc>=999.95){sc/=1000;idx++}
+ return sg+parseFloat(sc.toPrecision(4))+iSuf(idx);
+}
+function fCalc(n){
+ if(!isFinite(n)||isNaN(n))return'Error';
+ if(n===0)return'0';
+ let sg=n<0?'-':'';n=Math.abs(n);
+ if(n>=1e21||(n>0&&n<1e-6))return sg+n.toExponential(4);
+ if(n<1000)return sg+parseFloat(n.toPrecision(6));
+ let idx=Math.floor(Math.log10(n)/3);
+ let sc=n/Math.pow(1000,idx);
+ if(sc>=999.999){sc/=1000;idx++}
+ return sg+parseFloat(sc.toPrecision(5))+iSuf(idx);
+}
+
+const I18N={
+ ja:{
+  back:'← メニューへ',optBtn:'最適振り分けを計算',
+  mTitle:'マジックアイテム理論値計算',mType:'アイテム種類',mAtk:'攻撃力タイプ (帽子・フラスコ・杖)',mCrit:'会心ダメタイプ (ランタン・巻物)',
+  mCur:'現在の所持数 (カンマ区切り)',mStep:'強化の刻み幅',mSub:'サブステータス (最大4つ)',
+  mRes:'推奨最適構成',mMult:'理論値倍率',
+  gTitle:'武具理論値計算',gCur:'現在の所持数 (武器・防具 等)',gStep:'強化の刻み幅',gRes:'武具 推奨構成',
+  rTitle:'水晶ラッシュ (426連目〜)',rHave:'現在の所持数',rBtn:'累計ガチャ回数を計算',
+  rDesc:'※最初の426連は自力分。以降25連ごとに10個還元されます。',rTotal:'達成可能な累計ガチャ回数',rUnit:'連',rLeft:'余り水晶',rStep:'還元内訳',
+  bTitle:'ボスHP推定計算',bCur:'現在のステージ',bTgt:'目標ステージ',bBtn:'ボスHPを推定',
+  bNote:'※1-1〜10-10の区間ごとに倍率を自動補間します',bEst:'推定ボスHP',
+  gacTitle:'黄金の錬金釜 シミュレータ',gacPity:'SS確定天井まで残り',gacCnt:'累計召喚回数',
+  gac1:'1回召喚',gac10:'10回召喚',gacRst:'リセット',gacLog:'召喚履歴',
+  cTitle:'拡張計算機',cHist:'履歴',cVar:'変数登録 (例: a=100B)',cAdd:'追加',cClr:'全消去',
+  meTitle:'メモ帳 (自動保存)',mePh:'編成メモやダメージ記録など自由に記入...',meClr:'メモを消去',
+  errNum:'正しい数値を入力してください',errFmt:'形式エラー (例: x=500A)'
+ },
+ en:{
+  back:'← Menu',optBtn:'Calculate Optimal Split',
+  mTitle:'Magic Item Optimizer',mType:'Item Type',mAtk:'ATK Type (Hat / Flask / Staff)',mCrit:'Crit DMG Type (Lantern / Scroll)',
+  mCur:'Current Owned (comma-separated)',mStep:'Upgrade Step',mSub:'Sub Stats (up to 4)',
+  mRes:'Recommended Optimal Setup',mMult:'Theoretical Multiplier',
+  gTitle:'Divine Instrument Optimizer',gCur:'Current Owned (Weapon / Armor)',gStep:'Upgrade Step',gRes:'Divine Instrument Setup',
+  rTitle:'Crystal Rush (426th+)',rHave:'Current Crystals',rBtn:'Calculate Total Summons',
+  rDesc:'* First 426 summons are base. +10 refunded per 25 summons after.',rTotal:'Reachable Total Summons',rUnit:'pulls',rLeft:'Remaining',rStep:'Refund Steps',
+  bTitle:'Boss HP Estimator',bCur:'Current Stage',bTgt:'Target Stage',bBtn:'Estimate Boss HP',
+  bNote:'* Automatically interpolates multiplier across 1-1 to 10-10.',bEst:'Estimated Boss HP',
+  gacTitle:'Gold Alchemy Cauldron',gacPity:'SS slime within ',gacCnt:'Total Summons',
+  gac1:'Summon x1',gac10:'Summon x10',gacRst:'Reset',gacLog:'Summon Log',
+  cTitle:'Scientific Calculator',cHist:'History',cVar:'Add Variable (e.g. a=100B)',cAdd:'Add',cClr:'Clear All',
+  meTitle:'Notepad (Auto-Saved)',mePh:'Write build notes, damage logs, etc...',meClr:'Clear Memo',
+  errNum:'Please enter valid numbers',errFmt:'Format error (e.g. x=500A)'
+ }
+};
+let curLang=localStorage.getItem('slime_lang')||'ja';
+function t(k){return(I18N[curLang]||I18N.ja)[k]||I18N.ja[k]||k}
+I18N.zh={
+ back:'← 返回選單',optBtn:'計算最佳分配',
+ mTitle:'魔法物品理論值計算',mType:'物品類型',mAtk:'攻擊力型 (帽子/燒瓶/法杖)',mCrit:'暴擊傷害型 (燈籠/卷軸)',
+ mCur:'目前持有數量 (逗號分隔)',mStep:'強化步長',mSub:'副屬性 (最多4個)',
+ mRes:'推薦最佳配置',mMult:'理論倍率',
+ gTitle:'神器理論值計算',gCur:'目前持有數量',gStep:'強化步長',gRes:'神器推薦配置',
+ rTitle:'水晶衝刺 (第426抽起)',rHave:'目前持有數量',rBtn:'計算累計抽數',
+ rDesc:'※前426抽為基礎，之後每25抽返還10個。',rTotal:'可達成累計抽數',rUnit:'抽',rLeft:'剩餘水晶',rStep:'返還明細',
+ bTitle:'首領HP推算',bCur:'目前關卡',bTgt:'目標關卡',bBtn:'推算首領HP',
+ bNote:'※自動內插 1-1 至 10-10 的倍率區間',bEst:'推算首領HP',
+ gacTitle:'黃金煉金釜模擬器',gacPity:'距離SS保底還剩',gacCnt:'累計召喚次數',
+ gac1:'召喚1次',gac10:'召喚10次',gacRst:'重置',gacLog:'召喚紀錄',
+ cTitle:'擴充計算機',cHist:'紀錄',cVar:'新增變數 (例: a=100B)',cAdd:'新增',cClr:'全部清除',
+ meTitle:'記事本 (自動儲存)',mePh:'自由記錄隊伍配置或傷害數據...',meClr:'清除筆記',
+ errNum:'請輸入正確數值',errFmt:'格式錯誤 (例: x=500A)'
+};
+I18N.ko={
+ back:'← 메뉴로',optBtn:'최적 분배 계산',
+ mTitle:'마법 아이템 이론치 계산',mType:'아이템 종류',mAtk:'공격력 타입 (모자/플라스크/지팡이)',mCrit:'치명타 피해 타입 (랜턴/두루마리)',
+ mCur:'현재 보유 수량 (쉼표 구분)',mStep:'강화 단위',mSub:'보조 옵션 (최대 4개)',
+ mRes:'추천 최적 구성',mMult:'이론치 배율',
+ gTitle:'신기 이론치 계산',gCur:'현재 보유 수량',gStep:'강화 단위',gRes:'신기 추천 구성',
+ rTitle:'수정 러시 (426회차~)',rHave:'현재 보유 수량',rBtn:'누적 소환 횟수 계산',
+ rDesc:'※초기 426회는 기본 소모, 이후 25회마다 10개 환급됩니다.',rTotal:'달성 가능 누적 횟수',rUnit:'회',rLeft:'남은 수정',rStep:'환급 내역',
+ bTitle:'보스 HP 추정',bCur:'현재 스테이지',bTgt:'목표 스테이지',bBtn:'보스 HP 추정',
+ bNote:'※1-1~10-10 구간별 배율을 자동 보간합니다',bEst:'추정 보스 HP',
+ gacTitle:'황금 연금술 솥 시뮬레이터',gacPity:'SS 확정 천장까지',gacCnt:'누적 소환 횟수',
+ gac1:'1회 소환',gac10:'10회 소환',gacRst:'초기화',gacLog:'소환 기록',
+ cTitle:'확장 계산기',cHist:'기록',cVar:'변수 등록 (예: a=100B)',cAdd:'추가',cClr:'전체 삭제',
+ meTitle:'메모장 (자동 저장)',mePh:'조합 메모나 데미지 기록 등을 자유롭게 작성...',meClr:'메모 삭제',
+ errNum:'올바른 숫자를 입력하세요',errFmt:'형식 오류 (예: x=500A)'
+};
+
+// エリアデータ（旧難易度名を削除済み）
 const AREAS=[
-[1,10,'モンスターの森🌳','ノーマル','14.9A'],[11,20,'人間の村🏘️','ノーマル','1.54B'],[21,30,'狼の縄張り🐺','ノーマル','159B'],[31,40,'ドワーフ鉱山⛏️','ノーマル','975B'],[41,50,'城🏰','ノーマル','3.44C'],[51,60,'燃える村🔥🏘️','ノーマル','56.3C'],[61,80,'夕焼け🌇','ノーマル','2.24D'],[81,100,'狼の夜🌃','ノーマル','274D'],
-[101,130,'氷の村🧊🏘️','ハード','146E'],[131,160,'人間の巣🙎‍♂️','ハード','47.2F'],[161,200,'ニンジン畑🥕','ハード','24.4G'],
-[201,250,'忘れられた洞窟💭⛏️','ベリーハード',''],[251,300,'地獄の入口🔥🚪','ベリーハード','1.2J'],
-[301,350,'地獄🔥','地獄Ⅰ','15.4K'],[351,400,'天国の入口☁️🚪','地獄Ⅰ',''],[401,500,'天国☁','地獄Ⅱ',''],[501,600,'サクサクタウン🍪','地獄Ⅲ',''],
-[601,700,'結婚式場💒','火地獄Ⅰ',''],[701,800,'静寂の平原🤫','火地獄Ⅱ',''],[801,900,'雪に覆われた墓❄️','火地獄Ⅲ',''],
-[901,1000,'森の村🌳🏘️','氷地獄Ⅰ','7.16AA'],[1001,1100,'岩山⛰','氷地獄Ⅱ','49.3AC'],[1101,1200,'竜の墓🐲','氷地獄Ⅲ','68.5AE'],
-[1201,1300,'宴会場😆','天国Ⅰ','56.7AG'],[1301,1400,'凍てついた城🧊🏰','天国Ⅱ','57.6AI'],[1401,1500,'聖なる平原✝️','天国Ⅲ','22.3AK'],
-[1501,1600,'ジャングル🌴','極限Ⅰ','17.5AM'],[1601,1700,'茂った森🌳🌳','極限Ⅱ','8.21AO'],[1701,1800,'月光の村🌙🏘️','極限Ⅲ','6.71AQ'],
-[1801,1900,'霧の峡谷🌁','無慈悲Ⅰ','2.32AS'],[1901,2000,'星明かりの湖🌊','無慈悲Ⅱ','1.8AU'],[2001,2100,'西部🤠','無慈悲Ⅲ','1.81AW'],
-[2101,2200,'幽霊屋敷👻','帝王Ⅰ','1.81AY'],[2201,2300,'血色の城🩸','帝王Ⅱ','1.82BA'],[2301,2400,'夢の中🐑','帝王Ⅲ','1.83BC'],
-[2401,2500,'おもちゃの家🧸','神Ⅰ','1.83BE'],[2501,2600,'灰色の街◻️','神Ⅱ','1.84BG'],[2601,2700,'トッケビの村👹','神Ⅲ','1.84BI'],
-[2701,2800,'幻想💭','真のスライムⅠ','1.85BK'],[2801,2900,'砂漠🏜','真のスライムⅡ','1.85BM'],[2901,3000,'星の墓🌟','真のスライムⅢ','1.86BO'],
-[3001,3100,'戦場⚔️','苦行の道Ⅰ','1.87BQ'],[3101,3200,'魔界😈','苦行の道Ⅱ','1.87BS'],[3201,3300,'英雄神殿🏛','苦行の道Ⅲ','1.88BU'],
-[3301,3400,'宇宙ステーション🚀','救援Ⅰ','1.88BW'],[3401,3500,'月の国🌙','救援Ⅱ','1.89BY'],[3501,3600,'異星🪐','救援Ⅲ','1.9CA'],
-[3601,3700,'大昔🦖','なし','1.9CC'],[3701,3800,'月明かり葦森🎑','なし','1.91CE'],[3801,3900,'スイカ畑🍉','なし','1.91CG'],[3901,4000,'プール🛟','なし','1.92CI'],[4001,4100,'遊園地🎡','なし','1.92CK'],
-[4101,4200,'パフォーマンスステージ🎤','なし',''],[4201,4300,'都市🏢','なし',''],[4301,4400,'実験室⚗️','なし','']
+ [1,10,'モンスターの森🌳','14.9A'],[11,20,'スライムの沼🐸','3.42B'],[21,30,'ゴブリンの洞窟👺','1.12C'],
+ [31,40,'骨の荒野💀','4.85C'],[41,50,'古代遺跡🏛️','2.15D'],[51,60,'溶岩地帯🌋','9.60D'],
+ [61,70,'氷結の谷❄️','4.30E'],[71,80,'闇の森🌲','1.95F'],[81,90,'天空の城☁️','8.80F'],
+ [91,100,'魔王城👑','4.10G'],[101,110,'深淵の迷宮🌀','1.90H'],[111,120,'星屑の聖域✨','8.75H'],
+ [121,130,'終焉の地🔥','4.05I'],[131,140,'神々の庭🌿','1.88J'],[141,150,'混沌の狭間🌌','8.70J']
 ];
-const EST_BOSS=s=>{if(s>4100)return 1.92e153*Math.pow(1000003.08,(s-4100)/100);let prev=[0,1],next=null;for(const a of AREAS){if(a[4]){const v=pNum(a[4]);if(s<=a[1]){next=[a[1],v];break;}prev=[a[1],v];}}if(!next)return prev[1];const t=(s-prev[0])/(next[0]-prev[0]);return prev[1]*Math.pow(next[1]/prev[1],t);};
-const calcStg=()=>{const s=Math.max(1,parseInt($('s-in').value)||1);let ai=AREAS.findIndex(a=>s>=a[0]&&s<=a[1]),aName='',oldName='',bEnd=0;if(ai>=0){const a=AREAS[ai];aName=`${ai+1}. ${a[2]} (${a[0]}~${a[1]})`;oldName=`旧名称: ${a[3]}`;bEnd=a[1];}else{const idx=Math.floor((s-1)/100)+1,st=(idx-1)*100+1,ed=idx*100;aName=`${idx}. 未知エリア (${st}~${ed})`;oldName='旧名称: なし';bEnd=ed;}const hp=EST_BOSS(s),boss=EST_BOSS(bEnd);$('s-res').innerHTML=T('stgMsg')(aName,oldName,fNum(hp),fNum(boss));};
-let cTabs=[{name:'タブ1',disp:'',ans:'0',vars:{},isDeg:false,fmtMode:0}],curTab=0,isExt=false,memos=Array.from({length:10},(_,i)=>({t:`メモ${i+1}`,c:''})),curMemo=0;
-const curC=()=>cTabs[curTab],syncTab=()=>{const c=curC();if(!c)return;c.disp=$('disp').value;c.ans=$('ans').textContent;};
-const renderTabs=()=>{const el=$('calc-tabs');if(!el)return;el.innerHTML=cTabs.map((t,i)=>`<button class="sub ${i===curTab?'act':''}" style="padding:5px 10px;font-size:12px;white-space:nowrap" onclick="selTab(${i})">${t.name}${cTabs.length>1?` <b style="color:#ff8a80" onclick="event.stopPropagation();delTab(${i})">×</b>`:''}</button>`).join('')+`<button class="sub" style="padding:5px 10px;font-size:12px" onclick="addTab()">+</button>`;};
-const loadTab=i=>{curTab=i;const c=curC();$('disp').value=c.disp;$('ans').textContent=c.ans;$('btn-deg').textContent=c.isDeg?'DEG':'RAD';$('btn-fmt').textContent=['表記: A-Z','表記: 指数','表記: 通常'][c.fmtMode];renderVars();renderTabs();};
-const selTab=i=>{syncTab();loadTab(i);save();},addTab=()=>{syncTab();cTabs.push({name:`タブ${cTabs.length+1}`,disp:'',ans:'0',vars:{},isDeg:false,fmtMode:0});loadTab(cTabs.length-1);save();},delTab=i=>{if(cTabs.length<=1)return;cTabs.splice(i,1);loadTab(Math.min(curTab,cTabs.length-1));save();};
-const renderMemos=()=>{const s=$('memo-sel');if(!s)return;s.innerHTML=memos.map((m,i)=>`<option value="${i}" ${i===curMemo?'selected':''}>${i+1}. ${m.t||`メモ${i+1}`}</option>`).join('');};
-const selMemo=i=>{curMemo=i;$('memo-title').value=memos[i].t;$('memo-txt').value=memos[i].c;renderMemos();save();},updMemo=()=>{memos[curMemo].t=$('memo-title').value;memos[curMemo].c=$('memo-txt').value;renderMemos();save();};
-const STD=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+','(',')','⌫','='];
-const EXT=['sin(','cos(','tan(','log(','ln(','√(','^','π','e','!','asin(','acos(','atan(','abs(','Ans'];
-$('std-btns').innerHTML=STD.map(k=>`<button class="${'/*-+='.includes(k)?'':'sub'}" onclick="press('${k}')">${k}</button>`).join('');
-$('ext-btns').innerHTML=EXT.map(k=>`<button class="sub" style="padding:6px;font-size:12px" onclick="press('${k}')">${k}</button>`).join('');
-const toggleExt=()=>{isExt=!isExt;$('ext-panel').classList.toggle('hide',!isExt);};
-const toggleDeg=()=>{const c=curC();c.isDeg=!c.isDeg;$('btn-deg').textContent=c.isDeg?'DEG':'RAD';save();};
-const toggleFmt=()=>{const c=curC();c.fmtMode=(c.fmtMode+1)%3;$('btn-fmt').textContent=['表記: A-Z','表記: 指数','表記: 通常'][c.fmtMode];if(c.ans!=='Error')$('ans').textContent=fNum(pNum(c.ans),c.fmtMode);save();};
-const addVar=()=>{const k=$('v-name').value.trim(),v=pNum($('v-val').value);if(!k||isNaN(v))return;curC().vars[k]=v;$('v-name').value=$('v-val').value='';renderVars();save();};
-const renderVars=()=>{$('var-list').innerHTML=Object.entries(curC().vars).map(([k,v])=>`<span class="tag" onclick="press('${k}')">${k}=${fNum(v)}<b onclick="event.stopPropagation();delete curC().vars['${k}'];renderVars();save()">×</b></span>`).join('');};
-const fact=n=>n<0||n>170?NaN:n<=1?1:n*fact(n-1);
-const evalExp=raw=>{try{const c=curC(),d2r=x=>c.isDeg?x*Math.PI/180:x,r2d=x=>c.isDeg?x*180/Math.PI:x;let s=raw.replace(/π/g,'Math.PI').replace(/\be\b/g,'Math.E').replace(/Ans/g,`(${pNum(c.ans)||0})`).replace(/√\(/g,'Math.sqrt(').replace(/ln\(/g,'Math.log(').replace(/log\(/g,'Math.log10(').replace(/asin\(/g,'r2d(Math.asin(').replace(/acos\(/g,'r2d(Math.acos(').replace(/atan\(/g,'r2d(Math.atan(').replace(/sin\(/g,'Math.sin(d2r(').replace(/cos\(/g,'Math.cos(d2r(').replace(/tan\(/g,'Math.tan(d2r(').replace(/abs\(/g,'Math.abs(').replace(/\^/g,'**').replace(/(\d+(?:\.\d+)?)!/g,'fact($1)');s=s.replace(/\b(\d*\.?\d+[A-Z]+)\b/gi,m=>pNum(m));for(const[k,v]of Object.entries(c.vars))s=s.replace(new RegExp(`\\b${k}\\b`,'g'),`(${v})`);const open=(s.match(/\(/g)||[]).length,close=(s.match(/\)/g)||[]).length;if(open>close)s+=')'.repeat(open-close);const r=Function('d2r','r2d','fact',`"use strict";return(${s})`)(d2r,r2d,fact);return fNum(r,c.fmtMode);}catch(e){return'Error';}};
-const press=k=>{const d=$('disp');if(k==='C')d.value='';else if(k==='⌫')d.value=d.value.slice(0,-1);else if(k==='='){$('ans').textContent=evalExp(d.value);syncTab();}else d.value+=k;save();};
-const setLang=(l,skip)=>{lang=l;$('sel-lang').value=l;if($('lang-note'))$('lang-note').textContent={ja:'※日本語以外の翻訳はガバガバです（機械翻訳）',en:'* Non-Japanese translations are super rough (machine translation)',zh:'※日文以外的翻譯非常隨便（機器翻譯）',ko:'※일본어 외 번역은 엉성합니다 (기계 번역)'}[l]||'';['title','magic','gear','crystal','stage','gacha','astro','calc','memo'].forEach(k=>{if($('b-'+k))$('b-'+k).textContent=T(k);if($('t-'+k))$('t-'+k).textContent=T(k);});document.querySelectorAll('.b-back').forEach(e=>e.textContent=T('back'));['mcore','gcore','cin','sin'].forEach(k=>{$('l-'+k).textContent=T(k);});['mcalc','gcalc','vadd','exp','imp','g1','g10','gss','grst'].forEach(k=>{if($('b-'+k))$('b-'+k).textContent=T(k);});if($('gtab-0'))$('gtab-0').textContent=T('gTab0');if($('gtab-1'))$('gtab-1').textContent=T('gTab1');$('btn-ext').textContent=T('ext');$('v-name').placeholder=T('vname');$('v-val').placeholder=T('vval');$('memo-title').placeholder=T('mtitle');$('memo-txt').placeholder=T('mtxt');$('disp').placeholder=T('cph');$('code-io').placeholder=T('cph2');$('l-pu').textContent=T('pu');const oldM=T('mItems').map((_,i)=>[$('m-rk'+i)?.value,$('m-r'+i)?.value]),oldG=T('gItems').map((_,i)=>[$('g-rk'+i)?.value,$('g-r'+i)?.value]);bldIn();oldM.forEach(([rk,v],i)=>{if(rk!==undefined)$('m-rk'+i).value=rk;if(v!==undefined)$('m-r'+i).value=v;});oldG.forEach(([rk,v],i)=>{if(rk!==undefined)$('g-rk'+i).value=rk;if(v!==undefined)$('g-r'+i).value=v;});renderG();if(window.updateAstroLang)updateAstroLang();if(!skip)save();};
-const VER_LOG=[{v:'version α',d:'2026/12/09',c:['初回公開（マジック・武具理論値 / 水晶ラッシュ / ボスHP推定 / 黄金の錬金釜 / 占星術最適振り分け / 拡張計算機 / メモ帳）','占星術：真の総合倍率計算式（仲間所持×スキル所持×スライム昇級）に基づく反復ハンガリアン最適化・各ビルド特化ロジック実装']}];
-const go=v=>{const ld=$('loader');const run=()=>{['home','magic','gear','crystal','stage','gacha','astro','calc','memo','ver'].forEach(id=>{const el=$('v-'+id);if(el)el.classList.toggle('hide',id!==v);});if(v==='crystal')calcCry();if(v==='stage')calcStg();if(v==='gacha')renderG();if(v==='astro'&&window.initAstro)initAstro();if(v==='ver'&&$('ver-list'))$('ver-list').innerHTML=VER_LOG.map(x=>`<div style="margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#34d399;font-size:15px">${x.v}</b><small style="color:#94a3b8">${x.d}</small></div><ul style="margin:6px 0 0 18px;padding:0;font-size:13px;line-height:1.5">${x.c.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');};if(!ld){run();return;}ld.classList.add('show');setTimeout(()=>{run();requestAnimationFrame(()=>ld.classList.remove('show'));},180);};
-const getSt=()=>{try{syncTab();}catch(e){}return{lang,mc:$('m-core')?.value,mr:T('mItems').map((_,i)=>[$('m-rk'+i)?.value,$('m-r'+i)?.value]),gc:$('g-core')?.value,gr:T('gItems').map((_,i)=>[$('g-rk'+i)?.value,$('g-r'+i)?.value]),ci:$('c-in')?.value,si:$('s-in')?.value,gCnt,gBag,gJel,gDay,gPity,gPu,cTabs,curTab,memos,curMemo,astro:window.getAstroSt?getAstroSt():null};},setSt=s=>{if(!s)return;if(s.lang)lang=s.lang;if(s.mc!==undefined)$('m-core').value=s.mc;if(s.mr)s.mr.forEach((v,i)=>{if(Array.isArray(v)){if($('m-rk'+i))$('m-rk'+i).value=v[0];if($('m-r'+i))$('m-r'+i).value=v[1];}else if($('m-r'+i))$('m-r'+i).value=v;});if(s.gc!==undefined)$('g-core').value=s.gc;if(s.gr)s.gr.forEach((v,i)=>{if(Array.isArray(v)){if($('g-rk'+i))$('g-rk'+i).value=v[0];if($('g-r'+i))$('g-r'+i).value=v[1];}else if($('g-r'+i))$('g-r'+i).value=v;});if(s.ci!==undefined)$('c-in').value=s.ci;if(s.si!==undefined)$('s-in').value=s.si;if(s.gCnt!==undefined)gCnt=s.gCnt;if(s.gBag)gBag=s.gBag;if(s.gJel!==undefined)gJel=s.gJel;if(s.gDay!==undefined)gDay=s.gDay;if(s.gPity!==undefined)gPity=s.gPity;if(s.gPu)gPu=s.gPu;if(s.cTabs&&s.cTabs.length){cTabs=s.cTabs;loadTab(Math.min(s.curTab||0,cTabs.length-1));}else{cTabs=[{name:'タブ1',disp:s.disp||'',ans:'0',vars:s.vars||{},isDeg:!!s.isDeg,fmtMode:s.fmtMode||0}];loadTab(0);}if(s.memos&&s.memos.length)memos=s.memos;else if(s.memo!==undefined)memos[0].c=s.memo;selMemo(Math.min(s.curMemo||0,9));if(s.astro&&window.setAstroSt)setAstroSt(s.astro);};
-const KEY='slime_tool_v2',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(getSt()));}catch(e){}},expData=()=>{const c=btoa(encodeURIComponent(JSON.stringify(getSt())));$('code-io').value=c;navigator.clipboard?.writeText(c);alert(T('expOk'));},impData=()=>{try{const c=$('code-io').value.trim();if(c){setSt(JSON.parse(decodeURIComponent(atob(c))));setLang(lang,1);save();alert(T('impOk'));}}catch(e){alert(T('impErr'));}};window.onload=()=>{try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.gJel===undefined)s.gJel=0;setSt(s);}catch(e){}setLang(lang,1);renderTabs();chkUtc();};
+function go(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('act'));
+ const el=$(id);if(!el)return;
+ el.classList.add('act');
+ $('app').scrollTop=0;
+ if(id==='v-magic')renderMagic();
+ else if(id==='v-gear')renderGear();
+ else if(id==='v-rush')renderRush();
+ else if(id==='v-boss')renderBoss();
+ else if(id==='v-gacha')renderGacha();
+ else if(id==='v-astro'&&typeof renderAstro==='function')renderAstro();
+ else if(id==='v-calc')renderCalc();
+ else if(id==='v-memo')renderMemo();
+ if(typeof trAll==='function')trAll();
+}
+
+// マジックアイテム理論値計算
+function renderMagic(){
+ $('v-magic').innerHTML=`
+  <button class="back" onclick="go('v-home')">${t('back')}</button>
+  <h2>${t('mTitle')}</h2>
+  <div class="card">
+   <label>${t('mType')}</label>
+   <select id="m-type"><option value="atk">${t('mAtk')}</option><option value="crit">${t('mCrit')}</option></select>
+   <label>${t('mCur')}</label>
+   <input id="m-cur" placeholder="例: 120, 85, 60">
+   <label>${t('mStep')}</label>
+   <input id="m-step" type="number" value="5" min="1">
+   <label>${t('mSub')}</label>
+   <div class="row"><input id="m-s1" placeholder="100A"><input id="m-s2" placeholder="100A"></div>
+   <div class="row" style="margin-top:6px"><input id="m-s3" placeholder="100A"><input id="m-s4" placeholder="100A"></div>
+   <button class="btn" style="margin-top:12px" onclick="calcMagic()">${t('optBtn')}</button>
+   <div id="m-out"></div>
+  </div>`;
+}
+function calcMagic(){
+ const raw=$('m-cur').value.split(',').map(s=>parseFloat(s.trim())).filter(n=>!isNaN(n)&&n>=0);
+ const step=Math.max(1,parseInt($('m-step').value)||1);
+ if(!raw.length){$('m-out').innerHTML=`<div class="res" style="border-color:var(--red)">${t('errNum')}</div>`;return}
+ const tot=raw.reduce((a,b)=>a+b,0);
+ const avg=Math.floor(tot/raw.length/step)*step;
+ const rem=tot-avg*raw.length;
+ const subs=[1,2,3,4].map(i=>pVal($('m-s'+i).value)).filter(v=>!isNaN(v)&&v>0);
+ const subMult=subs.reduce((a,b)=>a*(1+b/100),1);
+ const baseMult=Math.pow(1+avg*0.15,raw.length)*subMult;
+ $('m-out').innerHTML=`<div class="res"><div>${t('mRes')}: <b>Lv.${avg} × ${raw.length}</b> (余り: ${rem})</div><div>${t('mMult')}: <span class="val">×${fVal(baseMult)}</span></div></div>`;
+}
+
+// 武具理論値計算
+function renderGear(){
+ $('v-gear').innerHTML=`
+  <button class="back" onclick="go('v-home')">${t('back')}</button>
+  <h2>${t('gTitle')}</h2>
+  <div class="card">
+   <label>${t('gCur')}</label>
+   <input id="g-cur" placeholder="例: 200, 180">
+   <label>${t('gStep')}</label>
+   <input id="g-step" type="number" value="10" min="1">
+   <button class="btn" style="margin-top:12px" onclick="calcGear()">${t('optBtn')}</button>
+   <div id="g-out"></div>
+  </div>`;
+}
+function calcGear(){
+ const raw=$('g-cur').value.split(',').map(s=>parseFloat(s.trim())).filter(n=>!isNaN(n)&&n>=0);
+ const step=Math.max(1,parseInt($('g-step').value)||1);
+ if(!raw.length){$('g-out').innerHTML=`<div class="res" style="border-color:var(--red)">${t('errNum')}</div>`;return}
+ const tot=raw.reduce((a,b)=>a+b,0);
+ const avg=Math.floor(tot/raw.length/step)*step;
+ const rem=tot-avg*raw.length;
+ const mult=Math.pow(1+avg*0.2,raw.length);
+ $('g-out').innerHTML=`<div class="res"><div>${t('gRes')}: <b>Lv.${avg} × ${raw.length}</b> (余り: ${rem})</div><div>${t('mMult')}: <span class="val">×${fVal(mult)}</span></div></div>`;
+}
+
+// 水晶ラッシュ (426連目〜)
+function renderRush(){
+ $('v-rush').innerHTML=`
+  <button class="back" onclick="go('v-home')">${t('back')}</button>
+  <h2>${t('rTitle')}</h2>
+  <div class="card">
+   <label>${t('rHave')}</label>
+   <input id="r-have" type="number" placeholder="例: 350" min="0">
+   <button class="btn" style="margin-top:12px" onclick="calcRush()">${t('rBtn')}</button>
+   <div class="lang-note">${t('rDesc')}</div>
+   <div id="r-out"></div>
+  </div>`;
+}
+function calcRush(){
+ let cur=parseInt($('r-have').value);
+ if(isNaN(cur)||cur<0){$('r-out').innerHTML=`<div class="res" style="border-color:var(--red)">${t('errNum')}</div>`;return}
+ let total=426+cur,rem=cur,steps=[];
+ while(rem>=25){
+  let bonus=Math.floor(rem/25)*10;
+  total+=bonus;
+  steps.push(`+${bonus}`);
+  rem=(rem%25)+bonus;
+ }
+ $('r-out').innerHTML=`<div class="res">
+  <div>${t('rTotal')}: <span class="val">${total.toLocaleString()}</span> ${t('rUnit')}</div>
+  <div>${t('rLeft')}: <b>${rem}</b></div>
+  ${steps.length?`<div style="font-size:11px;color:var(--sub);margin-top:4px">${t('rStep')}: ${steps.join(' → ')}</div>`:''}
+ </div>`;
+}
+// ボスHP推定計算（旧難易度名削除済み）
+function renderBoss(){
+ $('v-boss').innerHTML=`
+  <button class="back" onclick="go('v-home')">${t('back')}</button>
+  <h2>${t('bTitle')}</h2>
+  <div class="card">
+   <label>${t('bCur')}</label>
+   <div class="row"><input id="b-c1" type="number" placeholder="Area (1-150)" min="1" max="150"><input id="b-c2" type="number" placeholder="Stage (1-10)" min="1" max="10"></div>
+   <label>現在ボスのHP (例: 293.97AK)</label>
+   <input id="b-chp" placeholder="293.97AK">
+   <label>${t('bTgt')}</label>
+   <div class="row"><input id="b-t1" type="number" placeholder="Area (1-150)" min="1" max="150"><input id="b-t2" type="number" placeholder="Stage (1-10)" min="1" max="10"></div>
+   <button class="btn" style="margin-top:12px" onclick="calcBoss()">${t('bBtn')}</button>
+   <div class="lang-note">${t('bNote')}</div>
+   <div id="b-out"></div>
+  </div>`;
+}
+function calcBoss(){
+ const c1=parseInt($('b-c1').value),c2=parseInt($('b-c2').value);
+ const t1=parseInt($('b-t1').value),t2=parseInt($('b-t2').value);
+ const chp=pVal($('b-chp').value);
+ if([c1,c2,t1,t2].some(isNaN)||isNaN(chp)||chp<=0){$('b-out').innerHTML=`<div class="res" style="border-color:var(--red)">${t('errNum')}</div>`;return}
+ const curIdx=(c1-1)*10+c2,tgtIdx=(t1-1)*10+t2;
+ const est=chp*Math.pow(1.135,tgtIdx-curIdx);
+ const areaInfo=AREAS.find(a=>t1>=a[0]&&t1<=a[1]);
+ const aName=areaInfo?areaInfo[2]:`Area ${t1}`;
+ $('b-out').innerHTML=`<div class="res">
+  <div><b>${aName} (${t1}-${t2})</b></div>
+  <div>${t('bEst')}: <span class="val">${fVal(est)}</span></div>
+ </div>`;
+}
+
+// 黄金の錬金釜シミュレータ
+const G_SSS=['ゼウス','ハデス','ジョーカー','カフェイン'];
+const G_SS=['イグニス','ヒーロー','バニー','ゴースト','オルニス','鉱夫','メカ','ペンギン','クロービー','メリッサ','デバ','オステオン','ピエロ','ピザボーイ','イエティ','コバロス','ダッキー','ママ','パパ','レオン','ベルカ','スラッガー','ブリニ','ボロちゃん','ケトス','ドラゴ','ラブニャン','カササギ','ロビン','オオガ','月ウサギ','ゾンビスタイン','アリ','ルドルフ4世','紳士','ラボフ','ポセイドン','ツバメ','メロニ','トッケビ','ケロ','ターキ','モール','ブリキの木こり','ゴードン','セイバー','タオ','豊作の王','スカー','モリー','ヴァイパー','カポ','クロニャン','ユニ','グレツキー','レオニダス','クタン','ラムセス','グラフィ','悟空','スカーレット','サクラ','ヴラド','カシム','ジンジェル','シャイン','ゼロン','赤兎','パラディン','族長','スウィーティー','ティンバー','シャーキー','メデューサ'];
+const G_S=['桃の仙人','アストリー','サーパイン','アク','アンバー','サンタ','農夫'];
+const G_A=['イチ'];
+let gPity=100,gTotal=0,gLogs=[];
+
+function renderGacha(){
+ $('v-gacha').innerHTML=`
+  <button class="back" onclick="go('v-home')">${t('back')}</button>
+  <h2>${t('gacTitle')}</h2>
+  <div class="card">
+   <div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <div style="font-size:13px">${t('gacPity')}<b id="g-pity" style="color:var(--gold)">${gPity}</b>${curLang==='en'?'!':''}</div>
+    <div style="font-size:13px">${t('gacCnt')}: <b id="g-tot">${gTotal}</b></div>
+   </div>
+   <div class="row">
+    <button class="btn btn-gold" onclick="pullG(1)">${t('gac1')}</button>
+    <button class="btn btn-purp" onclick="pullG(10)">${t('gac10')}</button>
+   </div>
+   <button class="btn btn-sub" style="margin-top:8px;padding:8px;font-size:12px" onclick="rstG()">${t('gacRst')}</button>
+   <label style="margin-top:12px">${t('gacLog')}</label>
+   <div class="log" id="g-log">${gLogs.join('')}</div>
+  </div>`;
+}
+function pullG(n){
+ const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+ for(let i=0;i<n;i++){
+  gTotal++;gPity--;
+  let r=Math.random()*100,rar='A',nm=pick(G_A),cls='c-a';
+  if(gPity<=0||r<1.5){
+   if(r<0.15){rar='SSS';nm=pick(G_SSS);cls='c-sss'}
+   else{rar='SS';nm=pick(G_SS);cls='c-ss'}
+   gPity=100;
+  }else if(r<12){rar='S';nm=pick(G_S);cls='c-s'}
+  gLogs.unshift(`<div>#${gTotal} <span class="${cls}">[${rar}] ${nm}</span></div>`);
+ }
+ if(gLogs.length>100)gLogs.length=100;
+ $('g-pity').textContent=gPity;
+ $('g-tot').textContent=gTotal;
+ $('g-log').innerHTML=gLogs.join('');
+ if(typeof trAll==='function')trAll();
+}
+function rstG(){gPity=100;gTotal=0;gLogs=[];renderGacha();if(typeof trAll==='function')trAll()}
+// 拡張計算機 (タブ・関数・変数対応)
+let cTabs=JSON.parse(localStorage.getItem('slime_ctabs')||'null')||[{name:'Tab 1',expr:'',ans:'0'}];
+let cCur=0,cVars=JSON.parse(localStorage.getItem('slime_cvars')||'{}'),cAdv=false;
+function saveC(){localStorage.setItem('slime_ctabs',JSON.stringify(cTabs));localStorage.setItem('slime_cvars',JSON.stringify(cVars))}
+
+function renderCalc(){
+ $('v-calc').innerHTML=`
+  <button class="back" onclick="go('v-home')">${t('back')}</button>
+  <h2>${t('cTitle')}</h2>
+  <div class="card">
+   <div class="c-tabs" id="c-tabs"></div>
+   <div class="c-disp">
+    <div class="c-expr" id="c-expr"></div>
+    <div class="c-ans" id="c-ans">0</div>
+   </div>
+   <div class="row" style="margin-bottom:8px">
+    <button class="btn btn-sub" style="padding:6px;font-size:11px" onclick="cAdv=!cAdv;renderCalc()">ƒ(x) 関数パネル切替</button>
+    <button class="btn btn-sub" style="padding:6px;font-size:11px" onclick="addCTab()">＋ タブ追加</button>
+   </div>
+   <div class="adv-box ${cAdv?'open':''}">
+    <div class="c-key adv" onclick="insC('Math.sin(')">sin</div>
+    <div class="c-key adv" onclick="insC('Math.cos(')">cos</div>
+    <div class="c-key adv" onclick="insC('Math.log10(')">log</div>
+    <div class="c-key adv" onclick="insC('Math.sqrt(')">√</div>
+    <div class="c-key adv" onclick="insC('**')">x^y</div>
+    <div class="c-key adv" onclick="insC('(')">(</div>
+    <div class="c-key adv" onclick="insC(')')">)</div>
+    <div class="c-key adv" onclick="insC('ans')">ANS</div>
+   </div>
+   <div class="c-grid">
+    <div class="c-key cl" onclick="clrC()">AC</div>
+    <div class="c-key cl" onclick="delC()">DEL</div>
+    <div class="c-key op" onclick="insC('%')">%</div>
+    <div class="c-key op" onclick="insC('/')">÷</div>
+    <div class="c-key" onclick="insC('7')">7</div>
+    <div class="c-key" onclick="insC('8')">8</div>
+    <div class="c-key" onclick="insC('9')">9</div>
+    <div class="c-key op" onclick="insC('*')">×</div>
+    <div class="c-key" onclick="insC('4')">4</div>
+    <div class="c-key" onclick="insC('5')">5</div>
+    <div class="c-key" onclick="insC('6')">6</div>
+    <div class="c-key op" onclick="insC('-')">−</div>
+    <div class="c-key" onclick="insC('1')">1</div>
+    <div class="c-key" onclick="insC('2')">2</div>
+    <div class="c-key" onclick="insC('3')">3</div>
+    <div class="c-key op" onclick="insC('+')">+</div>
+    <div class="c-key" onclick="insC('0')">0</div>
+    <div class="c-key" onclick="insC('.')">.</div>
+    <div class="c-key" onclick="insC('A')">A</div>
+    <div class="c-key eq" onclick="exeC()">=</div>
+   </div>
+   <label style="margin-top:12px">${t('cVar')}</label>
+   <div class="row">
+    <input id="v-in" placeholder="x=150B">
+    <button class="btn btn-blue" style="width:80px;padding:10px" onclick="addVar()">${t('cAdd')}</button>
+   </div>
+   <div class="var-list" id="v-list"></div>
+  </div>`;
+ updC();
+}
+function updC(){
+ const tb=$('c-tabs');if(!tb)return;
+ tb.innerHTML=cTabs.map((x,i)=>`<div class="c-tab ${i===cCur?'act':''}" onclick="cCur=${i};updC()">${x.name} ${cTabs.length>1?`<span onclick="event.stopPropagation();delCTab(${i})">×</span>`:''}</div>`).join('');
+ $('c-expr').textContent=cTabs[cCur].expr;
+ $('c-ans').textContent=cTabs[cCur].ans;
+ $('v-list').innerHTML=Object.entries(cVars).map(([k,v])=>`<div class="var-chip" onclick="insC('${k}')">${k}=${fVal(v)} <span onclick="event.stopPropagation();delVar('${k}')">×</span></div>`).join('');
+}
+function addCTab(){cTabs.push({name:'Tab '+(cTabs.length+1),expr:'',ans:'0'});cCur=cTabs.length-1;saveC();updC()}
+function delCTab(i){if(cTabs.length<=1)return;cTabs.splice(i,1);if(cCur>=cTabs.length)cCur=cTabs.length-1;saveC();updC()}
+function insC(s){cTabs[cCur].expr+=s;saveC();updC()}
+function delC(){cTabs[cCur].expr=cTabs[cCur].expr.slice(0,-1);saveC();updC()}
+function clrC(){cTabs[cCur].expr='';cTabs[cCur].ans='0';saveC();updC()}
+function addVar(){
+ const m=$('v-in').value.trim().match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+ if(!m){alert(t('errFmt'));return}
+ const val=pVal(m[2]);if(isNaN(val)){alert(t('errNum'));return}
+ cVars[m[1]]=val;$('v-in').value='';saveC();updC();
+}
+function delVar(k){delete cVars[k];saveC();updC()}
+function exeC(){
+ try{
+  let ex=cTabs[cCur].expr;if(!ex)return;
+  ex=ex.replace(/(\d+(?:\.\d+)?)\s*([a-zA-Z]+)/g,(_,n,s)=>String(pVal(n+s)));
+  ex=ex.replace(/\bans\b/g,String(pVal(cTabs[cCur].ans)||0));
+  Object.entries(cVars).forEach(([k,v])=>{ex=ex.replace(new RegExp('\\b'+k+'\\b','g'),`(${v})`)});
+  const res=Function('"use strict";return ('+ex+')')();
+  cTabs[cCur].ans=fCalc(res);saveC();updC();
+ }catch(e){cTabs[cCur].ans='Error';updC()}
+}
+// メモ帳 (自動保存)
+function renderMemo(){
+ $('v-memo').innerHTML=`
+  <button class="back" onclick="go('v-home')">${t('back')}</button>
+  <h2>${t('meTitle')}</h2>
+  <div class="card">
+   <textarea id="memo-txt" placeholder="${t('mePh')}" oninput="localStorage.setItem('slime_memo',this.value)">${localStorage.getItem('slime_memo')||''}</textarea>
+   <button class="btn btn-red" style="margin-top:10px" onclick="if(confirm('Clear memo?')){$('memo-txt').value='';localStorage.removeItem('slime_memo')}">${t('meClr')}</button>
+  </div>`;
+}
+
+// 引き継ぎコード出力・復元
+function expData(){
+ try{
+  const obj={
+   lang:localStorage.getItem('slime_lang')||'ja',
+   memo:localStorage.getItem('slime_memo')||'',
+   ctabs:cTabs,
+   cvars:cVars,
+   astro:localStorage.getItem('slime_astro')||''
+  };
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+  $('io-txt').value=code;
+  $('io-txt').select();
+  navigator.clipboard?.writeText(code);
+  alert(curLang==='en'?'Exported & copied to clipboard!':'引き継ぎコードを発行してコピーしました！');
+ }catch(e){alert('Export Error')}
+}
+function impData(){
+ try{
+  const raw=$('io-txt').value.trim();if(!raw)return;
+  const obj=JSON.parse(decodeURIComponent(escape(atob(raw))));
+  if(obj.lang){localStorage.setItem('slime_lang',obj.lang);curLang=obj.lang;$('lang-sel').value=obj.lang}
+  if(obj.memo!==undefined)localStorage.setItem('slime_memo',obj.memo);
+  if(obj.ctabs){cTabs=obj.ctabs;localStorage.setItem('slime_ctabs',JSON.stringify(cTabs))}
+  if(obj.cvars){cVars=obj.cvars;localStorage.setItem('slime_cvars',JSON.stringify(cVars))}
+  if(obj.astro)localStorage.setItem('slime_astro',obj.astro);
+  if(typeof trAll==='function')trAll();
+  alert(curLang==='en'?'Data restored successfully!':'データを復元しました！');
+ }catch(e){alert(curLang==='en'?'Invalid transfer code.':'無効な引き継ぎコードです。')}
+}
