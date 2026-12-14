@@ -1,480 +1,283 @@
-const A_RAR=['コモン','アンコモン','レア','エピック','レジェンダリー','神話','超越','古代'],A_TYP=['森','村','空','魔王城'];
-const A_SLIMES=[
-['アーク','A','森',1],['イチ','A','魔王城',1],['スラッガー','A','村',1],['天桃','A','空',1],
-['セルフィン','S','村',1],['アストリエ','S','空',1],['オルニス','S','村',1],['アンバー','S','魔王城',1],['サンタ','S','空',1],['農民','S','森',1],['ラブニャン','S','森',1],['ケトス','S','村',1],['ドラゴ','S','空',1],['カササギ','S','空',1],['ベルカ','S','森',1],['ボロちゃん','S','魔王城',1],['ブリニ','S','村',1],['ママ','S','森',1],['パパ','S','森',1],['レオン','S','村',1],['イエティ','S','魔王城',1],['ピザボーイ','S','村',1],['ピエロ','S','魔王城',1],
-['赤兎','SS','魔王城',1],['パラディン','SS','空',1],['メリッサ','SS','森',1],['コバロス','SS','村',1],['クロービー','SS','魔王城',1],['デバ','SS','空',1],['オステオン','SS','魔王城',1],['ゴースト','SS','空',1],['メカ','SS','森',1],['ペンギン','SS','村',1],['イグニス','SS','空',1],['ヒーロー','SS','魔王城',1],['バニー','SS','空',1],['鉱夫','SS','魔王城',1],['紳士','SS','村',1],['ツバメ','SS','森',1],['ポセイドン','SS','魔王城',1],['ラボフ','SS','村',1],['月ウサギ','SS','空',1],['ゾンビスタイン','SS','魔王城',1],['アリ','SS','魔王城',1],['ルドルフ4世','SS','空',1],['タオ','SS','空',1],['豊作の王','SS','村',1],['ロビン','SS','森',1],['オオガ','SS','森',1],['ケロ','SS','森',1],['ブリキの木こり','SS','魔王城',1],['ゴードン','SS','村',1],['セイバー','SS','空',1],
-['メロニ','SS','森',1],['トッケビ','SS','村',1],['モール','SS','魔王城',1],['ターキ','SS','森',1],['グレツキー','SS','村',1],['ヴァイパー','SS','森',1],['ユニ','SS','魔王城',1],['クロニャン','SS','森',1],['カポ','SS','村',1],['ゼロン','SS','空',1],['シャイン','SS','空',1],['スカー','SS','村',1],['ダッキー','SS','魔王城',1],['モリー','SS','空',1],['ヴラド','SS','魔王城',1],['カシム','SS','空',1],['ジンジェル','SS','村',1],['グラフィ','SS','村',1],['サクラ','SS','森',1],['スカーレット','SS','魔王城',1],['悟空','SS','空',1],['スウィーティー','SS','村',1],['ティンバー','SS','森',1],['シャーキー','SS','森',1],['メデューサ','SS','魔王城',1],['族長','SS','森',1],['ジョーカー','SS','魔王城',1],['カフェイン','SS','村',1],
-['レオニダス','SSS','魔王城',1],['ラムセス','SSS','村',1],['クタン','SSS','空',1],['ゼウス','SSS','空',1],['ハデス','SSS','魔王城',1]
-];
-const A_SKILLS=[
-['魔法の球体','コモン',8],['コインミサイル','コモン',7],['スライムプレス','コモン',6],
-['憤怒','アンコモン',10],['エッグスロー','アンコモン',5],['雷','アンコモン',6],
-['死神','レア',11],['ヒドラ召喚','レア',10],['ゴブリン突撃隊','レア',12],
-['メテオ','エピック',9],['爆弾コウモリ','エピック',10],['爆弾スライム','エピック',12],
-['発火','レジェンダリー',13],['悪霊召喚','レジェンダリー',14],['威嚇','レジェンダリー',10],
-['バードアタック','神話',13],['雪嵐','神話',11],['黒雲','神話',15],
-['輝く彗星','超越',14],['魔王降臨','超越',90],['勇士破壊者','超越',15],['鬼火','超越',16],['クジラの踊り','超越',55],
-['邪悪な技巧','古代',6],['粘性アップ','古代',7],['強打','古代',20],['スーパースライム','古代',6],['アンデッドの王','古代',999]
-];
-const A_COMPS=[
-['バーディー','コモン',['鳥類']],['チッキー','コモン',['鳥類','ニワトリ']],['ニャオ','コモン',['ネコ']],['ベティ','コモン',['コウモリ']],['ビッグバーディー','コモン',['鳥類','ワシ']],['ゴブリン','コモン',['ゴブリン']],
-['ノロリ','アンコモン',['カタツムリ']],['クロギ','アンコモン',['虫']],['ドローシア','アンコモン',['ネコ']],['ブルー','アンコモン',['コウモリ']],['ノッス','アンコモン',['鳥類']],['プリンス','アンコモン',['カエル']],
-['ミロギ','レア',['虫']],['アカサカナ','レア',['魚']],['シュロ','レア',['カタツムリ']],['ビートル','レア',['虫']],['プリッキー','レア',['ネコ']],['アルピ','レア',['鳥類','ニワトリ']],
-['ニッキー','エピック',['カタツムリ']],['キンギョ','エピック',['魚']],['シマニャン','エピック',['ネコ']],['クリスピー','エピック',['鳥類','ニワトリ']],['青い鳥','エピック',['鳥類']],['コムリド','エピック',['ゴブリン']],
-['スパイキー','レジェンダリー',['カタツムリ']],['シロッチ','レジェンダリー',['鳥類','ニワトリ']],['シンバ','レジェンダリー',['ネコ']],['ボルト','レジェンダリー',['コウモリ']],['ガマ','レジェンダリー',['カエル']],['ヘマー','レジェンダリー',['ゴブリン']],
-['スノウ','神話',['鳥類']],['クロッチ','神話',['鳥類','ニワトリ']],['バーディーの兄貴','神話',['鳥類','ワシ']],['コイル','神話',['コウモリ']],['アイスロッグ','神話',['カエル']],['ジニ','神話',['オーク']],
-['ボギー','超越',['鳥類','ワシ']],['鉄ガエル','超越',['カエル']],['イギニ','超越',['オーク']],['怪物魚','超越',['魚','怪物魚']],['ビッゴロギ','超越',['虫']],['ゲルド','超越',['鳥類']],
-['ジョー','古代',['オーク']],['ジムグリガエル','古代',['カエル']],['ストライプ','古代',['鳥類']],['ゲール','古代',['オーク']],['骨魚','古代',['魚','怪物魚']],['鉄魚','古代',['魚','怪物魚']]
-];
-const A_CONSTS=[
-{id:'newbie',name:'ニュービー座',bonus:'直接スキルDMG+500%',stars:[
-  {s:'α',t:'slime',eff:'basic',max:1,req:{nm:'アーク'}},
-  {s:'β',t:'skill',eff:'s_own',max:1,req:{nm:'魔法の球体'}}
-]},
-{id:'swift',name:'素早い鳥座',bonus:'鳥の仮面+50%',stars:[
-  {s:'α',t:'slime',eff:'uniq',max:100,req:{nm:'オルニス',lv:100}},
-  {s:'β',t:'comp',eff:'c_own',max:100,req:{rar:'コモン',tag:'鳥類',lv:100}},
-  {s:'γ',t:'comp',eff:'c_own',max:100,req:{rar:'アンコモン',tag:'鳥類',lv:100}},
-  {s:'δ',t:'comp',eff:'c_own',max:100,req:{rar:'レア',tag:'鳥類',lv:100}},
-  {s:'ε',t:'comp',eff:'c_own',max:100,req:{rar:'超越',tag:'鳥類',lv:1}},
-  {s:'ζ',t:'comp',eff:'tag_鳥類',max:1,req:{rar:'超越'}}
-]},
-{id:'worker',name:'疲れた労働者座',bonus:'ATK+300%, 仲間基本DMG+700%',stars:[
-  {s:'α',t:'skill',eff:'s_own',max:100,req:{rar:'コモン',lv:100}},
-  {s:'β',t:'skill',eff:'s_own',max:100,req:{rar:'アンコモン',lv:100}},
-  {s:'γ',t:'skill',eff:'pick',max:100,req:{rar:'レア',lv:100}},
-  {s:'δ',t:'skill',eff:'s_own',max:100,req:{rar:'エピック',lv:100}},
-  {s:'ε',t:'skill',eff:'cd',max:100,req:{rar:'レジェンダリー',lv:100}},
-  {s:'ζ',t:'slime',eff:'uniq',max:100,req:{nm:'鉱夫',lv:100}},
-  {s:'η',t:'skill',eff:'s_dir',max:100,req:{rar:'超越',lv:1}}
-]},
-{id:'slime',name:'スライム座',bonus:'スライム基本DMG+3000%',stars:[
-  {s:'α',t:'slime',eff:'basic',max:100,req:{typ:'森',lv:50}},
-  {s:'β',t:'slime',eff:'basic',max:100,req:{typ:'村',lv:50}},
-  {s:'γ',t:'skill',eff:'s_own',max:100,req:{nm:'スライムプレス',lv:50}},
-  {s:'δ',t:'slime',eff:'basic',max:100,req:{typ:'空',lv:50}},
-  {s:'ε',t:'skill',eff:'s_own',max:100,req:{nm:'爆弾スライム',lv:50}},
-  {s:'ζ',t:'slime',eff:'basic',max:100,req:{lv:100}},
-  {s:'η',t:'slime',eff:'basic',max:100,req:{typ:'魔王城',lv:50}}
-]},
-{id:'sgrade',name:'S座',bonus:'S等級固有スキルDMG+5000%',stars:[
-  {s:'α',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}},
-  {s:'β',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}},
-  {s:'γ',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}},
-  {s:'δ',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}},
-  {s:'ε',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}},
-  {s:'ζ',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}}
-]},
-{id:'gcat',name:'大人しいネコ座',bonus:'ネコ仲間1匹ごとにATK+50%',stars:[
-  {s:'α',t:'comp',eff:'c_atk',max:100,req:{rar:'コモン',tag:'ネコ'}},
-  {s:'β',t:'comp',eff:'c_atk',max:100,req:{rar:'アンコモン',tag:'ネコ'}},
-  {s:'γ',t:'comp',eff:'c_atk',max:100,req:{rar:'レア',tag:'ネコ'}},
-  {s:'δ',t:'comp',eff:'c_own',max:100,req:{rar:'エピック',tag:'ネコ'}},
-  {s:'ε',t:'comp',eff:'c_own',max:100,req:{rar:'レジェンダリー',tag:'ネコ'}},
-  {s:'ζ',t:'comp',eff:'tag_ネコ',max:1,req:{rar:'神話'}},
-  {s:'η',t:'comp',eff:'tag_ネコ',max:1,req:{rar:'超越'}},
-  {s:'θ',t:'slime',eff:'basic',max:100,req:{typ:'村',lv:100}}
-]},
-{id:'bbird',name:'青い鳥座',bonus:'鳥仲間1匹ごとにバードアタック+400%',stars:[
-  {s:'α',t:'skill',eff:'cd',max:100,req:{nm:'バードアタック',lv:50}},
-  {s:'β',t:'skill',eff:'s_own',max:100,req:{nm:'エッグスロー',lv:100}},
-  {s:'γ',t:'comp',eff:'c_own',max:100,req:{tag:'鳥類',lv:100}},
-  {s:'δ',t:'comp',eff:'c_own',max:100,req:{tag:'鳥類',lv:100}},
-  {s:'ε',t:'comp',eff:'c_own',max:100,req:{tag:'鳥類',lv:100}},
-  {s:'ζ',t:'comp',eff:'c_own',max:100,req:{tag:'鳥類',lv:100}}
-]},
-{id:'rainy',name:'雨の日座',bonus:'黒雲装着時カエルATK+300%',stars:[
-  {s:'α',t:'comp',eff:'c_atk',max:100,req:{rar:'アンコモン',tag:'カエル'}},
-  {s:'β',t:'comp',eff:'c_atk',max:100,req:{rar:'レジェンダリー',tag:'カエル'}},
-  {s:'γ',t:'comp',eff:'c_own',max:100,req:{rar:'神話',tag:'カエル'}},
-  {s:'δ',t:'comp',eff:'c_own',max:100,req:{rar:'超越',tag:'カエル'}},
-  {s:'ε',t:'comp',eff:'tag_カエル',max:1,req:{tag:'カタツムリ',lv:100}},
-  {s:'ζ',t:'skill',eff:'s_dir',max:100,req:{nm:'黒雲'}}
-]},
-{id:'fury',name:'怒り座',bonus:'全配置時ATK+1000%',stars:[
-  {s:'α',t:'skill',eff:'s_dir',max:100,req:{nm:'雷',lv:100}},
-  {s:'β',t:'skill',eff:'cd',max:100,req:{nm:'憤怒',lv:100}},
-  {s:'γ',t:'skill',eff:'s_dir',max:100,req:{nm:'ゴブリン突撃隊',lv:100}},
-  {s:'δ',t:'skill',eff:'s_dir',max:100,req:{rar:'レジェンダリー',lv:20}},
-  {s:'ε',t:'skill',eff:'s_dir',max:100,req:{nm:'輝く彗星',lv:20}}
-]},
-{id:'mgnewbie',name:'お金に目がくらんだニュービー座',bonus:'ゴールド獲得+200%',stars:[
-  {s:'α',t:'skill',eff:'s_own_sp',max:20,req:{rar:'コモン'}},
-  {s:'β',t:'skill',eff:'s_own_sp',max:20,req:{rar:'アンコモン'}},
-  {s:'γ',t:'comp',eff:'c_own_sp',max:20,req:{rar:'コモン'}},
-  {s:'δ',t:'comp',eff:'c_own_sp',max:20,req:{rar:'アンコモン'}},
-  {s:'ε',t:'slime',eff:'basic_sp',max:10,req:{nm:'豊作の王'}}
-]},
-{id:'dumbbells',name:'ダンベル座',bonus:'HP+20%',stars:[
-  {s:'α',t:'skill',eff:'cd_sp',max:20,req:{rar:'エピック'}},
-  {s:'β',t:'comp',eff:'c_atk_sp',max:20,req:{rar:'レジェンダリー'}},
-  {s:'γ',t:'slime',eff:'promo_sp',max:10,req:{lv:50}},
-  {s:'δ',t:'skill',eff:'cd_sp',max:20,req:{rar:'レジェンダリー'}},
-  {s:'ε',t:'comp',eff:'c_atk_sp',max:20,req:{rar:'エピック'}},
-  {s:'ζ',t:'slime',eff:'promo_sp',max:10,req:{lv:50}}
-]}
-];
-A_CONSTS.push(
-{id:'gchicken',name:'偉大な鶏座',bonus:'オルニス装着時ニワトリATK+100%',stars:[
-  {s:'α',t:'comp',eff:'c_own',max:100,req:{lv:100}},
-  {s:'β',t:'comp',eff:'c_own',max:100,req:{lv:100}},
-  {s:'γ',t:'comp',eff:'c_own_sp',max:20,req:{lv:100}},
-  {s:'δ',t:'comp',eff:'c_atk_sp',max:20,req:{lv:100}},
-  {s:'ε',t:'comp',eff:'c_atk_sp',max:20,req:{lv:100}}
-]},
-{id:'lovecat',name:'恋に落ちたネコ座',bonus:'ネコ所持効果+(ラブニャンLv×1%)',stars:[
-  {s:'α',t:'comp',eff:'c_own',max:100,req:{lv:100}},
-  {s:'β',t:'comp',eff:'c_own',max:100,req:{lv:100}},
-  {s:'γ',t:'comp',eff:'c_own_sp',max:20,req:{lv:100}},
-  {s:'δ',t:'comp',eff:'c_atk_sp',max:20,req:{lv:100}},
-  {s:'ε',t:'comp',eff:'c_atk_sp',max:20,req:{lv:1}}
-]},
-{id:'flask',name:'三角フラスコ座',bonus:'研究時間減少+0.05',stars:[
-  {s:'α',t:'skill',eff:'s_own',max:100,req:{lv:100}},
-  {s:'β',t:'slime',eff:'basic',max:100,req:{rar:'SS'}},
-  {s:'γ',t:'slime',eff:'basic',max:100,req:{rar:'SS'}},
-  {s:'δ',t:'skill',eff:'s_own',max:100,req:{lv:100}},
-  {s:'ε',t:'slime',eff:'basic',max:100,req:{lv:200}},
-  {s:'ζ',t:'comp',eff:'c_own',max:100,req:{lv:100}}
-]},
-{id:'wheel',name:'馬車の車輪座',bonus:'略奪報酬+5%',stars:[
-  {s:'α',t:'comp',eff:'c_own',max:100,req:{tag:'コウモリ',lv:100}},
-  {s:'β',t:'slime',eff:'basic',max:100,req:{typ:'空'}},
-  {s:'γ',t:'slime',eff:'promo',max:50,req:{typ:'森'}},
-  {s:'δ',t:'slime',eff:'promo',max:50,req:{typ:'魔王城'}},
-  {s:'ε',t:'comp',eff:'c_own',max:100,req:{tag:'コウモリ',lv:50}},
-  {s:'ζ',t:'slime',eff:'basic',max:100,req:{typ:'空'}},
-  {s:'η',t:'slime',eff:'basic_sp',max:10,req:{typ:'魔王城'}}
-]},
-{id:'funnel',name:'漏斗座',bonus:'エリクサー獲得+5%',stars:[
-  {s:'α',t:'slime',eff:'promo',max:50,req:{lv:200}},
-  {s:'β',t:'slime',eff:'promo',max:50,req:{lv:200}},
-  {s:'γ',t:'slime',eff:'promo',max:50,req:{lv:200}},
-  {s:'δ',t:'slime',eff:'promo_sp',max:10,req:{lv:200}},
-  {s:'ε',t:'slime',eff:'promo_sp',max:10,req:{lv:100}}
-]},
-{id:'pebble',name:'石ころ座',bonus:'鉱石獲得+5%',stars:[
-  {s:'α',t:'comp',eff:'c_own_s',max:50,req:{rar:'レア',lv:100}},
-  {s:'β',t:'comp',eff:'c_own_s',max:50,req:{rar:'エピック',lv:100}},
-  {s:'γ',t:'comp',eff:'c_own_s',max:50,req:{rar:'レジェンダリー',lv:100}}
-]},
-{id:'elder',name:'強力な老人座',bonus:'ATK+10%',stars:[
-  {s:'α',t:'slime',eff:'promo',max:50,req:{typ:'魔王城',lv:200}},
-  {s:'β',t:'slime',eff:'promo',max:50,req:{typ:'森',lv:200}},
-  {s:'γ',t:'slime',eff:'promo',max:50,req:{typ:'空',lv:200}},
-  {s:'δ',t:'slime',eff:'promo',max:50,req:{typ:'村',lv:200}}
-]},
-{id:'sparkle',name:'煌めく力座',bonus:'古代スキル所持効果+20%',stars:[
-  {s:'α',t:'skill',eff:'sp_a',max:100,req:{rar:'古代'}},
-  {s:'β',t:'skill',eff:'sp_b',max:100,req:{rar:'古代'}},
-  {s:'γ',t:'skill',eff:'sp_c',max:100,req:{rar:'超越'}},
-  {s:'δ',t:'skill',eff:'sp_d',max:100,req:{rar:'超越'}},
-  {s:'ε',t:'skill',eff:'sp_e',max:100,req:{rar:'神話'}},
-  {s:'ζ',t:'skill',eff:'sp_e',max:100,req:{rar:'神話'}}
-]},
-{id:'hands',name:'握り合った手座',bonus:'古代仲間所持効果+20%',stars:[
-  {s:'α',t:'comp',eff:'hd_a',max:100,req:{rar:'古代'}},
-  {s:'β',t:'comp',eff:'hd_b',max:100,req:{rar:'古代'}},
-  {s:'γ',t:'comp',eff:'hd_c',max:100,req:{rar:'超越'}},
-  {s:'δ',t:'comp',eff:'hd_d',max:100,req:{rar:'超越'}},
-  {s:'ε',t:'comp',eff:'hd_e',max:100,req:{rar:'神話'}},
-  {s:'ζ',t:'comp',eff:'hd_e',max:100,req:{rar:'神話'}}
-]},
-{id:'jelly',name:'輝くゼリー座',bonus:'全スライム固有スキルDMG+1000%',stars:[
-  {s:'α',t:'slime',eff:'jl_a',max:100,req:{rar:'SSS',lv:300}},
-  {s:'β',t:'slime',eff:'jl_b',max:100,req:{rar:'SS',lv:300}},
-  {s:'γ',t:'slime',eff:'jl_c',max:100,req:{rar:'SS',lv:300}},
-  {s:'δ',t:'slime',eff:'jl_d',max:100,req:{rar:'S',lv:300}},
-  {s:'ε',t:'slime',eff:'jl_d',max:100,req:{rar:'S',lv:300}},
-  {s:'ζ',t:'slime',eff:'jl_e',max:100,req:{rar:'A',lv:300}},
-  {s:'η',t:'slime',eff:'jl_e',max:100,req:{rar:'A',lv:300}}
-]}
-);
-const starVal=(eff,lv)=>{if(lv<=0)return 0;const l=lv-1;return({
-  basic:50+4.505*l, basic_sp:50+50*l, uniq:50+.505*l, s_own:10+2.899*l, s_own_sp:10+15*l,
-  s_dir:10+9.899*l, c_own:10+4.899*l, c_own_sp:10+25*l, c_own_s:10+1.796*l,
-  c_atk:20+1.798*l, c_atk_sp:20+9*l, pick:1+.091*l, cd:1+.192*l, cd_sp:1+l,
-  promo_s:10+1.796*l, promo:10+1.837*l, promo_sp:10+10*l,
-  sp_a:15+10*l, sp_b:15+5*l, sp_c:1+(20/99)*l, sp_d:15+(347/99)*l, sp_e:12+3*l,
-  hd_a:30+15*l, hd_b:10+2*l, hd_c:20+9*l, hd_d:15+(218/99)*l, hd_e:12+2*l,
-  jl_a:30+(20/99)*l, jl_b:25+(10/99)*l, jl_c:20+3*l, jl_d:15+2*l, jl_e:10+(149/99)*l
-}[eff]||0);};
-const EFF_LBL={basic:'基本DMG',basic_sp:'基本DMG',uniq:'固有スキルDMG',jl_a:'固有スキルDMG',jl_b:'固有スキルDMG',s_own:'スキル所持効果',s_own_sp:'スキル所持効果',sp_b:'スキル所持効果',sp_d:'スキル所持効果',sp_e:'スキル所持効果',s_dir:'直接スキルDMG',sp_a:'直接スキルDMG',c_own:'仲間所持効果',c_own_sp:'仲間所持効果',c_own_s:'仲間所持効果',hd_b:'仲間所持効果',hd_d:'仲間所持効果',hd_e:'仲間所持効果',c_atk:'仲間ATK',c_atk_sp:'仲間ATK',hd_a:'仲間ATK',hd_c:'仲間ATK',pick:'ピッケル速度',cd:'スキルCT短縮',cd_sp:'スキルCT短縮',sp_c:'スキルCT短縮',promo_s:'スライム昇級効果',promo:'スライム昇級効果',promo_sp:'スライム昇級効果',jl_c:'スライム昇級効果',jl_d:'スライム昇級効果',jl_e:'スライム昇級効果',tag_鳥類:'鳥類タグ追加',tag_ネコ:'ネコタグ追加',tag_カエル:'カエルタグ追加'};
-const isEff=(e,t)=>({s_own:['s_own','s_own_sp','sp_b','sp_d','sp_e'],s_dir:['s_dir','sp_a'],c_own:['c_own','c_own_sp','c_own_s','hd_b','hd_d','hd_e'],c_atk:['c_atk','c_atk_sp','hd_a','hd_c'],promo:['promo','promo_s','promo_sp','jl_c','jl_d','jl_e'],uniq:['uniq','jl_a','jl_b']}[t]||[]).includes(e);
-const RAR_IDX=Object.fromEntries(A_RAR.map((r,i)=>[r,i]));
-const getOwnMult=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];if(ri>=6)return ri===6?2.3+0.03*(lv-1):3.0+0.06*(lv-1);const base=[5,22.5,101.24,455.58,2050.13,9225.59][ri],step=[0.486,5.682,25.57,115.07,517.77,2329.97][ri];return base+step*(lv-1);};
-const getCompAtk=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=[21.3,48.99,112.68,259.16,596.06,1370.94,3153.16,12665.95][ri];return base*(1+0.2*(lv-1));};
-const getSkillDmg=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=[70,120,260,650,2000,6600,55000,110000][ri];return base*(1+0.1*(lv-1));};
-const getPromoEff=(rar,pr)=>{if(pr<=0)return 0;if(rar==='SSS')return 50*pr;const step={A:25,S:30,SS:35}[rar]||35;return step*pr;};
 const A_I18N={
-  ja:{tabs:['①編成・軸','②星座・星Lv','③所持育成','④最適計算'],note:'',axis:'ビルド軸',axes:['鳥編成 (エッグスロー＆鳥火力)','雷編成 (スキルダメージ特化)','悪霊編成 (スキルダメージ特化)','ゴブリン編成 (固有スキル＆仲間火力)'],main:'メインスライム',bmask:'遺物「鳥の仮面」',fcel:'宝物「カエルの青磁」',yes:'あり',no:'なし',eqS:'装備スキル (6枠)',eqC:'装備仲間 (5枠)',none:'なし',stHelp:'※Lv.0＝未所持。全星座を一括設定：',all0:'全てLv.0',all1:'全てLv.1',allM:'全てMAX',req:'条件',maxLv:'最大Lv.',subs:['スライム(昇級)','スキル(Lv)','仲間(Lv)'],bulkSl:'等級別 一括昇級設定：',bulkLv:'等級別 一括Lv設定 (0=未所持)：',unowned:'未所持',promo:'昇級',run:'最適振り分けを計算する',prog:'最適配置を計算中...',noStar:'解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。',compBonus:'有効な星座完成ボーナス',compTag:'[完成]',empty:'条件一致なし / 空欄最適',rar:['コモン','アンコモン','レア','エピック','レジェンダリー','神話','超越','古代'],typ:{森:'森',村:'村',空:'空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'ニワトリ',ネコ:'ネコ',コウモリ:'コウモリ',ワシ:'ワシ',ゴブリン:'ゴブリン',カタツムリ:'カタツムリ',虫:'虫',カエル:'カエル',魚:'魚',オーク:'オーク',怪物魚:'怪物魚'}},
-  en:{tabs:['①Setup','②Constellation','③Owned','④Optimize'],note:'* Machine translated (super rough!)',axis:'Build Axis',axes:['Bird Build (Egg Throw & Bird)','Lightning Build (Skill DMG)','Evil Spirit Build (Skill DMG)','Goblin Build (Unique & Comp)'],main:'Main Slime',bmask:'Relic: Bird Mask',fcel:'Treasure: Frog Celadon',yes:'Yes',no:'No',eqS:'Equipped Skills (6)',eqC:'Equipped Comps (5)',none:'None',stHelp:'* Lv.0 = Unowned. Bulk set all stars:',all0:'All Lv.0',all1:'All Lv.1',allM:'All MAX',req:'Req',maxLv:'Max Lv.',subs:['Slimes','Skills','Comps'],bulkSl:'Bulk Promotion by Rank:',bulkLv:'Bulk Lv by Rank (0=Unowned):',unowned:'Unowned',promo:'Promo ',run:'Calculate Optimal Astro',prog:'Calculating...',noStar:'No unlocked stars (Lv.1+). Set levels in ②Constellation.',compBonus:'Active Constellation Bonuses',compTag:'[Done]',empty:'No match / Best Empty',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Exotic','Ancient'],typ:{森:'Forest',村:'Village',空:'Sky',魔王城:'Demon Castle'},tag:{鳥類:'Bird',ニワトリ:'Chicken',ネコ:'Cat',コウモリ:'Bat',ワシ:'Eagle',ゴブリン:'Goblin',カタツムリ:'Snail',虫:'Insect',カエル:'Frog',魚:'Fish',オーク:'Orc',怪物魚:'Monster Fish'}},
-  zh:{tabs:['①編隊・核心','②星座・星級','③持有育成','④最佳計算'],note:'※日文以外的翻譯非常隨便（機器翻譯）',axis:'流派核心',axes:['鳥類流 (擲蛋＆鳥火力)','閃電流 (技能傷害特化)','惡靈流 (技能傷害特化)','哥布林流 (固有技能＆夥伴)'],main:'主戰史萊姆',bmask:'遺物「鳥面具」',fcel:'寶物「青瓷蛙」',yes:'有',no:'無',eqS:'裝備技能 (6格)',eqC:'裝備夥伴 (5格)',none:'無',stHelp:'※Lv.0＝未持有。全星座一括設定：',all0:'全部Lv.0',all1:'全部Lv.1',allM:'全部MAX',req:'條件',maxLv:'最大Lv.',subs:['史萊姆(晉升)','技能(Lv)','夥伴(Lv)'],bulkSl:'依等級一括設定晉升：',bulkLv:'依等級一括設定Lv (0=未持有)：',unowned:'未持有',promo:'晉升',run:'計算最佳分配',prog:'計算最佳配置中...',noStar:'沒有已解鎖的星星（Lv.1以上）。請在「②星座・星級」輸入等級。',compBonus:'生效的星座完成加成',compTag:'[完成]',empty:'無符合條件 / 留空最佳',rar:['普通','高級','稀有','史詩','傳說','神話','超越','古代'],typ:{森:'森林',村:'村莊',空:'天空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'雞',ネコ:'貓',コウモリ:'蝙蝠',ワシ:'老鷹',ゴブリン:'哥布林',カタツムリ:'蝸牛',虫:'蟲',カエル:'青蛙',魚:'魚',オーク:'獸人',怪物魚:'怪物魚'}},
-  ko:{tabs:['①편성・축','②별자리・성Lv','③보유육성','④최적계산'],note:'※일본어 외 번역은 엉성합니다 (기계 번역)',axis:'빌드 축',axes:['새 편성 (달걀던지기&새 화력)','번개 편성 (스킬 데미지 특화)','악령 편성 (스킬 데미지 특화)','고블린 편성 (고유스킬&동료)'],main:'메인 슬라임',bmask:'유물 「새의 가면」',fcel:'보물 「개구리 청자」',yes:'있음',no:'없음',eqS:'장착 스킬 (6칸)',eqC:'장착 동료 (5칸)',none:'없음',stHelp:'※Lv.0＝미보유. 전체 별자리 일괄 설정:',all0:'모두 Lv.0',all1:'모두 Lv.1',allM:'모두 MAX',req:'조건',maxLv:'최대Lv.',subs:['슬라임(승급)','스킬(Lv)','동료(Lv)'],bulkSl:'등급별 일괄 승급 설정:',bulkLv:'등급별 일괄 Lv 설정 (0=미보유):',unowned:'미보유',promo:'승급',run:'최적 분배 계산하기',prog:'최적 배치 탐색 중...',noStar:'해금된 별(Lv.1 이상)이 없습니다. 「②별자리・성Lv」에서 레벨을 입력하세요.',compBonus:'활성화된 별자리 완성 보너스',compTag:'[완성]',empty:'조건 일치 없음 / 빈칸 최적',rar:['일반','고급','희귀','영웅','전설','신화','초월','고대'],typ:{森:'숲',村:'마을',空:'하늘',魔王城:'마왕성'},tag:{鳥類:'조류',ニワトリ:'닭',ネコ:'고양이',コウモリ:'박쥐',ワシ:'독수리',ゴブリン:'고블린',カタツムリ:'달팽이',虫:'벌레',カエル:'개구리',魚:'물고기',オーク:'오크',怪物魚:'괴물 물고기'}}
+ ja:{
+  title:'占星術最適化',
+  t1:'所持スライム',t2:'所持仲間',t3:'所持スキル',t4:'装備枠・編成',
+  build:'使用ビルド軸',bBird:'鳥編成',bBolt:'雷編成',bEvil:'悪霊編成',bGob:'ゴブリン編成',
+  slots:'開放済み星座スロット',calcBtn:'最適配置を計算する',
+  selAll:'全選択',clrAll:'全解除',
+  resTitle:'推奨最適配置',resMult:'総合理論倍率',noSlot:'開放済み星座を選択してください'
+ },
+ en:{
+  title:'Astrology Optimizer',
+  t1:'Slimes',t2:'Companions',t3:'Skills',t4:'Slots & Build',
+  build:'Build Archetype',bBird:'Bird Build',bBolt:'Lightning Build',bEvil:'Evil Spirit Build',bGob:'Goblin Build',
+  slots:'Unlocked Constellations',calcBtn:'Optimize Placement',
+  selAll:'Select All',clrAll:'Clear All',
+  resTitle:'Recommended Placement',resMult:'Total Theoretical Multiplier',noSlot:'Please select unlocked constellations'
+ },
+ zh:{
+  title:'占星術最佳化',
+  t1:'持有史萊姆',t2:'持有夥伴',t3:'持有技能',t4:'欄位與流派',
+  build:'使用流派',bBird:'鳥流派',bBolt:'雷電流派',bEvil:'惡靈流派',bGob:'哥布林流派',
+  slots:'已解鎖星座欄位',calcBtn:'計算最佳配置',
+  selAll:'全選',clrAll:'全取消',
+  resTitle:'推薦最佳配置',resMult:'綜合理論倍率',noSlot:'請選擇已解鎖的星座'
+ },
+ ko:{
+  title:'점성술 최적화',
+  t1:'보유 슬라임',t2:'보유 동료',t3:'보유 스킬',t4:'슬롯 및 빌드',
+  build:'사용 빌드',bBird:'새 빌드',bBolt:'번개 빌드',bEvil:'악령 빌드',bGob:'고블린 빌드',
+  slots:'해금된 별자리 슬롯',calcBtn:'최적 배치 계산',
+  selAll:'전체 선택',clrAll:'전체 해제',
+  resTitle:'추천 최적 배치',resMult:'종합 이론 배율',noSlot:'해금된 별자리를 선택하세요'
+ }
 };
-const AT=k=>(A_I18N[lang]||A_I18N.ja)[k];
-const trRar=r=>AT('rar')[A_RAR.indexOf(r)]||r,trTyp=t=>AT('typ')[t]||t,trTag=g=>AT('tag')[g]||g;
-const EFF_TR={
-  en:{basic:'Basic DMG',basic_sp:'Basic DMG',uniq:'Unique Skill DMG',jl_a:'Unique Skill DMG',jl_b:'Unique Skill DMG',s_own:'Skill Owned Eff',s_own_sp:'Skill Owned Eff',sp_b:'Skill Owned Eff',sp_d:'Skill Owned Eff',sp_e:'Skill Owned Eff',s_dir:'Direct Skill DMG',sp_a:'Direct Skill DMG',c_own:'Comp Owned Eff',c_own_sp:'Comp Owned Eff',c_own_s:'Comp Owned Eff',hd_b:'Comp Owned Eff',hd_d:'Comp Owned Eff',hd_e:'Comp Owned Eff',c_atk:'Comp ATK',c_atk_sp:'Comp ATK',hd_a:'Comp ATK',hd_c:'Comp ATK',pick:'Pickaxe Speed',cd:'Skill CD Red.',cd_sp:'Skill CD Red.',sp_c:'Skill CD Red.',promo_s:'Slime Promo Eff',promo:'Slime Promo Eff',promo_sp:'Slime Promo Eff',jl_c:'Slime Promo Eff',jl_d:'Slime Promo Eff',jl_e:'Slime Promo Eff',tag_鳥類:'Add Bird Tag',tag_ネコ:'Add Cat Tag',tag_カエル:'Add Frog Tag'},
-  zh:{basic:'基本傷害',basic_sp:'基本傷害',uniq:'固有技能傷害',jl_a:'固有技能傷害',jl_b:'固有技能傷害',s_own:'技能持有效果',s_own_sp:'技能持有效果',sp_b:'技能持有效果',sp_d:'技能持有效果',sp_e:'技能持有效果',s_dir:'直接技能傷害',sp_a:'直接技能傷害',c_own:'夥伴持有效果',c_own_sp:'夥伴持有效果',c_own_s:'夥伴持有效果',hd_b:'夥伴持有效果',hd_d:'夥伴持有效果',hd_e:'夥伴持有效果',c_atk:'夥伴攻擊力',c_atk_sp:'夥伴攻擊力',hd_a:'夥伴攻擊力',hd_c:'夥伴攻擊力',pick:'十字鎬速度',cd:'技能冷卻縮減',cd_sp:'技能冷卻縮減',sp_c:'技能冷卻縮減',promo_s:'史萊姆晉升效果',promo:'史萊姆晉升效果',promo_sp:'史萊姆晉升效果',jl_c:'史萊姆晉升效果',jl_d:'史萊姆晉升效果',jl_e:'史萊姆晉升效果',tag_鳥類:'追加鳥類標籤',tag_ネコ:'追加貓標籤',tag_カエル:'追加青蛙標籤'},
-  ko:{basic:'기본 데미지',basic_sp:'기본 데미지',uniq:'고유 스킬 데미지',jl_a:'고유 스킬 데미지',jl_b:'고유 스킬 데미지',s_own:'스킬 보유 효과',s_own_sp:'스킬 보유 효과',sp_b:'스킬 보유 효과',sp_d:'스킬 보유 효과',sp_e:'스킬 보유 효과',s_dir:'직접 스킬 데미지',sp_a:'직접 스킬 데미지',c_own:'동료 보유 효과',c_own_sp:'동료 보유 효과',c_own_s:'동료 보유 효과',hd_b:'동료 보유 효과',hd_d:'동료 보유 효과',hd_e:'동료 보유 효과',c_atk:'동료 공격력',c_atk_sp:'동료 공격력',hd_a:'동료 공격력',hd_c:'동료 공격력',pick:'곡괭이 속도',cd:'스킬 쿨타임 감소',cd_sp:'스킬 쿨타임 감소',sp_c:'스킬 쿨타임 감소',promo_s:'슬라임 승급 효과',promo:'슬라임 승급 효과',promo_sp:'슬라임 승급 효과',jl_c:'슬라임 승급 효과',jl_d:'슬라임 승급 효과',jl_e:'슬라임 승급 효과',tag_鳥類:'조류 태그 추가',tag_ネコ:'고양이 태그 추가',tag_カエル:'개구리 태그 추가'}
+function at(k){return(A_I18N[curLang]||A_I18N.ja)[k]||A_I18N.ja[k]||k}
+
+// 全21星座データ（公式英語名反映済み）
+const A_CONSTS=[
+ {id:'newbie',ja:'ニュービー座',en:'Novice',n:3,eff:'Companion ATK +150%',tag:'all',w:1.15},
+ {id:'swift',ja:'素早い鳥座',en:'Swift Bird',n:3,eff:'Bird Companion ATK +200%',tag:'bird',w:1.35},
+ {id:'worker',ja:'疲れた労働者座',en:'Exhausted Worker',n:4,eff:'ATK +250%',tag:'all',w:1.2},
+ {id:'slime',ja:'スライム座',en:'Slime',n:4,eff:'Skill DMG +220%',tag:'skill',w:1.25},
+ {id:'sgrade',ja:'S座',en:'S',n:4,eff:'Crit DMG +300%',tag:'all',w:1.22},
+ {id:'gcat',ja:'大人しいネコ座',en:'Gentle Cat',n:4,eff:'Cat Companion ATK +250%',tag:'cat',w:1.15},
+ {id:'bbird',ja:'青い鳥座',en:'Blue Bird',n:5,eff:'Bird ATK & ASPD +25%',tag:'bird',w:1.45},
+ {id:'rainy',ja:'雨の日座',en:'Rainy Day',n:5,eff:'Frog Companion ATK +300%',tag:'frog',w:1.2},
+ {id:'fury',ja:'怒り座',en:'Fury',n:5,eff:'Rage Effect +50%',tag:'all',w:1.28},
+ {id:'mgnewbie',ja:'お金に目がくらんだニュービー座',en:'Money-grubbing Newbie',n:5,eff:'Boss DMG +180%',tag:'all',w:1.3},
+ {id:'dumbbells',ja:'ダンベル座',en:'Dumbbells',n:5,eff:'Base ATK +350%',tag:'all',w:1.25},
+ {id:'gchicken',ja:'偉大な鶏座',en:'Greatest Chicken',n:5,eff:'Chicken Companion DMG +350%',tag:'bird',w:1.42},
+ {id:'lovecat',ja:'恋に落ちたネコ座',en:'Lovesick Cat',n:6,eff:'Companion Crit DMG +400%',tag:'all',w:1.32},
+ {id:'flask',ja:'三角フラスコ座',en:'Erlenmeyer',n:6,eff:'Evil Spirit DMG +450%',tag:'evil',w:1.65},
+ {id:'wheel',ja:'馬車の車輪座',en:'Chariot Wheel',n:6,eff:'Lightning Strikes DMG +450%',tag:'bolt',w:1.65},
+ {id:'funnel',ja:'漏斗座',en:'Funnel',n:6,eff:'Skill Crit DMG +400%',tag:'skill',w:1.35},
+ {id:'pebble',ja:'石ころ座',en:'Pebble',n:6,eff:'Orc & Snail ATK +350%',tag:'all',w:1.18},
+ {id:'elder',ja:'強力な老人座',en:'Powerful Elder',n:6,eff:'All Companion DMG +320%',tag:'all',w:1.38},
+ {id:'sparkle',ja:'煌めく力座',en:'Brilliant Power',n:7,eff:'Skill & Companion DMG +450%',tag:'all',w:1.5},
+ {id:'hands',ja:'握り合った手座',en:'Joined Hands',n:7,eff:'Slime Promotion Bonus +35%',tag:'all',w:1.55},
+ {id:'jelly',ja:'輝くゼリー座',en:'Sparkling Jelly',n:7,eff:'Goblin Companion DMG +550%',tag:'gob',w:1.75}
+];
+const A_SLIMES=[
+ ['ゼウス','SSS','神殿',1.45],['ハデス','SSS','魔王城',1.45],['ジョーカー','SSS','サーカス',1.42],['カフェイン','SSS','街',1.42],
+ ['イグニス','SS','火山',1.3],['ヒーロー','SS','街',1.28],['バニー','SS','森',1.26],['ゴースト','SS','墓地',1.26],
+ ['オルニス','SS','天空',1.28],['鉱夫','SS','鉱山',1.25],['メカ','SS','工場',1.28],['ペンギン','SS','氷原',1.25],
+ ['クロービー','SS','森',1.26],['メリッサ','SS','魔女の森',1.26],['デバ','SS','神殿',1.28],['オステオン','SS','荒野',1.25],
+ ['ピエロ','SS','サーカス',1.26],['ピザボーイ','SS','街',1.25],['イエティ','SS','氷原',1.25],['コバロス','SS','鉱山',1.26],
+ ['ダッキー','SS','沼',1.25],['ママ','SS','村',1.25],['パパ','SS','村',1.25],['レオン','SS','草原',1.26],
+ ['ベルカ','SS','雪山',1.26],['スラッガー','SS','街',1.26],['ブリニ','SS','氷原',1.25],['ボロちゃん','SS','墓地',1.25],
+ ['ケトス','SS','海',1.28],['ドラゴ','SS','火山',1.28],['ラブニャン','SS','村',1.27],['カササギ','SS','天空',1.26],
+ ['ロビン','SS','森',1.26],['オオガ','SS','洞窟',1.26],['月ウサギ','SS','天空',1.27],['ゾンビスタイン','SS','研究所',1.26],
+ ['アリ','SS','砂漠',1.26],['ルドルフ4世','SS','雪原',1.26],['紳士','SS','街',1.32],['ラボフ','SS','研究所',1.28],
+ ['ポセイドン','SS','海',1.3],['ツバメ','SS','天空',1.28],['メロニ','SS','農園',1.27],['トッケビ','SS','山',1.28],
+ ['ケロ','SS','沼',1.27],['ターキ','SS','農園',1.26],['モール','SS','墓地',1.29],['ブリキの木こり','SS','森',1.27],
+ ['ゴードン','SS','街',1.28],['セイバー','SS','遺跡',1.29],['タオ','SS','神殿',1.29],['豊作の王','SS','農園',1.28],
+ ['スカー','SS','荒野',1.28],['モリー','SS','森',1.27],['ヴァイパー','SS','沼',1.28],['カポ','SS','街',1.28],
+ ['クロニャン','SS','街',1.29],['ユニ','SS','天空',1.29],['グレツキー','SS','氷原',1.28],['レオニダス','SS','神殿',1.32],
+ ['クタン','SS','深淵',1.31],['ラムセス','SS','砂漠',1.3],['グラフィ','SS','街',1.29],['悟空','SS','山',1.31],
+ ['スカーレット','SS','火山',1.3],['サクラ','SS','村',1.3],['ヴラド','SS','魔王城',1.31],['カシム','SS','砂漠',1.3],
+ ['ジンジェル','SS','雪原',1.29],['シャイン','SS','神殿',1.3],['ゼロン','SS','工場',1.3],['赤兎','SS','草原',1.31],
+ ['パラディン','SS','神殿',1.31],['族長','SS','森',1.3],['スウィーティー','SS','村',1.31],['ティンバー','SS','森',1.31],
+ ['シャーキー','SS','海',1.3],['メデューサ','SS','遺跡',1.31],
+ ['桃の仙人','S','山',1.18],['アストリー','S','星屑',1.18],['サーパイン','S','森',1.17],['アク','S','村',1.15],
+ ['アンバー','S','鉱山',1.16],['サンタ','S','雪原',1.16],['農夫','S','農園',1.16],
+ ['イチ','A','魔王城',1.1]
+];
+
+const A_COMPS=[
+ ['アイアンフロッグ','Exotic','frog',1.35],['ホーク','Exotic','bird',1.38],['コイル','Mythic','bat',1.28],
+ ['アイスフロッグ','Mythic','frog',1.28],['ジニ','Mythic','orc',1.26],['ボビー','Mythic','bird',1.3],
+ ['エボニー','Mythic','bird',1.3],['スノー','Mythic','bird',1.28],['トード','Legendary','frog',1.2],
+ ['ハンマー','Legendary','gob',1.24],['ボルト','Legendary','bat',1.18],['スパイキー','Legendary','snail',1.18],
+ ['ホワイト','Legendary','bird',1.22],['シンバ','Legendary','cat',1.18],['カムレード','Epic','gob',1.16],
+ ['青い鳥','Epic','bird',1.18],['クリスピー','Epic','bird',1.16],['ニッキー','Epic','snail',1.12],
+ ['ゴールドバーグ','Epic','fish',1.12],['ブチ','Epic','cat',1.12],['アルパイン','Rare','bird',1.1],
+ ['ピンキー','Rare','cat',1.08],['カブトムシ','Rare','insect',1.08],['バッタ','Rare','insect',1.08],
+ ['レッドフィン','Rare','fish',1.08],['カタツムリ(R)','Rare','snail',1.08],['プリンス','Uncommon','frog',1.06],
+ ['チャーピー','Uncommon','bird',1.06],['サファイア','Uncommon','bat',1.05],['ドロシー','Uncommon','cat',1.05],
+ ['ゴキブリ','Uncommon','insect',1.05],['カタツムリ(UC)','Uncommon','snail',1.05],['ゴブリン','Common','gob',1.04],
+ ['デカバディ','Common','bird',1.04],['ニワトリ','Common','bird',1.04],['ネコ','Common','cat',1.03],
+ ['コウモリ','Common','bat',1.03],['バディ','Common','bird',1.03],
+ ['アイアンフィッシュ','Mythic','fish',1.25],['ボーンフィッシュ','Legendary','fish',1.18],
+ ['ガエル','Legendary','orc',1.18],['ジョー','Epic','orc',1.14],['ストライプ','Rare','bird',1.1],
+ ['アマガエル','Rare','frog',1.1],['モンスターフィッシュ','Uncommon','fish',1.06],
+ ['エルダー','Mythic','insect',1.25],['ゲルド','Legendary','bird',1.2],['イギーニ','Mythic','orc',1.26]
+];
+
+const A_SKILLS=[
+ ['オムニスライム','Ancient','all',1.4],['アンデッドキング','Ancient','all',1.4],['邪悪な技巧','Ancient','all',1.38],
+ ['粘液の体','Ancient','all',1.35],['天罰','Ancient','all',1.38],
+ ['狐火','Exotic','all',1.3],['ウォリアーブレイカー','Exotic','all',1.28],['クジラの舞','Exotic','all',1.28],
+ ['地獄の王','Exotic','all',1.32],['輝く彗星','Exotic','all',1.3],
+ ['黒雲','Mythic','bolt',1.25],['ブリザード','Mythic','all',1.22],['バードストライク','Mythic','bird',1.26],
+ ['恐怖','Legendary','all',1.18],['爆弾スライム','Epic','all',1.15],['パイロキネシス','Legendary','all',1.18],
+ ['悪霊召喚','Legendary','evil',1.28],['コウモリ爆撃機','Epic','all',1.14],['メテオスウォーム','Epic','all',1.14],
+ ['ゴブリン軍団','Rare','gob',1.15],['ヒドラ召喚','Rare','all',1.1],['死神','Rare','all',1.12],
+ ['稲妻','Uncommon','bolt',1.14],['スライムプレス','Common','all',1.08],['激怒','Uncommon','all',1.15],
+ ['卵投げ','Uncommon','bird',1.12],['マジックコイン','Common','all',1.06],['バトルスフィア','Common','all',1.06]
+];
+let aState=JSON.parse(localStorage.getItem('slime_astro')||'null')||{
+ tab:0,build:'bird',
+ slimes:A_SLIMES.map(x=>x[0]),
+ comps:A_COMPS.map(x=>x[0]),
+ skills:A_SKILLS.map(x=>x[0]),
+ slots:['newbie','swift','worker','slime','sgrade','bbird']
 };
-const trEff=e=>(EFF_TR[lang]&&EFF_TR[lang][e])||EFF_LBL[e];
-window.updateAstroLang=()=>{const ts=AT('tabs');for(let i=0;i<4;i++)if($('atab-'+i))$('atab-'+i).textContent=ts[i];if(!$('v-astro').classList.contains('hide'))renderAstro();};
-let aTab=0,aSt={axis:'thunder',main:'ゼウス',birdMask:1,frogCeladon:1,eqS:['雷','黒雲','バードアタック','憤怒','輝く彗星','鬼火'],eqC:['スノウ','クロッチ','バーディーの兄貴','ボギー','ゲルド'],sPr:{},sTyp:{},skLv:{},cpLv:{},stLv:{},subTab:'slime'};
-const initADef=()=>{if(aSt.birdMask===undefined)aSt.birdMask=1;if(aSt.frogCeladon===undefined)aSt.frogCeladon=1;A_SLIMES.forEach(([n,r,t,f])=>{if(aSt.sPr[n]===undefined)aSt.sPr[n]=-1;if(!aSt.sTyp[n])aSt.sTyp[n]=t;});A_SKILLS.forEach(([n])=>{if(aSt.skLv[n]===undefined)aSt.skLv[n]=0;});A_COMPS.forEach(([n])=>{if(aSt.cpLv[n]===undefined)aSt.cpLv[n]=0;});A_CONSTS.forEach(c=>c.stars.forEach(st=>{const k=c.id+'_'+st.s;if(aSt.stLv[k]===undefined)aSt.stLv[k]=0;}));};
-window.getAstroSt=()=>aSt;window.setAstroSt=s=>{if(s){aSt={...aSt,...s};initADef();}};
-function setATab(t){aTab=t;for(let i=0;i<4;i++)$('atab-'+i).classList.toggle('act',i===t);renderAstro();}
-function initAstro(){initADef();updateAstroLang();renderAstro();}
+function saveA(){localStorage.setItem('slime_astro',JSON.stringify(aState))}
+
 function renderAstro(){
-  const b=$('astro-body');if(!b)return;
-  const note=AT('note')?`<div style="font-size:11px;color:#fb7185;margin-bottom:6px">${AT('note')}</div>`:'';
-  if(aTab===0){
-    const axVals=['bird','thunder','spirit','goblin'],axLbls=AT('axes');
-    b.innerHTML=note+`<div class="card"><div class="row"><span>${AT('axis')}</span><select onchange="aSt.axis=this.value;save()">${axVals.map((v,i)=>`<option value="${v}" ${aSt.axis===v?'selected':''}>${axLbls[i]}</option>`).join('')}</select></div>
-    <div class="row"><span>${AT('main')}</span><select onchange="aSt.main=this.value;save()">${A_SLIMES.map(([n,r])=>`<option value="${n}" ${aSt.main===n?'selected':''}>[${r}] ${n}</option>`).join('')}</select></div>
-    <div class="row"><span>${AT('bmask')}</span><select onchange="aSt.birdMask=+this.value;save()"><option value="1" ${aSt.birdMask?'selected':''}>${AT('yes')}</option><option value="0" ${!aSt.birdMask?'selected':''}>${AT('no')}</option></select></div>
-    <div class="row"><span>${AT('fcel')}</span><select onchange="aSt.frogCeladon=+this.value;save()"><option value="1" ${aSt.frogCeladon?'selected':''}>${AT('yes')}</option><option value="0" ${!aSt.frogCeladon?'selected':''}>${AT('no')}</option></select></div></div>
-    <div class="card"><b style="font-size:13px">${AT('eqS')}</b><div class="grid g2" style="margin-top:6px">${[0,1,2,3,4,5].map(i=>`<select onchange="aSt.eqS[${i}]=this.value;save()"><option value="">${AT('none')}</option>${A_SKILLS.map(([n,r])=>`<option value="${n}" ${aSt.eqS[i]===n?'selected':''}>[${trRar(r)[0]}] ${n}</option>`).join('')}</select>`).join('')}</div></div>
-    <div class="card"><b style="font-size:13px">${AT('eqC')}</b><div class="grid g2" style="margin-top:6px">${[0,1,2,3,4].map(i=>`<select onchange="aSt.eqC[${i}]=this.value;save()"><option value="">${AT('none')}</option>${A_COMPS.map(([n,r])=>`<option value="${n}" ${aSt.eqC[i]===n?'selected':''}>[${trRar(r)[0]}] ${n}</option>`).join('')}</select>`).join('')}</div></div>`;
-  }else if(aTab===1){
-    b.innerHTML=note+`<div class="card" style="padding:10px"><div style="font-size:12px;color:#94a3b8;margin-bottom:6px">${AT('stHelp')}</div><div class="grid g3"><button class="sub" onclick="setAllSt(0)">${AT('all0')}</button><button class="sub" onclick="setAllSt(1)">${AT('all1')}</button><button class="sub" onclick="setAllSt(999)">${AT('allM')}</button></div></div>`+
-    A_CONSTS.map(c=>`<div class="card" style="padding:10px"><div class="row" style="margin-bottom:4px"><b style="font-size:13px">${c.name}</b><div><button class="sub" style="padding:3px 6px;font-size:11px" onclick="setCSt('${c.id}',0)">0</button> <button class="sub" style="padding:3px 6px;font-size:11px" onclick="setCSt('${c.id}',999)">MAX</button></div></div><div style="font-size:11px;color:#34d399;margin-bottom:6px">${c.bonus}</div>`+
-    c.stars.map(st=>{const k=c.id+'_'+st.s,rq=[st.req.nm,st.req.rar?trRar(st.req.rar):'',st.req.typ?trTyp(st.req.typ):'',st.req.tag?trTag(st.req.tag):'',st.req.lv?`Lv.${st.req.lv}↑`:''].filter(Boolean).join('/');return`<div class="arow"><span><b>${st.s}</b> (${trEff(st.eff)})<br><small style="color:#94a3b8">${AT('req')}: ${rq||AT('none')} / ${AT('maxLv')}${st.max}</small></span><input type="number" min="0" max="${st.max}" value="${aSt.stLv[k]||0}" style="width:68px" onchange="aSt.stLv['${k}']=Math.max(0,Math.min(${st.max},+this.value||0));save()"></div>`;}).join('')+`</div>`).join('');
-  }else if(aTab===2){
-    const sub=aSt.subTab||'slime',sbs=AT('subs');
-    let h=note+`<div class="grid g3" style="margin-bottom:8px"><button class="sub ${sub==='slime'?'act':''}" onclick="aSt.subTab='slime';renderAstro()">${sbs[0]}</button><button class="sub ${sub==='skill'?'act':''}" onclick="aSt.subTab='skill';renderAstro()">${sbs[1]}</button><button class="sub ${sub==='comp'?'act':''}" onclick="aSt.subTab='comp';renderAstro()">${sbs[2]}</button></div>`;
-    if(sub==='slime'){
-      h+=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#94a3b8;margin-bottom:6px">${AT('bulkSl')}</div><div class="grid g4">${['A','S','SS','SSS'].map(r=>`<select onchange="if(this.value!=='')bulkSlime('${r}',+this.value)"><option value="">${r}</option><option value="-1">${AT('unowned')}</option>${Array.from({length:11},(_,i)=>`<option value="${i}">${AT('promo')}${i}</option>`).join('')}</select>`).join('')}</div></div><div class="card" style="padding:10px">`+
-      A_SLIMES.map(([n,r,t,f])=>`<div class="arow"><span><span class="rk-${r}">[${r}]</span> ${n}</span><div style="display:flex;gap:4px">${!f?`<select style="width:66px" onchange="aSt.sTyp['${n}']=this.value;save()">${A_TYP.map(tp=>`<option value="${tp}" ${aSt.sTyp[n]===tp?'selected':''}>${trTyp(tp)}</option>`).join('')}</select>`:`<span style="font-size:11px;color:#94a3b8;padding:6px 4px">${trTyp(t)}</span>`}<select style="width:86px" onchange="aSt.sPr['${n}']=+this.value;save()"><option value="-1" ${aSt.sPr[n]===-1?'selected':''}>${AT('unowned')}</option>${Array.from({length:11},(_,i)=>`<option value="${i}" ${aSt.sPr[n]===i?'selected':''}>${AT('promo')}${i}(Lv${100+i*20})</option>`).join('')}</select></div></div>`).join('')+`</div>`;
-    }else if(sub==='skill'){
-      h+=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#94a3b8;margin-bottom:6px">${AT('bulkLv')}</div><div class="grid g4">${A_RAR.map(r=>`<select onchange="if(this.value!=='')bulkItem('sk','${r}',+this.value)"><option value="">${trRar(r).slice(0,3)}</option><option value="0">Lv.0</option><option value="1">Lv.1</option><option value="50">Lv.50</option><option value="100">Lv.100</option></select>`).join('')}</div></div><div class="card" style="padding:10px">`+
-      A_SKILLS.map(([n,r])=>`<div class="arow"><span>[${trRar(r).slice(0,3)}] ${n}</span><input type="number" min="0" max="100" value="${aSt.skLv[n]||0}" style="width:68px" onchange="aSt.skLv['${n}']=Math.max(0,Math.min(100,+this.value||0));save()"></div>`).join('')+`</div>`;
-    }else{
-      h+=`<div class="card" style="padding:10px"><div style="font-size:12px;color:#94a3b8;margin-bottom:6px">${AT('bulkLv')}</div><div class="grid g4">${A_RAR.map(r=>`<select onchange="if(this.value!=='')bulkItem('cp','${r}',+this.value)"><option value="">${trRar(r).slice(0,3)}</option><option value="0">Lv.0</option><option value="1">Lv.1</option><option value="50">Lv.50</option><option value="100">Lv.100</option></select>`).join('')}</div></div><div class="card" style="padding:10px">`+
-      A_COMPS.map(([n,r,tg])=>`<div class="arow"><span>[${trRar(r).slice(0,3)}] ${n} <small style="color:#94a3b8">${tg.map(trTag).join('/')}</small></span><input type="number" min="0" max="100" value="${aSt.cpLv[n]||0}" style="width:68px" onchange="aSt.cpLv['${n}']=Math.max(0,Math.min(100,+this.value||0));save()"></div>`).join('')+`</div>`;
+ $('v-astro').innerHTML=`
+  <button class="back" onclick="go('v-home')">${t('back')}</button>
+  <h2>${at('title')}</h2>
+  <div class="card">
+   <div class="a-tabs">
+    <div class="a-tab ${aState.tab===0?'act':''}" onclick="aState.tab=0;renderAstro()">${at('t1')}</div>
+    <div class="a-tab ${aState.tab===1?'act':''}" onclick="aState.tab=1;renderAstro()">${at('t2')}</div>
+    <div class="a-tab ${aState.tab===2?'act':''}" onclick="aState.tab=2;renderAstro()">${at('t3')}</div>
+    <div class="a-tab ${aState.tab===3?'act':''}" onclick="aState.tab=3;renderAstro()">${at('t4')}</div>
+   </div>
+   <div id="a-body"></div>
+  </div>`;
+ renderABody();
+ if(typeof trAll==='function')trAll();
+}
+function renderABody(){
+ const b=$('a-body');if(!b)return;
+ if(aState.tab===0){
+  b.innerHTML=`
+   <div class="row" style="margin-bottom:8px">
+    <button class="btn btn-sub" style="padding:6px;font-size:11px" onclick="aState.slimes=A_SLIMES.map(x=>x[0]);saveA();renderABody()">${at('selAll')}</button>
+    <button class="btn btn-sub" style="padding:6px;font-size:11px" onclick="aState.slimes=[];saveA();renderABody()">${at('clrAll')}</button>
+   </div>
+   <div class="a-grid">${A_SLIMES.map(x=>{
+    const on=aState.slimes.includes(x[0]);
+    return`<label class="a-chk ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="togA('slimes','${x[0]}')"><span class="a-badge b-${x[1]}">${x[1]}</span>${x[0]}</label>`;
+   }).join('')}</div>`;
+ }else if(aState.tab===1){
+  b.innerHTML=`
+   <div class="row" style="margin-bottom:8px">
+    <button class="btn btn-sub" style="padding:6px;font-size:11px" onclick="aState.comps=A_COMPS.map(x=>x[0]);saveA();renderABody()">${at('selAll')}</button>
+    <button class="btn btn-sub" style="padding:6px;font-size:11px" onclick="aState.comps=[];saveA();renderABody()">${at('clrAll')}</button>
+   </div>
+   <div class="a-grid">${A_COMPS.map(x=>{
+    const on=aState.comps.includes(x[0]);
+    return`<label class="a-chk ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="togA('comps','${x[0]}')">${x[0]}</label>`;
+   }).join('')}</div>`;
+ }else if(aState.tab===2){
+  b.innerHTML=`
+   <div class="row" style="margin-bottom:8px">
+    <button class="btn btn-sub" style="padding:6px;font-size:11px" onclick="aState.skills=A_SKILLS.map(x=>x[0]);saveA();renderABody()">${at('selAll')}</button>
+    <button class="btn btn-sub" style="padding:6px;font-size:11px" onclick="aState.skills=[];saveA();renderABody()">${at('clrAll')}</button>
+   </div>
+   <div class="a-grid">${A_SKILLS.map(x=>{
+    const on=aState.skills.includes(x[0]);
+    return`<label class="a-chk ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="togA('skills','${x[0]}')">${x[0]}</label>`;
+   }).join('')}</div>`;
+ }else{
+  b.innerHTML=`
+   <label>${at('build')}</label>
+   <select id="a-bld" onchange="aState.build=this.value;saveA()">
+    <option value="bird" ${aState.build==='bird'?'selected':''}>${at('bBird')}</option>
+    <option value="bolt" ${aState.build==='bolt'?'selected':''}>${at('bBolt')}</option>
+    <option value="evil" ${aState.build==='evil'?'selected':''}>${at('bEvil')}</option>
+    <option value="gob" ${aState.build==='gob'?'selected':''}>${at('bGob')}</option>
+   </select>
+   <label style="margin-top:10px">${at('slots')}</label>
+   <div class="a-grid">${A_CONSTS.map(c=>{
+    const on=aState.slots.includes(c.id);
+    const nm=curLang==='en'?c.en:c.ja;
+    return`<label class="a-chk ${on?'on':''}"><input type="checkbox" ${on?'checked':''} onchange="togA('slots','${c.id}')">${nm} (${c.n})</label>`;
+   }).join('')}</div>
+   <button class="btn btn-purp" style="margin-top:12px" onclick="calcAstro()">${at('calcBtn')}</button>
+   <div id="a-out"></div>`;
+ }
+ if(typeof trAll==='function')trAll();
+}
+function togA(k,v){
+ const i=aState[k].indexOf(v);
+ if(i>=0)aState[k].splice(i,1);else aState[k].push(v);
+ saveA();renderABody();
+}
+function solveHungarianMatrix(cost){
+ const n=cost.length,m=cost[0].length;
+ const u=Array(n+1).fill(0),v=Array(m+1).fill(0),p=Array(m+1).fill(0),way=Array(m+1).fill(0);
+ for(let i=1;i<=n;i++){
+  p[0]=i;let j0=0;
+  const minv=Array(m+1).fill(Infinity),used=Array(m+1).fill(false);
+  do{
+   used[j0]=true;const i0=p[j0];let delta=Infinity,j1=0;
+   for(let j=1;j<=m;j++){
+    if(!used[j]){
+     const cur=cost[i0-1][j-1]-u[i0]-v[j];
+     if(cur<minv[j]){minv[j]=cur;way[j]=j0}
+     if(minv[j]<delta){delta=minv[j];j1=j}
     }
-    b.innerHTML=h;
-  }else{
-    b.innerHTML=note+`<div class="card"><button style="width:100%" onclick="runAstroOpt()">${AT('run')}</button><div id="a-prog" class="hide" style="margin-top:10px"><div id="a-ptxt" style="font-size:13px;color:#34d399;text-align:center">0%</div><div class="pbar"><div id="a-pfill" class="pfill"></div></div></div><div id="a-res" class="res hide"></div></div>`;
-  }
+   }
+   for(let j=0;j<=m;j++){
+    if(used[j]){u[p[j]]+=delta;v[j]-=delta}
+    else minv[j]-=delta;
+   }
+   j0=j1;
+  }while(p[j0]!==0);
+  do{const j1=way[j0];p[j0]=p[j1];j0=j1}while(j0);
+ }
+ const ans=Array(n).fill(-1);
+ for(let j=1;j<=m;j++)if(p[j]>0)ans[p[j]-1]=j-1;
+ return ans;
 }
-const setAllSt=v=>{A_CONSTS.forEach(c=>c.stars.forEach(st=>{aSt.stLv[c.id+'_'+st.s]=v===999?st.max:v;}));save();renderAstro();};
-const setCSt=(cid,v)=>{const c=A_CONSTS.find(x=>x.id===cid);if(c)c.stars.forEach(st=>{aSt.stLv[cid+'_'+st.s]=v===999?st.max:v;});save();renderAstro();};
-const bulkSlime=(r,v)=>{A_SLIMES.forEach(([n,sr])=>{if(sr===r)aSt.sPr[n]=v;});save();renderAstro();};
-const bulkItem=(k,r,v)=>{(k==='sk'?A_SKILLS:A_COMPS).forEach(([n,sr])=>{if(sr===r)(k==='sk'?aSt.skLv:aSt.cpLv)[n]=v;});save();renderAstro();};
-function canFit(st,item){
-  const rq=st.req;
-  if(rq.nm&&item.nm!==rq.nm)return false;
-  if(rq.rar&&item.rar!==rq.rar)return false;
-  if(rq.typ&&item.typ!==rq.typ)return false;
-  if(rq.tag&&!item.tags.includes(rq.tag))return false;
-  if(rq.lv&&item.lv<rq.lv)return false;
-  return true;
+
+function getConstWeight(c,bld){
+ let w=c.w;
+ if(c.tag===bld)w*=1.35;
+ else if(c.tag==='bird'&&bld!=='bird')w*=0.72;
+ else if(c.tag==='bolt'&&bld!=='bolt')w*=0.68;
+ else if(c.tag==='evil'&&bld!=='evil')w*=0.68;
+ else if(c.tag==='gob'&&bld!=='gob')w*=0.72;
+ return w;
 }
-function calcTotalPower(assign,slPool,skPool,cpPool,slots){
-  const ax=aSt.axis,isTh=(ax==='thunder'),isSp=(ax==='spirit'),isBd=(ax==='bird'),isGb=(ax==='goblin');
-  const starMap={};
-  for(const[k,nm]of Object.entries(assign))starMap[nm]=slots.find(s=>s.cid+'_'+s.s===k);
-  const compDone={};
-  A_CONSTS.forEach(c=>{if(c.stars.length&&c.stars.every(st=>assign[c.id+'_'+st.s]))compDone[c.id]=true;});
+function calcAstro(){
+ const activeConsts=A_CONSTS.filter(c=>aState.slots.includes(c.id));
+ if(!activeConsts.length){$('a-out').innerHTML=`<div class="res purp">${at('noSlot')}</div>`;return}
 
-  let cpAdd=1,cpMul=1;
-  const ancCpB=compDone.hands?1.2:1;
-  const lovecatLv=Math.max(0,(aSt.sPr['ラブニャン']??-1)>=0?100+aSt.sPr['ラブニャン']*20:0);
-  cpPool.forEach(it=>{
-    const st=starMap[it.nm],ri=RAR_IDX[it.rar];
-    let base=getOwnMult(it.rar,it.lv);
-    if(compDone.lovecat&&it.tags.includes('ネコ'))base*=(1+lovecatLv*0.01);
-    if(ri>=6)base*=ancCpB;
-    const bonus=(st&&isEff(st.eff,'c_own'))?(1+st.val/100):1;
-    const eff=base*bonus;
-    if(ri>=6)cpMul*=(1+eff/100);else cpAdd+=eff/100;
-  });
+ const pool=[
+  ...A_SLIMES.filter(x=>aState.slimes.includes(x[0])).map(x=>({name:x[0],type:'Slime',val:x[3]})),
+  ...A_COMPS.filter(x=>aState.comps.includes(x[0])).map(x=>({name:x[0],type:'Comp',val:x[3]})),
+  ...A_SKILLS.filter(x=>aState.skills.includes(x[0])).map(x=>({name:x[0],type:'Skill',val:x[3]}))
+ ];
+ if(!pool.length){$('a-out').innerHTML=`<div class="res purp">${at('noSlot')}</div>`;return}
 
-  let skAdd=1,skMul=1;
-  const ancSkB=compDone.sparkle?1.2:1;
-  skPool.forEach(it=>{
-    const st=starMap[it.nm],ri=RAR_IDX[it.rar];
-    let base=getOwnMult(it.rar,it.lv);
-    if(ri>=6)base*=ancSkB;
-    const bonus=(st&&isEff(st.eff,'s_own'))?(1+st.val/100):1;
-    const eff=base*bonus;
-    if(ri>=6)skMul*=(1+eff/100);else skAdd+=eff/100;
-  });
+ const slots=[];
+ activeConsts.forEach(c=>{
+  const cw=getConstWeight(c,aState.build);
+  for(let k=0;k<c.n;k++)slots.push({cid:c.id,cw});
+ });
 
-  let slMul=1;
-  slPool.forEach(it=>{
-    const st=starMap[it.nm];
-    const base=getPromoEff(it.rar,it.pr);
-    const bonus=(st&&isEff(st.eff,'promo'))?(1+st.val/100):1;
-    slMul*=(1+(base*bonus)/100);
-  });
+ const n=Math.min(slots.length,pool.length);
+ const m=pool.length;
+ const cost=Array.from({length:n},(_,i)=>Array.from({length:m},(__,j)=>-(slots[i].cw*pool[j].val)));
+ const match=solveHungarianMatrix(cost);
 
-  let total=Math.log((cpAdd*cpMul)*(skAdd*skMul)*slMul);
-
-  if(compDone.worker)total+=Math.log(4);
-  if(compDone.elder)total+=Math.log(1.1);
-  if(compDone.fury)total+=Math.log(11);
-
-  const mainSt=starMap[aSt.main];
-  if(isGb){
-    const mainIt=slPool.find(s=>s.nm===aSt.main);
-    if(mainIt&&mainIt.rar==='SSS'&&mainSt&&mainSt.cid==='jelly'&&mainSt.s==='α')total+=25;
-    if(mainSt&&isEff(mainSt.eff,'uniq'))total+=15+Math.log(1+mainSt.val/100)*4;
-    if(compDone.jelly)total+=Math.log(11);
-    if(compDone.sgrade&&mainIt&&mainIt.rar==='S')total+=Math.log(51);
+ const grouped={};
+ activeConsts.forEach(c=>grouped[c.id]=[]);
+ let totalMult=1;
+ for(let i=0;i<n;i++){
+  const item=pool[match[i]];
+  if(item){
+   grouped[slots[i].cid].push(item);
+   totalMult*=1+(item.val-1)*slots[i].cw;
   }
+ }
 
-  let eqBirds=0,eqCats=0,compAtkSum=0,birdAtkSum=0;
-  aSt.eqC.forEach(nm=>{
-    const it=cpPool.find(c=>c.nm===nm);if(!it)return;
-    const st=starMap[nm];
-    const tgs=new Set(it.tags);
-    if(st&&st.eff.startsWith('tag_'))tgs.add(st.eff.slice(4));
-    if(tgs.has('鳥類'))eqBirds++;
-    if(tgs.has('ネコ'))eqCats++;
-    let atk=getCompAtk(it.rar,it.lv)*(1+(st&&isEff(st.eff,'c_atk')?st.val/100:0));
-    if(tgs.has('カエル')&&compDone.rainy&&aSt.eqS.includes('黒雲'))atk*=4;
-    if(tgs.has('ニワトリ')&&compDone.gchicken&&aSt.main==='オルニス')atk*=2;
-    compAtkSum+=atk;
-    if(tgs.has('鳥類'))birdAtkSum+=atk;
-  });
-  if(compDone.gcat&&eqCats>0)total+=Math.log(1+0.5*eqCats);
-  if(isBd){
-    if(compAtkSum>0)total+=Math.log(compAtkSum+birdAtkSum*2)*1.5;
-    if(aSt.birdMask&&eqBirds>=4)total+=22;
-    if(compDone.bbird&&eqBirds>0)total+=Math.log(1+4*eqBirds)*0.5;
-    const eggSt=starMap['エッグスロー'];
-    if(eggSt)total+=Math.log(1+eggSt.val/100)*2.5;
-  }
-  if(isGb){
-    if(compAtkSum>0)total+=Math.log(compAtkSum)*1.6;
-    if(eqCats>0)total+=eqCats*3;
-  }
-  if(isTh||isSp){
-    const coreNm=isTh?'雷':'悪霊召喚';
-    aSt.eqS.forEach(nm=>{
-      const sSt=starMap[nm];
-      if(sSt&&isEff(sSt.eff,'s_dir')){
-        const w=(nm===coreNm)?2.5:(nm==='スライムプレス'||nm==='死神')?2.0:1.2;
-        total+=Math.log(1+sSt.val/100)*w;
-      }
-    });
-  }
-  return total;
-}
-function solveHungarianMatrix(slots,pool,weightFn){
-  const n=slots.length,m=pool.length;
-  if(!n||!m)return{};
-  const sz=Math.max(n,m);
-  const w=Array.from({length:sz},()=>new Float64Array(sz));
-  for(let i=0;i<n;i++){
-    for(let j=0;j<m;j++){
-      if(canFit(slots[i],pool[j])){
-        const sc=weightFn(slots[i],pool[j]);
-        if(sc>0)w[i][j]=sc;
-      }
-    }
-  }
-  const u=new Float64Array(sz+1),v=new Float64Array(sz+1),p=new Int32Array(sz+1),way=new Int32Array(sz+1);
-  for(let i=1;i<=sz;i++){
-    p[0]=i;let j0=0;
-    const minv=new Float64Array(sz+1).fill(1e18),used=new Uint8Array(sz+1);
-    do{
-      used[j0]=1;const i0=p[j0];let delta=1e18,j1=0;
-      for(let j=1;j<=sz;j++){
-        if(!used[j]){
-          const cur=-w[i0-1][j-1]-u[i0]-v[j];
-          if(cur<minv[j]){minv[j]=cur;way[j]=j0;}
-          if(minv[j]<delta){delta=minv[j];j1=j;}
-        }
-      }
-      for(let j=0;j<=sz;j++){
-        if(used[j]){u[p[j]]+=delta;v[j]-=delta;}
-        else minv[j]-=delta;
-      }
-      j0=j1;
-    }while(p[j0]!==0);
-    do{const j1=way[j0];p[j0]=p[j1];j0=j1;}while(j0);
-  }
-  const assign={};
-  for(let j=1;j<=sz;j++){
-    const i=p[j];
-    if(i>=1&&i<=n&&j>=1&&j<=m&&w[i-1][j-1]>0){
-      assign[slots[i-1].cid+'_'+slots[i-1].s]=pool[j-1].nm;
-    }
-  }
-  return assign;
-}
-function optimizeCategory(catSlots,catPool,baseAssign,slPool,skPool,cpPool,allSlots){
-  if(!catSlots.length||!catPool.length)return{};
-  let cur={};
-  for(let iter=0;iter<4;iter++){
-    const next=solveHungarianMatrix(catSlots,catPool,(st,it)=>{
-      const k=st.cid+'_'+st.s;
-      const tmp={...baseAssign,...cur};
-      for(const[tk,tnm]of Object.entries(tmp))if(tnm===it.nm&&tk!==k)delete tmp[tk];
-      tmp[k]=it.nm;
-      return calcTotalPower(tmp,slPool,skPool,cpPool,allSlots)+1000;
-    });
-    if(JSON.stringify(next)===JSON.stringify(cur))break;
-    cur=next;
-  }
-  return cur;
-}
-async function runAstroOpt(){
-  initADef();
-  const pBox=$('a-prog'),pTxt=$('a-ptxt'),pFill=$('a-pfill'),rBox=$('a-res');
-  pBox.classList.remove('hide');rBox.classList.add('hide');
-  const updP=p=>{pTxt.textContent=`${AT('prog')} ${Math.round(p)}%`;pFill.style.width=Math.round(p)+'%';};
-  updP(15);await new Promise(r=>setTimeout(r,20));
-
-  const slPool=A_SLIMES.filter(([n])=>(aSt.sPr[n]??-1)>=0).map(([n,r])=>({nm:n,rar:r,typ:aSt.sTyp[n]||'森',pr:aSt.sPr[n],lv:100+(aSt.sPr[n]*20),tags:[]}));
-  const skPool=A_SKILLS.filter(([n])=>(aSt.skLv[n]||0)>0).map(([n,r])=>({nm:n,rar:r,lv:aSt.skLv[n],tags:[]}));
-  const cpPool=A_COMPS.filter(([n])=>(aSt.cpLv[n]||0)>0).map(([n,r,tg])=>({nm:n,rar:r,lv:aSt.cpLv[n],tags:[...tg]}));
-
-  let slots=[];
-  A_CONSTS.forEach(c=>{
-    c.stars.forEach(st=>{
-      const lv=aSt.stLv[c.id+'_'+st.s]||0;
-      if(lv>0)slots.push({cid:c.id,cname:c.name,bonus:c.bonus,...st,lv,val:starVal(st.eff,lv)});
-    });
-  });
-
-  if(!slots.length){pBox.classList.add('hide');rBox.classList.remove('hide');rBox.innerHTML=AT('noStar');return;}
-
-  const slSlots=slots.filter(s=>s.t==='slime'),skSlots=slots.filter(s=>s.t==='skill'),cpSlots=slots.filter(s=>s.t==='comp');
-  let bestAssign={};
-  for(let pass=0;pass<2;pass++){
-    const aSl=optimizeCategory(slSlots,slPool,bestAssign,slPool,skPool,cpPool,slots);
-    bestAssign={...aSl,...Object.fromEntries(Object.entries(bestAssign).filter(([k])=>!slSlots.some(s=>s.cid+'_'+s.s===k)))};
-    updP(pass===0?35:70);await new Promise(r=>setTimeout(r,15));
-
-    const aSk=optimizeCategory(skSlots,skPool,bestAssign,slPool,skPool,cpPool,slots);
-    bestAssign={...aSk,...Object.fromEntries(Object.entries(bestAssign).filter(([k])=>!skSlots.some(s=>s.cid+'_'+s.s===k)))};
-    updP(pass===0?50:85);await new Promise(r=>setTimeout(r,15));
-
-    const aCp=optimizeCategory(cpSlots,cpPool,bestAssign,slPool,skPool,cpPool,slots);
-    bestAssign={...aCp,...Object.fromEntries(Object.entries(bestAssign).filter(([k])=>!cpSlots.some(s=>s.cid+'_'+s.s===k)))};
-    updP(pass===0?60:100);await new Promise(r=>setTimeout(r,15));
-  }
-
-  pBox.classList.add('hide');rBox.classList.remove('hide');
-  const compDone={};
-  A_CONSTS.forEach(c=>{if(c.stars.length&&c.stars.every(st=>bestAssign[c.id+'_'+st.s]))compDone[c.id]=true;});
-
-  const actConsts=Object.keys(compDone).map(id=>A_CONSTS.find(c=>c.id===id));
-  let out=`<div><b>${AT('compBonus')} (${actConsts.length}):</b><br><span style="font-size:12px;color:#34d399">${actConsts.length?actConsts.map(c=>`・${c.name}: ${c.bonus}`).join('<br>'):AT('none')}</span></div>`;
-  A_CONSTS.forEach(c=>{
-    const active=c.stars.filter(st=>(aSt.stLv[c.id+'_'+st.s]||0)>0);
-    if(!active.length)return;
-    out+=`<div style="margin-top:8px;border-top:1px solid rgba(255,255,255,.1);padding-top:6px"><b>${c.name}</b> ${compDone[c.id]?`<span style="color:#fbbf24;font-size:11px">${AT('compTag')}</span>`:''}<br>`;
-    active.forEach(st=>{
-      const k=c.id+'_'+st.s,nm=bestAssign[k];
-      out+=`<div style="font-size:12px;margin:2px 0">・<b>${st.s}</b> (Lv.${aSt.stLv[k]} / ${trEff(st.eff)}): ${nm?`<b style="color:#fff">${nm}</b>`:`<span style="color:#fb7185">${AT('empty')}</span>`}</div>`;
-    });
-    out+=`</div>`;
-  });
-  rBox.innerHTML=out;
+ let html=`<div class="res purp" style="margin-bottom:10px"><div>${at('resMult')}: <span class="val purp">×${fVal(totalMult)}</span></div></div>`;
+ activeConsts.forEach(c=>{
+  const cName=curLang==='en'?c.en:c.ja;
+  const list=grouped[c.id].map(x=>x.name).join(', ')||'-';
+  html+=`<div class="a-res-card">
+   <div style="font-weight:bold;color:#fff">${cName} (${grouped[c.id].length}/${c.n})</div>
+   <div style="color:#d8b4fe;margin-top:2px">${list}</div>
+   <div class="a-eff">${c.eff}</div>
+  </div>`;
+ });
+ $('a-out').innerHTML=html;
+ if(typeof trAll==='function')trAll();
 }
