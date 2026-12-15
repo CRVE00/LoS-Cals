@@ -65,7 +65,6 @@ const A_CONSTS=[
   {s:'ε',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}},
   {s:'ζ',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}}
 ]},
-
 {id:'gcat',name:'大人しいネコ座',bonus:'ネコ仲間1匹ごとにATK+50%',stars:[
   {s:'α',t:'comp',eff:'c_atk',max:100,req:{rar:'コモン',tag:'ネコ'}},
   {s:'β',t:'comp',eff:'c_atk',max:100,req:{rar:'アンコモン',tag:'ネコ'}},
@@ -207,12 +206,11 @@ const getOwnMult=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];if(ri>=6)ret
 const getCompAtk=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=[21.3,48.99,112.68,259.16,596.06,1370.94,3153.16,12665.95][ri];return base*(1+0.2*(lv-1));};
 const getSkillDmg=(rar,lv)=>{if(lv<=0)return 0;const ri=RAR_IDX[rar];const base=[70,120,260,650,2000,6600,55000,110000][ri];return base*(1+0.1*(lv-1));};
 const getPromoEff=(rar,pr)=>{if(pr<=0)return 0;if(rar==='SSS')return 50*pr;const step={A:25,S:30,SS:35}[rar]||35;return step*pr;};
-
 const A_I18N={
-  ja:{tabs:['①編成・軸','②星座・星Lv','③所持育成','④最適計算'],note:'',axis:'ビルド軸',axes:['鳥編成 (エッグスロー＆鳥火力)','雷編成 (スキルダメージ特化)','悪霊編成 (スキルダメージ特化)','ゴブリン編成 (固有スキル＆仲間火力)'],main:'メインスライム',bmask:'遺物「鳥の仮面」',fcel:'宝物「カエルの青磁」',yes:'あり',no:'なし',eqS:'装備スキル (6枠)',eqC:'装備仲間 (5枠)',none:'なし',stHelp:'※Lv.0＝未所持。全星座を一括設定：',all0:'全てLv.0',all1:'全てLv.1',allM:'全てMAX',req:'条件',maxLv:'最大Lv.',subs:['スライム(昇級)','スキル(Lv)','仲間(Lv)'],bulkSl:'等級別 一括昇級設定：',bulkLv:'等級別 一括Lv設定 (0=未所持)：',unowned:'未所持',promo:'昇級',run:'最適振り分けを計算する',prog:'最適配置を計算中...',noStar:'解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。',compBonus:'有効な星座完成ボーナス',compTag:'[完成]',empty:'条件一致なし / 空欄最適',rar:['コモン','アンコモン','レア','エピック','レジェンダリー','神話','超越','古代'],typ:{森:'森',村:'村',空:'空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'ニワトリ',ネコ:'ネコ',コウモリ:'コウモリ',ワシ:'ワシ',ゴブリン:'ゴブリン',カタツムリ:'カタツムリ',虫:'虫',カエル:'カエル',魚:'魚',オーク:'オーク',怪物魚:'怪物魚'}},
-  en:{tabs:['①Setup','②Constellation','③Owned','④Optimize'],note:'',axis:'Build Axis',axes:['Bird Build (Egg Throw & Bird)','Lightning Build (Skill DMG)','Evil Spirit Build (Skill DMG)','Goblin Build (Unique & Comp)'],main:'Main Slime',bmask:'Relic: Bird Mask',fcel:'Treasure: Frog Celadon',yes:'Yes',no:'No',eqS:'Equipped Skills (6)',eqC:'Equipped Comps (5)',none:'None',stHelp:'* Lv.0 = Unowned. Bulk set all stars:',all0:'All Lv.0',all1:'All Lv.1',allM:'All MAX',req:'Req',maxLv:'Max Lv.',subs:['Slimes','Skills','Comps'],bulkSl:'Bulk Promotion by Rank:',bulkLv:'Bulk Lv by Rank (0=Unowned):',unowned:'Unowned',promo:'Promo ',run:'Calculate Optimal Astro',prog:'Calculating...',noStar:'No unlocked stars (Lv.1+). Set levels in ②Constellation.',compBonus:'Active Constellation Bonuses',compTag:'[Done]',empty:'No match / Best Empty',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Exotic','Ancient'],typ:{森:'Forest',村:'Village',空:'Sky',魔王城:'Demon Castle'},tag:{鳥類:'Bird',ニワトリ:'Chicken',ネコ:'Cat',コウモリ:'Bat',ワシ:'Eagle',ゴブリン:'Goblin',カタツムリ:'Snail',虫:'Insect',カエル:'Frog',魚:'Fish',オーク:'Orc',怪物魚:'Monster Fish'}},
-  zh:{tabs:['①編隊・核心','②星座・星級','③持有育成','④最佳計算'],note:'',axis:'流派核心',axes:['鳥類流 (擲蛋＆鳥火力)','閃電流 (技能傷害特化)','惡靈流 (技能傷害特化)','哥布林流 (固有技能＆夥伴)'],main:'主戰史萊姆',bmask:'遺物「鳥面具」',fcel:'寶物「青瓷蛙」',yes:'有',no:'無',eqS:'裝備技能 (6格)',eqC:'裝備夥伴 (5格)',none:'無',stHelp:'※Lv.0＝未持有。全星座一括設定：',all0:'全部Lv.0',all1:'全部Lv.1',allM:'全部MAX',req:'條件',maxLv:'最大Lv.',subs:['史萊姆(晉升)','技能(Lv)','夥伴(Lv)'],bulkSl:'依等級一括設定晉升：',bulkLv:'依等級一括設定Lv (0=未持有)：',unowned:'未持有',promo:'晉升',run:'計算最佳分配',prog:'計算最佳配置中...',noStar:'沒有已解鎖的星星（Lv.1以上）。請在「②星座・星級」輸入等級。',compBonus:'生效的星座完成加成',compTag:'[完成]',empty:'無符合條件 / 留空最佳',rar:['普通','高級','稀有','史詩','傳說','神話','超越','古代'],typ:{森:'森林',村:'村莊',空:'天空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'雞',ネコ:'貓',コウモリ:'蝙蝠',ワシ:'老鷹',ゴブリン:'哥布林',カタツムリ:'蝸牛',虫:'蟲',カエル:'青蛙',魚:'魚',オーク:'獸人',怪物魚:'怪物魚'}},
-  ko:{tabs:['①편성・축','②별자리・성Lv','③보유육성','④최적계산'],note:'',axis:'빌드 축',axes:['새 편성 (달걀던지기&새 화력)','번개 편성 (스킬 데미지 특화)','악령 편성 (스킬 데미지 특화)','고블린 편성 (고유스킬&동료)'],main:'메인 슬라임',bmask:'유물 「새의 가면」',fcel:'보물 「개구리 청자」',yes:'있음',no:'없음',eqS:'장착 스킬 (6칸)',eqC:'장착 동료 (5칸)',none:'없음',stHelp:'※Lv.0＝미보유. 전체 별자리 일괄 설정:',all0:'모두 Lv.0',all1:'모두 Lv.1',allM:'모두 MAX',req:'조건',maxLv:'최대Lv.',subs:['슬라임(승급)','스킬(Lv)','동료(Lv)'],bulkSl:'등급별 일괄 승급 설정:',bulkLv:'등급별 일괄 Lv 설정 (0=미보유):',unowned:'미보유',promo:'승급',run:'최적 분배 계산하기',prog:'최적 배치 탐색 중...',noStar:'해금된 별(Lv.1 이상)이 없습니다. 「②별자리・성Lv」에서 레벨을 입력하세요.',compBonus:'활성화된 별자리 완성 보너스',compTag:'[완성]',empty:'조건 일치 없음 / 빈칸 최적',rar:['일반','고급','희귀','영웅','전설','신화','초월','고대'],typ:{森:'숲',村:'마을',空:'하늘',魔王城:'마왕성'},tag:{鳥類:'조류',ニワトリ:'닭',ネコ:'고양이',コウモリ:'박쥐',ワシ:'독수리',ゴ블린:'고블린',カタツムリ:'달팽이',虫:'벌레',カエル:'개구리',魚:'물고기',オーク:'오크',怪物魚:'괴물 물고기'}}
+  ja:{tabs:['①編成・軸','②星座・星Lv','③所持育成','④最適計算'],note:'',axis:'ビルド軸',axes:['鳥編成 (エッグスロー＆鳥火力)','雷編成 (スキルダメージ特化)','悪霊編成 (スキルダメージ特化)','ゴブリン編成 (固有スキル＆仲間火力)'],main:'メインスライム',bmask:'遺物「鳥の仮面」',fcel:'宝物「カエルの青磁」',yes:'あり',no:'なし',eqS:'装備スキル (6枠)',eqC:'装備仲間 (5枠)',none:'なし',stHelp:'※Lv.0＝未所持。全星座を一括設定：',all0:'全てLv.0',all1:'全てLv.1',allM:'全てMAX',req:'条件',maxLv:'最大Lv.',subs:['スライム(昇級)','スキル(Lv)','仲間(Lv)'],bulkSl:'等級別 一括昇級設定：',bulkLv:'等級別 一括Lv設定 (0=未所持)：',unowned:'未所持',promo:'昇級',run:'最適振り分けを計算する (約10秒精密探索)',prog:'超精密探索中...',noStar:'解放されている星（Lv.1以上）がありません。「②星座・星Lv」でレベルを入力してください。',compBonus:'有効な星座完成ボーナス',compTag:'[完成]',empty:'条件一致なし / 空欄最適',rar:['コモン','アンコモン','レア','エピック','レジェンダリー','神話','超越','古代'],typ:{森:'森',村:'村',空:'空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'ニワトリ',ネコ:'ネコ',コウモリ:'コウモリ',ワシ:'ワシ',ゴブリン:'ゴブリン',カタツムリ:'カタツムリ',虫:'虫',カエル:'カエル',魚:'魚',オーク:'オーク',怪物魚:'怪物魚'}},
+  en:{tabs:['①Setup','②Constellation','③Owned','④Optimize'],note:'',axis:'Build Axis',axes:['Bird Build (Egg Throw & Bird)','Lightning Build (Skill DMG)','Evil Spirit Build (Skill DMG)','Goblin Build (Unique & Comp)'],main:'Main Slime',bmask:'Relic: Bird Mask',fcel:'Treasure: Frog Celadon',yes:'Yes',no:'No',eqS:'Equipped Skills (6)',eqC:'Equipped Comps (5)',none:'None',stHelp:'* Lv.0 = Unowned. Bulk set all stars:',all0:'All Lv.0',all1:'All Lv.1',allM:'All MAX',req:'Req',maxLv:'Max Lv.',subs:['Slimes','Skills','Comps'],bulkSl:'Bulk Promotion by Rank:',bulkLv:'Bulk Lv by Rank (0=Unowned):',unowned:'Unowned',promo:'Promo ',run:'Calculate Optimal Astro (~10s Deep Search)',prog:'Deep Searching...',noStar:'No unlocked stars (Lv.1+). Set levels in ②Constellation.',compBonus:'Active Constellation Bonuses',compTag:'[Done]',empty:'No match / Best Empty',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Exotic','Ancient'],typ:{森:'Forest',村:'Village',空:'Sky',魔王城:'Demon Castle'},tag:{鳥類:'Bird',ニワトリ:'Chicken',ネコ:'Cat',コウモリ:'Bat',ワシ:'Eagle',ゴブリン:'Goblin',カタツムリ:'Snail',虫:'Insect',カエル:'Frog',魚:'Fish',オーク:'Orc',怪物魚:'Monster Fish'}},
+  zh:{tabs:['①編隊・核心','②星座・星級','③持有育成','④最佳計算'],note:'',axis:'流派核心',axes:['鳥類流 (擲蛋＆鳥火力)','閃電流 (技能傷害特化)','惡靈流 (技能傷害特化)','哥布林流 (固有技能＆夥伴)'],main:'主戰史萊姆',bmask:'遺物「鳥面具」',fcel:'寶物「青瓷蛙」',yes:'有',no:'無',eqS:'裝備技能 (6格)',eqC:'裝備夥伴 (5格)',none:'無',stHelp:'※Lv.0＝未持有。全星座一括設定：',all0:'全部Lv.0',all1:'全部Lv.1',allM:'全部MAX',req:'條件',maxLv:'最大Lv.',subs:['史萊姆(晉升)','技能(Lv)','夥伴(Lv)'],bulkSl:'依等級一括設定晉升：',bulkLv:'依等級一括設定Lv (0=未持有)：',unowned:'未持有',promo:'晉升',run:'計算最佳分配 (約10秒精密搜尋)',prog:'精密搜尋中...',noStar:'沒有已解鎖的星星（Lv.1以上）。請在「②星座・星級」輸入等級。',compBonus:'生效的星座完成加成',compTag:'[完成]',empty:'無符合條件 / 留空最佳',rar:['普通','高級','稀有','史詩','傳說','神話','超越','古代'],typ:{森:'森林',村:'村莊',空:'天空',魔王城:'魔王城'},tag:{鳥類:'鳥類',ニワトリ:'雞',ネコ:'貓',コウモリ:'蝙蝠',ワシ:'老鷹',ゴブリン:'哥布林',カタツムリ:'蝸牛',虫:'蟲',カエル:'青蛙',魚:'魚',オーク:'獸人',怪物魚:'怪物魚'}},
+  ko:{tabs:['①편성・축','②별자리・성Lv','③보유육성','④최적계산'],note:'',axis:'빌드 축',axes:['새 편성 (달걀던지기&새 화력)','번개 편성 (스킬 데미지 특화)','악령 편성 (스킬 데미지 특화)','고블린 편성 (고유스킬&동료)'],main:'메인 슬라임',bmask:'유물 「새의 가면」',fcel:'보물 「개구리 청자」',yes:'있음',no:'없음',eqS:'장착 스킬 (6칸)',eqC:'장착 동료 (5칸)',none:'없음',stHelp:'※Lv.0＝미보유. 전체 별자리 일괄 설정:',all0:'모두 Lv.0',all1:'모두 Lv.1',allM:'모두 MAX',req:'조건',maxLv:'최대Lv.',subs:['슬라임(승급)','스킬(Lv)','동료(Lv)'],bulkSl:'등급별 일괄 승급 설정:',bulkLv:'등급별 일괄 Lv 설정 (0=미보유):',unowned:'미보유',promo:'승급',run:'최적 분배 계산하기 (약 10초 정밀 탐색)',prog:'정밀 탐색 중...',noStar:'해금된 별(Lv.1 이상)이 없습니다. 「②별자리・성Lv」에서 레벨을 입력하세요.',compBonus:'활성화된 별자리 완성 보너스',compTag:'[완성]',empty:'조건 일치 없음 / 빈칸 최적',rar:['일반','고급','희귀','영웅','전설','신화','초월','고대'],typ:{森:'숲',村:'마을',空:'하늘',魔王城:'마왕성'},tag:{鳥類:'조류',ニワトリ:'닭',ネコ:'고양이',コウモリ:'박쥐',ワシ:'독수리',ゴ블린:'고블린',カタツムリ:'달팽이',虫:'벌레',カエル:'개구리',魚:'물고기',オーク:'오크',怪物魚:'괴물 물고기'}}
 };
 const AT=k=>(A_I18N[lang]||A_I18N.ja)[k];
 const trRar=r=>AT('rar')[A_RAR.indexOf(r)]||r,trTyp=t=>AT('typ')[t]||t,trTag=g=>AT('tag')[g]||g;
@@ -228,7 +226,6 @@ const initADef=()=>{if(aSt.birdMask===undefined)aSt.birdMask=1;if(aSt.frogCelado
 window.getAstroSt=()=>aSt;window.setAstroSt=s=>{if(s){aSt={...aSt,...s};initADef();}};
 function setATab(t){aTab=t;for(let i=0;i<4;i++)$('atab-'+i).classList.toggle('act',i===t);renderAstro();}
 function initAstro(){initADef();updateAstroLang();renderAstro();}
-
 function renderAstro(){
   const b=$('astro-body');if(!b)return;
   const note=AT('note')?`<div style="font-size:11px;color:#fb7185;margin-bottom:6px">${AT('note')}</div>`:'';
@@ -275,7 +272,6 @@ function canFit(st,item){
   if(rq.lv&&item.lv<rq.lv)return false;
   return true;
 }
-
 function calcTotalPower(assign,slPool,skPool,cpPool,slots){
   const ax=aSt.axis,isTh=(ax==='thunder'),isSp=(ax==='spirit'),isBd=(ax==='bird'),isGb=(ax==='goblin');
   const starMap={};
@@ -375,8 +371,7 @@ function isUsefulSlot(st,it){
   if(isEff(e,'s_dir'))return aSt.eqS.includes(it.nm);
   return true;
 }
-
-function optimizeAllGlobal(slots,slPool,skPool,cpPool){
+async function optimizeAllGlobal(slots,slPool,skPool,cpPool,onProg){
   const pools={slime:slPool,skill:skPool,comp:cpPool};
   const gSlots=[],gPools=[];
   ['slime','skill','comp'].forEach(t=>{
@@ -393,92 +388,114 @@ function optimizeAllGlobal(slots,slPool,skPool,cpPool){
   });
   const usedBy=gPools.map(pl=>new Int32Array(pl.length).fill(-1));
   const cur=new Int32Array(n).fill(-1);
-  const toObj=()=>{
+  const toObj=arr=>{
     const o={};
-    for(let i=0;i<n;i++)if(cur[i]>=0)o[gSlots[i].cid+'_'+gSlots[i].s]=gPools[slotPoolIdx[i]][cur[i]].nm;
+    for(let i=0;i<n;i++)if(arr[i]>=0)o[gSlots[i].cid+'_'+gSlots[i].s]=gPools[slotPoolIdx[i]][arr[i]].nm;
     return o;
   };
-  let curSc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
-  let bestArr=cur.slice(),bestSc=curSc;
-  for(let run=0;run<6;run++){
+  let elites=[{sc:calcTotalPower(toObj(cur),slPool,skPool,cpPool,slots),arr:cur.slice()}];
+  const pushElite=(sc,arr)=>{
+    if(elites.some(e=>Math.abs(e.sc-sc)<1e-8))return;
+    elites.push({sc,arr:arr.slice()});
+    elites.sort((a,b)=>b.sc-a.sc);
+    if(elites.length>5)elites.length=5;
+  };
+  const tStart=performance.now(),budgetMs=8800;
+  let lastYield=tStart,run=0;
+  while(performance.now()-tStart<budgetMs){
     cur.fill(-1);usedBy.forEach(u=>u.fill(-1));
-    const order=Array.from({length:n},(_,i)=>i).sort(()=>Math.random()-0.5);
-    for(const si of order){
-      const pIdx=slotPoolIdx[si],cands=slotCands[si].filter(ii=>usedBy[pIdx][ii]<0);
-      if(cands.length){const pick=cands[Math.floor(Math.random()*cands.length)];cur[si]=pick;usedBy[pIdx][pick]=si;}
+    if(run>0&&run%3===0&&elites.length){
+      cur.set(elites[0].arr);
+      for(let i=0;i<n;i++)if(cur[i]>=0)usedBy[slotPoolIdx[i]][cur[i]]=i;
+    }else{
+      const order=Array.from({length:n},(_,i)=>i).sort(()=>Math.random()-0.5);
+      for(const si of order){
+        const pIdx=slotPoolIdx[si],cands=slotCands[si].filter(ii=>usedBy[pIdx][ii]<0);
+        if(cands.length){const pick=cands[Math.floor(Math.random()*cands.length)];cur[si]=pick;usedBy[pIdx][pick]=si;}
+      }
     }
-    curSc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
-    if(curSc>bestSc){bestSc=curSc;bestArr=cur.slice();}
-    const steps=1600;
+    let curSc=calcTotalPower(toObj(cur),slPool,skPool,cpPool,slots);
+    pushElite(curSc,cur);
+    const steps=2400,t0=(run%3===0)?0.35:2.2;
     for(let stp=0;stp<steps;stp++){
-      const temp=1.5*Math.pow(0.002,stp/steps);
+      const temp=t0*Math.pow(0.001,stp/steps);
       const si=Math.floor(Math.random()*n),pIdx=slotPoolIdx[si],cands=slotCands[si];
       if(!cands.length)continue;
       const prevIi=cur[si];
-      const nextIi=Math.random()<0.15?-1:cands[Math.floor(Math.random()*cands.length)];
+      const nextIi=Math.random()<0.14?-1:cands[Math.floor(Math.random()*cands.length)];
       if(nextIi===prevIi)continue;
       const otherSi=nextIi>=0?usedBy[pIdx][nextIi]:-1;
       if(otherSi>=0&&prevIi>=0&&!slotCands[otherSi].includes(prevIi))continue;
       cur[si]=nextIi;if(prevIi>=0)usedBy[pIdx][prevIi]=-1;if(nextIi>=0)usedBy[pIdx][nextIi]=si;
       if(otherSi>=0){cur[otherSi]=prevIi;if(prevIi>=0)usedBy[pIdx][prevIi]=otherSi;}
-      const nextSc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
+      const nextSc=calcTotalPower(toObj(cur),slPool,skPool,cpPool,slots);
       if(nextSc>=curSc||Math.random()<Math.exp((nextSc-curSc)/temp)){
-        curSc=nextSc;if(curSc>bestSc){bestSc=curSc;bestArr=cur.slice();}
+        curSc=nextSc;if(curSc>elites[elites.length-1].sc)pushElite(curSc,cur);
       }else{
         cur[si]=prevIi;if(nextIi>=0)usedBy[pIdx][nextIi]=-1;if(prevIi>=0)usedBy[pIdx][prevIi]=si;
         if(otherSi>=0){cur[otherSi]=nextIi;usedBy[pIdx][nextIi]=otherSi;}
       }
     }
-  }
-  cur.set(bestArr);usedBy.forEach(u=>u.fill(-1));
-  for(let i=0;i<n;i++)if(cur[i]>=0)usedBy[slotPoolIdx[i]][cur[i]]=i;
-  curSc=bestSc;
-  let improved=true,guard=0;
-  while(improved&&guard++<30){
-    improved=false;
-    for(let i=0;i<n;i++){
-      const pIdx=slotPoolIdx[i],prevIi=cur[i];
-      for(const candIi of [-1,...slotCands[i]]){
-        if(candIi===prevIi)continue;
-        const j=candIi>=0?usedBy[pIdx][candIi]:-1;
-        if(j>=0&&prevIi>=0&&!slotCands[j].includes(prevIi))continue;
-        cur[i]=candIi;if(prevIi>=0)usedBy[pIdx][prevIi]=-1;if(candIi>=0)usedBy[pIdx][candIi]=i;
-        if(j>=0){cur[j]=prevIi;if(prevIi>=0)usedBy[pIdx][prevIi]=j;}
-        const sc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
-        if(sc>curSc+1e-9){curSc=sc;improved=true;break;}
-        cur[i]=prevIi;if(candIi>=0)usedBy[pIdx][candIi]=-1;if(prevIi>=0)usedBy[pIdx][prevIi]=i;
-        if(j>=0){cur[j]=candIi;usedBy[pIdx][candIi]=j;}
-      }
+    run++;
+    const now=performance.now();
+    if(now-lastYield>110){
+      lastYield=now;
+      if(onProg)onProg(10+Math.min(80,((now-tStart)/budgetMs)*80));
+      await new Promise(r=>setTimeout(r,0));
     }
-    for(let i=0;i<n;i++){
-      const pIdx=slotPoolIdx[i];
-      for(let j=0;j<n;j++){
-        if(i===j||slotPoolIdx[j]!==pIdx||cur[j]<0||!slotCands[i].includes(cur[j]))continue;
-        for(let k=0;k<n;k++){
-          if(k===i||k===j||slotPoolIdx[k]!==pIdx||cur[k]<0||!slotCands[j].includes(cur[k]))continue;
-          const ai=cur[i],aj=cur[j],ak=cur[k];
-          if(ai>=0&&!slotCands[k].includes(ai))continue;
-          cur[i]=aj;cur[j]=ak;cur[k]=ai;
-          const sc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
-          if(sc>curSc+1e-9){
-            usedBy[pIdx][aj]=i;usedBy[pIdx][ak]=j;if(ai>=0)usedBy[pIdx][ai]=k;
-            curSc=sc;improved=true;break;
+  }
+  let bestGlobalSc=-1e18,bestGlobalArr=elites[0].arr.slice();
+  for(const el of elites){
+    cur.set(el.arr);usedBy.forEach(u=>u.fill(-1));
+    for(let i=0;i<n;i++)if(cur[i]>=0)usedBy[slotPoolIdx[i]][cur[i]]=i;
+    let curSc=el.sc,improved=true,guard=0;
+    while(improved&&guard++<35){
+      improved=false;
+      for(let i=0;i<n;i++){
+        const pIdx=slotPoolIdx[i],prevIi=cur[i];
+        for(const candIi of [-1,...slotCands[i]]){
+          if(candIi===prevIi)continue;
+          const j=candIi>=0?usedBy[pIdx][candIi]:-1;
+          if(j>=0&&prevIi>=0&&!slotCands[j].includes(prevIi))continue;
+          cur[i]=candIi;if(prevIi>=0)usedBy[pIdx][prevIi]=-1;if(candIi>=0)usedBy[pIdx][candIi]=i;
+          if(j>=0){cur[j]=prevIi;if(prevIi>=0)usedBy[pIdx][prevIi]=j;}
+          const sc=calcTotalPower(toObj(cur),slPool,skPool,cpPool,slots);
+          if(sc>curSc+1e-9){curSc=sc;improved=true;break;}
+          cur[i]=prevIi;if(candIi>=0)usedBy[pIdx][candIi]=-1;if(prevIi>=0)usedBy[pIdx][prevIi]=i;
+          if(j>=0){cur[j]=candIi;usedBy[pIdx][candIi]=j;}
+        }
+      }
+      for(let i=0;i<n;i++){
+        const pIdx=slotPoolIdx[i];
+        for(let j=0;j<n;j++){
+          if(i===j||slotPoolIdx[j]!==pIdx||cur[j]<0||!slotCands[i].includes(cur[j]))continue;
+          for(let k=0;k<n;k++){
+            if(k===i||k===j||slotPoolIdx[k]!==pIdx||cur[k]<0||!slotCands[j].includes(cur[k]))continue;
+            const ai=cur[i],aj=cur[j],ak=cur[k];
+            if(ai>=0&&!slotCands[k].includes(ai))continue;
+            cur[i]=aj;cur[j]=ak;cur[k]=ai;
+            const sc=calcTotalPower(toObj(cur),slPool,skPool,cpPool,slots);
+            if(sc>curSc+1e-9){
+              usedBy[pIdx][aj]=i;usedBy[pIdx][ak]=j;if(ai>=0)usedBy[pIdx][ai]=k;
+              curSc=sc;improved=true;break;
+            }
+            cur[i]=ai;cur[j]=aj;cur[k]=ak;
           }
-          cur[i]=ai;cur[j]=aj;cur[k]=ak;
+          if(improved)break;
         }
         if(improved)break;
       }
-      if(improved)break;
     }
+    if(curSc>bestGlobalSc){bestGlobalSc=curSc;bestGlobalArr=cur.slice();}
   }
-  return toObj();
+  return toObj(bestGlobalArr);
 }
 async function runAstroOpt(){
   initADef();
   const pBox=$('a-prog'),pTxt=$('a-ptxt'),pFill=$('a-pfill'),rBox=$('a-res');
   pBox.classList.remove('hide');rBox.classList.add('hide');
   const updP=p=>{pTxt.textContent=`${AT('prog')} ${Math.round(p)}%`;pFill.style.width=Math.round(p)+'%';};
-  updP(20);await new Promise(r=>setTimeout(r,20));
+  updP(5);await new Promise(r=>setTimeout(r,20));
   const slPool=A_SLIMES.filter(([n])=>(aSt.sPr[n]??-1)>=0).map(([n,r])=>({nm:n,rar:r,typ:aSt.sTyp[n]||'森',pr:aSt.sPr[n],lv:100+(aSt.sPr[n]*20),tags:[]}));
   const skPool=A_SKILLS.filter(([n])=>(aSt.skLv[n]||0)>0).map(([n,r])=>({nm:n,rar:r,lv:aSt.skLv[n],tags:[]}));
   const cpPool=A_COMPS.filter(([n])=>(aSt.cpLv[n]||0)>0).map(([n,r,tg])=>({nm:n,rar:r,lv:aSt.cpLv[n],tags:[...tg]}));
@@ -490,9 +507,8 @@ async function runAstroOpt(){
     });
   });
   if(!slots.length){pBox.classList.add('hide');rBox.classList.remove('hide');rBox.innerHTML=AT('noStar');return;}
-  updP(55);await new Promise(r=>setTimeout(r,20));
-  const bestAssign=optimizeAllGlobal(slots,slPool,skPool,cpPool);
-  updP(100);await new Promise(r=>setTimeout(r,20));
+  const bestAssign=await optimizeAllGlobal(slots,slPool,skPool,cpPool,updP);
+  updP(100);await new Promise(r=>setTimeout(r,30));
   pBox.classList.add('hide');rBox.classList.remove('hide');
   const compDone={};
   A_CONSTS.forEach(c=>{
