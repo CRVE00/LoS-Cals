@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),FB_URL='https://firebaseio.com',ADM_KEY='蒼穹Slime#星詠み9x★슬라임7vΩ煉金術2m';
+const $=id=>document.getElementById(id),FB_URL='https://'+'https://firebaseio.com',ADM_KEY='蒼穹Slime#星詠み9x★슬라임7vΩ煉金術2m';
 const I18N={
   ja:{title:'スライム伝説 統合ツール',magic:'マジック理論値',gear:'武具理論値',crystal:'水晶ラッシュ (426~)',stage:'ボスHP推定',gacha:'黄金の錬金釜',astro:'占星術最適化',calc:'計算機 (拡張付)',memo:'メモ帳',chat:'チャット / 掲示板',inq:'お問い合わせ',ver:'バージョン情報・更新履歴',back:'← ホーム',mcore:'総核数 (A-Z可)',gcore:'総ハンマー数 (A-Z可)',cin:'426以降の所持水晶',sin:'ステージ数 (1~)',mcalc:'理論値を計算',gcalc:'理論値を計算',ext:'拡張機能',vname:'変数名',vval:'値 (例:10A)',vadd:'追加',mtitle:'題名',mtxt:'メモ（自動保存）',cph:'式を入力',exp:'発行＆コピー',imp:'コード復元',cph2:'引き継ぎコード出力 / 貼り付けて復元',expOk:'コピーしました',impOk:'復元しました',impErr:'無効なコード',mItems:['スタッフ','スクロール','バッグ','フラスコ','ランタン'],gItems:['月','星'],optHdr:'【最適投資】 残り:',optLv:'Lv.',optAdd:'+',optTotal:'総合火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選回数: <b>${t}回</b><br>（還元合計: <b>+${r}個</b> / 最終余り: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`エリア: <b>${area}</b><br>このステージの推定ボスHP: <b>${hp}</b><br>エリアラスボスHP: <b>${boss}</b>`,jel:'所持金ゼリー',pity:'SS確定天井まであと',pityHit:'次回SS以上確定！',pu:'ピックアップ設定 (なし / SS 3体選択)',puNone:'なし (均等)',g1:'1回召喚 (1)',g10:'10回召喚 (10)',gss:'SS出るまで',grst:'履歴リセット',gNoJel:'金ゼリーが不足しています（毎日UTC 0:00に100個補充）',gCur:'【今回の召喚結果】',gBag:'【累計獲得リスト】総召喚:',gTab0:'累計獲得リスト',gTab1:'スライム図鑑',gDex:'図鑑達成率:',gRstOk:'履歴をリセットしました'},
   en:{title:'Slime Legend Integrated Tool',magic:'Magic Item',gear:'Divine Instrument',crystal:'Crystal Rush (426+)',stage:'Boss HP Est.',gacha:'Gold Alchemy Cauldron',astro:'Astrology Optimizer',calc:'Calculator',memo:'Memo',chat:'Chat / Board',inq:'Contact / Feedback',ver:'Version & Updates',back:'← Home',mcore:'Total Cores (A-Z)',gcore:'Total Hammers (A-Z)',cin:'Crystals after 426',sin:'Stage (1+)',mcalc:'Calculate',gcalc:'Calculate',ext:'Ext',vname:'Var',vval:'Val (e.g. 10A)',vadd:'Add',mtitle:'Title',mtxt:'Memo (Auto-saved)',cph:'Enter expression',exp:'Export & Copy',imp:'Import',cph2:'Export / Paste code to restore',expOk:'Copied!',impOk:'Restored!',impErr:'Invalid code',mItems:['Staff','Scroll','Bag','Flask','Lantern'],gItems:['Moon','Star'],optHdr:'[Optimal] Rem:',optLv:'Lv.',optAdd:'+',optTotal:'Total DMG Mult: ',cryMsg:(t,r,rem)=>`Max Pulls: <b>${t}</b><br>(Refunded: <b>+${r}</b> / Rem: <b>${rem}</b>)`,stgMsg:(area,hp,boss)=>`Area: <b>${area}</b><br>Est. Stage Boss HP: <b>${hp}</b><br>Area Final Boss HP: <b>${boss}</b>`,jel:'Gold Jelly',pity:'SS slime within',pityHit:'Next pull guaranteed SS+!',pu:'Pick-Up (None / 3 SS)',puNone:'None',g1:'Summon x1 (1)',g10:'Summon x10 (10)',gss:'Until SS',grst:'Reset History',gNoJel:'Not enough Gold Jelly (Refills 100 at UTC 0:00)',gCur:'[Summon Result]',gBag:'[Total Obtained] Pulls:',gTab0:'Obtained List',gTab1:'Slime Dex',gDex:'Dex Completion:',gRstOk:'History reset'},
@@ -25,7 +25,7 @@ const chkAdmin=v=>{
   if(!clean){isAdm=false;admRawKey='';if($('adm-stat'))$('adm-stat').textContent='';return;}
   if(clean===ADM_KEY){
     isAdm=true;admRawKey=ADM_KEY;
-    if($('adm-stat'))$('adm-stat').innerHTML='<span style="color:#34d399;font-weight:700">✔ 管理者認証中 (ADMIN MODE)</span>';
+    if($('adm-stat'))$('adm-stat').innerHTML='<span style="color:#34d399;font-weight:700">✔ 管理者認証中 (ADMIN MODE)</span> <button class="sub" style="padding:1px 6px;font-size:10px;margin-left:6px" onclick="clrAdmin()">ログアウト</button>';
     save();
   }else{
     isAdm=false;admRawKey='';
@@ -40,8 +40,8 @@ const trText=async(txt,btn)=>{
     const tl={ja:'ja',en:'en',zh:'zh-TW',ko:'ko'}[lang]||'ja';
     const hasJa=/[\u3040-\u30ff\u4e00-\u9faf]/.test(txt),hasKo=/[\uac00-\ud7af]/.test(txt);
     const sl=hasKo?'ko':hasJa?'ja':'en';
-    if(sl===tl){if(btn)btn.textContent='そのまま';return txt;}
-    const r=await fetch(`https://translated.net{encodeURIComponent(txt)}&langpair=${sl}|${tl}`);
+    if(sl===tl){if(btn)btn.textContent='原文';return txt;}
+    const r=await fetch('https://'+'api.mymemory.translated.net/get?q='+encodeURIComponent(txt)+'&langpair='+sl+'|'+tl);
     const d=await r.json();
     const res=d?.responseData?.translatedText||txt;
     if(btn&&btn.dataset.tid){const el=$(btn.dataset.tid);if(el)el.textContent=res;btn.textContent='原文';}
@@ -135,25 +135,10 @@ const fact=n=>n<0||n>170?NaN:n<=1?1:n*fact(n-1);
 const evalExp=raw=>{try{const c=curC(),d2r=x=>c.isDeg?x*Math.PI/180:x,r2d=x=>c.isDeg?x*180/Math.PI:x;let s=raw.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/＋/g,'+').replace(/π/g,'Math.PI').replace(/\be\b/g,'Math.E').replace(/Ans/g,`(${pNum(c.ans)||0})`).replace(/√\(/g,'Math.sqrt(').replace(/ln\(/g,'Math.log(').replace(/log\(/g,'Math.log10(').replace(/asin\(/g,'r2d(Math.asin(').replace(/acos\(/g,'r2d(Math.acos(').replace(/atan\(/g,'r2d(Math.atan(').replace(/sin\(/g,'Math.sin(d2r(').replace(/cos\(/g,'Math.cos(d2r(').replace(/tan\(/g,'Math.tan(d2r(').replace(/abs\(/g,'Math.abs(').replace(/\^/g,'**').replace(/(\d+(?:\.\d+)?)!/g,'fact($1)');s=s.replace(/\b(\d*\.?\d+[A-Z]+)\b/gi,m=>pNum(m));for(const[k,v]of Object.entries(c.vars))s=s.replace(new RegExp(`\\b${k}\\b`,'g'),`(${v})`);const open=(s.match(/\(/g)||[]).length,close=(s.match(/\)/g)||[]).length;if(open>close)s+=')'.repeat(open-close);const r=Function('d2r','r2d','fact',`"use strict";return(${s})`)(d2r,r2d,fact);return fNum(r,c.fmtMode);}catch(e){return'Error';}};
 const press=k=>{const d=$('disp');if(k==='C')d.value='';else if(k==='⌫')d.value=d.value.slice(0,-1);else if(k==='='){$('ans').textContent=evalExp(d.value);syncTab();}else d.value+=k;save();};
 let verData={curVer:'version α',logs:[{id:'init',v:'version α',d:'2026/12/09',t:'初回公開',c:'マジック・武具理論値 / 水晶ラッシュ / ボスHP推定 / 黄金の錬金釜 / 占星術最適化 / 拡張計算機 / メモ帳を公開'}]},myInqs=[],lastChatTs=0;
-const applyVerUI=()=>{
-  const v=verData.curVer||'version α';
-  if($('sp-ver-badge'))$('sp-ver-badge').textContent=v;
-  if($('b-ver-top'))$('b-ver-top').textContent=v;
-};
-const syncVerFromFB=async()=>{
-  try{
-    const r=await fetch(`${FB_URL}/ver_data.json`);
-    const d=await r.json();
-    if(d&&d.curVer){verData={curVer:d.curVer,logs:Array.isArray(d.logs)?d.logs:Object.values(d.logs||{})};applyVerUI();save();}
-  }catch(e){}
-};
-const pushVerToFB=async()=>{
-  if(!isAdm)return;
-  try{
-    await fetch(`${FB_URL}/ver_data.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...verData,_k:admRawKey})});
-    applyVerUI();renderVer();save();
-  }catch(e){alert('通信エラー');}
-};
+const applyVerUI=()=>{const v=verData.curVer||'version α';if($('sp-ver-badge'))$('sp-ver-badge').textContent=v;if($('b-ver-top'))$('b-ver-top').textContent=v;};
+const syncVerFromFB=async()=>{try{const r=await fetch(`${FB_URL}/ver_data.json`);const d=await r.json();if(d&&d.curVer){verData={curVer:d.curVer,logs:Array.isArray(d.logs)?d.logs:Object.values(d.logs||{})};applyVerUI();save();}}catch(e){}};
+const pushVerToFB=async()=>{if(!isAdm)return;try{await fetch(`${FB_URL}/ver_data.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...verData,_k:admRawKey})});applyVerUI();renderVer();save();}catch(e){alert('通信エラー');}};
+const trVer=async(idx,btn)=>{const x=verData.logs[idx];if(!x)return;btn.dataset.tid='vc-'+idx;await trText(x.c||'',btn);if(btn.textContent==='原文'){const r2=await trText(x.t||'',null);if(r2&&$('vt-'+idx))$('vt-'+idx).textContent=r2;}else if($('vt-'+idx))$('vt-'+idx).textContent=x.t||'';};
 const renderVer=()=>{
   const adm=$('ver-adm');
   if(isAdm){
@@ -168,26 +153,15 @@ const renderVer=()=>{
   }else adm.classList.add('hide');
   const list=(verData.logs||[]).filter(x=>x&&!x.deleted);
   $('ver-list').innerHTML=list.map((x,idx)=>`<div style="margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#34d399;font-size:14px">${escH(x.v)} - <span id="vt-${idx}">${escH(x.t||'')}</span></b><div><button class="sub" style="padding:2px 6px;font-size:11px" data-tid="vc-${idx}" onclick="trText(${JSON.stringify(x.c||'')},this);trText(${JSON.stringify(x.t||'')},null).then(r=>{if(r)$('vt-${idx}').textContent=r})">翻訳</button> <small style="color:#94a3b8">${escH(x.d||'')}</small></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px"><b style="color:#34d399;font-size:14px">${escH(x.v)} - <span id="vt-${idx}">${escH(x.t||'')}</span></b><div style="white-space:nowrap"><button class="sub" style="padding:2px 6px;font-size:11px" onclick="trVer(${idx},this)">翻訳</button> <small style="color:#94a3b8">${escH(x.d||'')}</small></div></div>
     <div id="vc-${idx}" style="margin-top:5px;font-size:13px;line-height:1.55;white-space:pre-wrap">${escH(x.c||'')}</div>
     ${isAdm?`<div style="margin-top:6px;display:flex;gap:6px"><button class="sub" style="padding:3px 8px;font-size:11px" onclick="editVerLog(${idx})">編集</button><button class="sub" style="padding:3px 8px;font-size:11px;color:#f87171" onclick="delVerLog(${idx})">削除</button></div>`:''}
   </div>`).join('')||'履歴なし';
 };
-const addVerLog=()=>{
-  const v=$('v-new-v').value.trim()||verData.curVer,t=$('v-new-t').value.trim(),c=$('v-new-c').value.trim();
-  if(!t&&!c)return;
-  const d=new Date().toISOString().slice(0,10).replace(/-/g,'/');
-  verData.logs.unshift({id:'v'+Date.now(),v,d,t,c});
-  if($('v-new-v').value.trim())verData.curVer=v;
-  pushVerToFB();
-};
-const editVerLog=idx=>{
-  const x=verData.logs[idx];if(!x)return;
-  const nt=prompt('タイトルを編集',x.t||'');if(nt===null)return;
-  const nc=prompt('内容を編集',x.c||'');if(nc===null)return;
-  x.t=nt;x.c=nc;pushVerToFB();
-};
+const addVerLog=()=>{const v=$('v-new-v').value.trim()||verData.curVer,t=$('v-new-t').value.trim(),c=$('v-new-c').value.trim();if(!t&&!c)return;const d=new Date().toISOString().slice(0,10).replace(/-/g,'/');verData.logs.unshift({id:'v'+Date.now(),v,d,t,c});if($('v-new-v').value.trim())verData.curVer=v;pushVerToFB();};
+const editVerLog=idx=>{const x=verData.logs[idx];if(!x)return;const nt=prompt('タイトルを編集',x.t||'');if(nt===null)return;const nc=prompt('内容を編集',x.c||'');if(nc===null)return;x.t=nt;x.c=nc;pushVerToFB();};
 const delVerLog=idx=>{if(!confirm('削除しますか？'))return;verData.logs.splice(idx,1);pushVerToFB();};
+const trEl=btn=>{const el=$(btn.dataset.tid);if(el)trText(btn.dataset.orig||el.textContent,btn);};
 const loadChat=async()=>{
   const box=$('chat-list');if(!box)return;
   box.innerHTML='<div style="color:#94a3b8;font-size:12px">読み込み中...</div>';
@@ -198,39 +172,15 @@ const loadChat=async()=>{
     box.innerHTML=arr.map(([id,m],i)=>`<div class="c-item">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a3b8;margin-bottom:3px">
         <span><b style="color:${m.adm?'#fbbf24':'#34d399'}">${m.adm?'[ADMIN] ':''}${escH(m.nm||'名無しスライム')}</b> ・ ${escH(m.tm||'')}</span>
-        <div><button class="sub" style="padding:1px 6px;font-size:10px" data-tid="cm-${i}" onclick="trText(${JSON.stringify(m.txt)},this)">翻訳</button>${isAdm?` <button class="sub" style="padding:1px 6px;font-size:10px;color:#f87171" onclick="delChat('${id}')">削除</button>`:''}</div>
+        <div><button class="sub" style="padding:1px 6px;font-size:10px" data-tid="cm-${i}" onclick="trEl(this)">翻訳</button>${isAdm?` <button class="sub" style="padding:1px 6px;font-size:10px;color:#f87171" onclick="delChat('${id}')">削除</button>`:''}</div>
       </div>
       <div id="cm-${i}" style="font-size:13px;white-space:pre-wrap">${escH(m.txt)}</div>
     </div>`).join('')||'<div style="color:#94a3b8;font-size:12px">まだ投稿がありません</div>';
   }catch(e){box.innerHTML='<div style="color:#f87171;font-size:12px">読み込み失敗</div>';}
 };
-const sendChat=async()=>{
-  const inp=$('chat-in'),txt=inp.value.trim();
-  if(!txt)return;
-  if(Date.now()-lastChatTs<4000)return alert('連投防止のため数秒お待ちください');
-  lastChatTs=Date.now();
-  const nm=($('chat-name').value.trim()||'名無しスライム').slice(0,20);
-  const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
-  const id='c'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
-  inp.value='';save();
-  await fetch(`${FB_URL}/chat/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({nm,txt:txt.slice(0,150),tm,ts:Date.now(),adm:isAdm})});
-  loadChat();
-};
-const delChat=async id=>{
-  if(!isAdm||!confirm('削除しますか？'))return;
-  await fetch(`${FB_URL}/chat/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deleted:true,_k:admRawKey})});
-  loadChat();
-};
-const sendInq=async()=>{
-  const type=$('inq-type').value,detail=$('inq-detail').value.trim();
-  if(!detail)return alert('詳細を入力してください');
-  const id='Q'+Math.random().toString(36).slice(2,6).toUpperCase();
-  const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
-  await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,detail:detail.slice(0,1000),tm,ts:Date.now(),ver:verData.curVer})});
-  myInqs.unshift(id);$('inq-detail').value='';save();
-  alert(`送信しました！受付番号: #${id}`);
-  loadInq();
-};
+const sendChat=async()=>{const inp=$('chat-in'),txt=inp.value.trim();if(!txt)return;if(Date.now()-lastChatTs<4000)return alert('連投防止のため数秒お待ちください');lastChatTs=Date.now();const nm=($('chat-name').value.trim()||'名無しスライム').slice(0,20);const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});const id='c'+Date.now()+'_'+Math.random().toString(36).slice(2,6);inp.value='';save();await fetch(`${FB_URL}/chat/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({nm,txt:txt.slice(0,150),tm,ts:Date.now(),adm:isAdm})});loadChat();};
+const delChat=async id=>{if(!isAdm||!confirm('削除しますか？'))return;await fetch(`${FB_URL}/chat/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deleted:true,_k:admRawKey})});loadChat();};
+const sendInq=async()=>{const type=$('inq-type').value,detail=$('inq-detail').value.trim();if(!detail)return alert('詳細を入力してください');const id='Q'+Math.random().toString(36).slice(2,6).toUpperCase();const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,detail:detail.slice(0,1000),tm,ts:Date.now(),ver:verData.curVer})});myInqs.unshift(id);$('inq-detail').value='';save();alert(`送信しました！受付番号: #${id}`);loadInq();};
 const loadInq=async()=>{
   try{
     const r=await fetch(`${FB_URL}/inquiries.json`);
@@ -240,14 +190,14 @@ const loadInq=async()=>{
     myBox.innerHTML=myList.length?`<div class="card"><b style="font-size:13px;color:#34d399">あなたの送信履歴・返信確認</b>`+myList.map(([id,q],i)=>`<div class="c-item" style="margin-top:6px">
       <div style="font-size:11px;color:#94a3b8">#${id} [${escH(q.type)}] ${escH(q.tm||'')}</div>
       <div style="font-size:13px;margin:4px 0">${escH(q.detail)}</div>
-      ${q.reply?`<div style="background:rgba(52,211,153,.12);border-left:2px solid #34d399;padding:6px 8px;border-radius:4px;font-size:12.5px"><b style="color:#34d399">管理者返信:</b> <span id="ir-${i}">${escH(q.reply)}</span> <button class="sub" style="padding:1px 6px;font-size:10px" data-tid="ir-${i}" onclick="trText(${JSON.stringify(q.reply)},this)">翻訳</button></div>`:'<div style="font-size:11px;color:#64748b">返信待ち</div>'}
+      ${q.reply?`<div style="background:rgba(52,211,153,.12);border-left:2px solid #34d399;padding:6px 8px;border-radius:4px;font-size:12.5px"><b style="color:#34d399">管理者返信:</b> <span id="ir-${i}">${escH(q.reply)}</span> <button class="sub" style="padding:1px 6px;font-size:10px" data-tid="ir-${i}" onclick="trEl(this)">翻訳</button></div>`:'<div style="font-size:11px;color:#64748b">返信待ち</div>'}
     </div>`).join('')+`</div>`:'';
     const admBox=$('inq-adm');
     if(isAdm){
       admBox.classList.remove('hide');
       const all=Object.entries(d).filter(([,v])=>v&&!v.deleted&&v.detail).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
       admBox.innerHTML=`<div class="card"><b style="font-size:13px;color:#fbbf24">管理者受信ボックス (${all.length}件)</b>`+all.map(([id,q],i)=>`<div class="c-item" style="margin-top:6px">
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span>#${id} [${escH(q.type)}] (${escH(q.ver||'')}) ${escH(q.tm||'')}</span><button class="sub" style="padding:1px 6px;font-size:10px" data-tid="iq-${i}" onclick="trText(${JSON.stringify(q.detail)},this)">翻訳</button></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span>#${id} [${escH(q.type)}] (${escH(q.ver||'')}) ${escH(q.tm||'')}</span><button class="sub" style="padding:1px 6px;font-size:10px" data-tid="iq-${i}" onclick="trEl(this)">翻訳</button></div>
         <div id="iq-${i}" style="font-size:13px;margin:4px 0;white-space:pre-wrap">${escH(q.detail)}</div>
         ${q.reply?`<div style="font-size:12px;color:#34d399;margin-bottom:4px">返信済: ${escH(q.reply)}</div>`:''}
         <div style="display:flex;gap:4px"><input id="rep-${id}" placeholder="返信を入力" style="flex:1;padding:5px 8px;font-size:12px"><button style="padding:5px 8px;font-size:12px" onclick="replyInq('${id}')">返信</button><button class="sub" style="padding:5px 8px;font-size:12px;color:#f87171" onclick="delInq('${id}')">削除</button></div>
@@ -255,19 +205,8 @@ const loadInq=async()=>{
     }else admBox.classList.add('hide');
   }catch(e){}
 };
-const replyInq=async id=>{
-  if(!isAdm)return;
-  const rep=$('rep-'+id)?.value.trim();if(!rep)return;
-  const r=await fetch(`${FB_URL}/inquiries/${id}.json`);const cur=await r.json();
-  if(!cur)return;
-  await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cur,reply:rep,_k:admRawKey})});
-  loadInq();
-};
-const delInq=async id=>{
-  if(!isAdm||!confirm('削除しますか？'))return;
-  await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deleted:true,_k:admRawKey})});
-  loadInq();
-};
+const replyInq=async id=>{if(!isAdm)return;const rep=$('rep-'+id)?.value.trim();if(!rep)return;const r=await fetch(`${FB_URL}/inquiries/${id}.json`);const cur=await r.json();if(!cur)return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cur,reply:rep,_k:admRawKey})});loadInq();};
+const delInq=async id=>{if(!isAdm||!confirm('削除しますか？'))return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deleted:true,_k:admRawKey})});loadInq();};
 const setLang=(l,skip)=>{
   lang=l;$('sel-lang').value=l;
   if($('lang-note'))$('lang-note').textContent={ja:'',en:'* English names follow the global version.',zh:'※繁體中文為參考翻譯',ko:'※한국어는 참고 번역입니다'}[l]||'';
