@@ -1,9 +1,52 @@
-const $=id=>document.getElementById(id),SFX=['','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'],I18N={
-  ja:{title:'スライム伝説 統合ツール',magic:'マジック理論値',gear:'武具理論値',crystal:'水晶ラッシュ (426~)',stage:'ボスHP推定',gacha:'黄金の錬金釜',astro:'占星術最適化',calc:'計算機 (拡張付)',memo:'メモ帳',back:'← ホーム',mcore:'総核数 (A-Z可)',gcore:'総ハンマー数 (A-Z可)',cin:'426以降の所持水晶',sin:'ステージ数 (1~)',mcalc:'理論値を計算',gcalc:'理論値を計算',ext:'拡張機能',vname:'変数名',vval:'値 (例:10A)',vadd:'追加',mtitle:'題名',mtxt:'メモ（自動保存）',cph:'式を入力',exp:'発行＆コピー',imp:'コード復元',cph2:'引き継ぎコード出力 / 貼り付けて復元',expOk:'コピーしました',impOk:'復元しました',impErr:'無効なコード',mItems:['スタッフ','スクロール','バッグ','フラスコ','ランタン'],gItems:['月','星'],optHdr:'【最適投資】 残り:',optLv:'Lv.',optAdd:'+',optAtk:'攻撃力倍率: ',optCd:'クリダメ倍率: ',optTotal:'総合火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選回数: <b>${t}回</b><br>（還元合計: <b>+${r}個</b> / 最終余り: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`エリア: <b>${area}</b><br>このステージの推定ボスHP: <b>${hp}</b><br>エリアラスボスHP: <b>${boss}</b>`,jel:'所持金ゼリー',pity:'SS確定天井まであと',pityHit:'次回SS以上確定！',pu:'ピックアップ設定 (なし / SS 3体選択)',puNone:'なし (均等)',g1:'1回召喚 (1)',g10:'10回召喚 (10)',gss:'SS出るまで',grst:'履歴リセット',gNoJel:'金ゼリーが不足しています（毎日UTC 0:00に100個補充）',gCur:'【今回の召喚結果】',gBag:'【累計獲得リスト】総召喚:',gTab0:'累計獲得リスト',gTab1:'スライム図鑑',gDex:'図鑑達成率:',gRstOk:'履歴をリセットしました'},
-  en:{title:'Slime Legend Integrated Tool',magic:'Magic Item',gear:'Divine Instrument',crystal:'Crystal Rush (426+)',stage:'Boss HP Est.',gacha:'Gold Alchemy Cauldron',astro:'Astrology Optimizer',calc:'Calculator',memo:'Memo',back:'← Home',mcore:'Total Cores (A-Z)',gcore:'Total Hammers (A-Z)',cin:'Crystals after 426',sin:'Stage (1+)',mcalc:'Calculate',gcalc:'Calculate',ext:'Ext',vname:'Var',vval:'Val (e.g. 10A)',vadd:'Add',mtitle:'Title',mtxt:'Memo (Auto-saved)',cph:'Enter expression',exp:'Export & Copy',imp:'Import',cph2:'Export / Paste code to restore',expOk:'Copied!',impOk:'Restored!',impErr:'Invalid code',mItems:['Staff','Scroll','Bag','Flask','Lantern'],gItems:['Moon','Star'],optHdr:'[Optimal] Rem:',optLv:'Lv.',optAdd:'+',optAtk:'ATK Mult: ',optCd:'Crit DMG Mult: ',optTotal:'Total DMG Mult: ',cryMsg:(t,r,rem)=>`Max Pulls: <b>${t}</b><br>(Refunded: <b>+${r}</b> / Rem: <b>${rem}</b>)`,stgMsg:(area,hp,boss)=>`Area: <b>${area}</b><br>Est. Stage Boss HP: <b>${hp}</b><br>Area Final Boss HP: <b>${boss}</b>`,jel:'Gold Jelly',pity:'SS slime within',pityHit:'Next pull guaranteed SS+!',pu:'Pick-Up (None / 3 SS)',puNone:'None',g1:'Summon x1 (1)',g10:'Summon x10 (10)',gss:'Until SS',grst:'Reset History',gNoJel:'Not enough Gold Jelly (Refills 100 at UTC 0:00)',gCur:'[Summon Result]',gBag:'[Total Obtained] Pulls:',gTab0:'Obtained List',gTab1:'Slime Dex',gDex:'Dex Completion:',gRstOk:'History reset'},
-  zh:{title:'史萊姆傳說 整合工具',magic:'魔法物品理論值',gear:'裝備理論值',crystal:'水晶衝刺 (426~)',stage:'首領HP推算',gacha:'黃金煉金釜',astro:'占星術最佳化',calc:'計算機 (含擴充)',memo:'記事本',back:'← 首頁',mcore:'總核心數 (可用A-Z)',gcore:'總鐵鎚數 (可用A-Z)',cin:'426以後持有水晶',sin:'關卡數 (1~)',mcalc:'計算理論值',gcalc:'計算理論值',ext:'擴充功能',vname:'變數名',vval:'值 (例:10A)',vadd:'新增',mtitle:'標題',mtxt:'備忘錄（自動儲存）',cph:'輸入算式',exp:'匯出並複製',imp:'匯入代碼',cph2:'匯出 / 貼上代碼以還原',expOk:'已複製',impOk:'已還原',impErr:'無效代碼',mItems:['法杖','卷軸','背包','燒瓶','燈籠'],gItems:['月亮','星星'],optHdr:'【最佳投資】 剩餘:',optLv:'Lv.',optAdd:'+',optAtk:'攻擊力倍率: ',optCd:'暴擊傷害倍率: ',optTotal:'總火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選次數: <b>${t}次</b><br>（回饋總計: <b>+${r}個</b> / 剩餘: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`區域: <b>${area}</b><br>本關推算首領HP: <b>${hp}</b><br>區域最終首領HP: <b>${boss}</b>`,jel:'持有金果凍',pity:'距離SS保底還剩',pityHit:'下次必出SS以上！',pu:'精選設定 (無 / 自選3隻SS)',puNone:'無 (均等)',g1:'召喚1次 (1)',g10:'召喚10次 (10)',gss:'抽到SS為止',grst:'重置紀錄',gNoJel:'金果凍不足（每日UTC 0:00補充100個）',gCur:'【本次召喚結果】',gBag:'【累計獲得清單】總召喚:',gTab0:'累計獲得',gTab1:'史萊姆圖鑑',gDex:'圖鑑達成率:',gRstOk:'紀錄已重置'},
-  ko:{title:'슬라임 전설 통합 툴',magic:'마법 아이템 이론치',gear:'장비 이론치',crystal:'수정 러시 (426~)',stage:'보스 HP 추정',gacha:'황금 연금솥',astro:'점성술 최적화',calc:'계산기 (확장)',memo:'메모장',back:'← 홈',mcore:'총 코어 수 (A-Z 가능)',gcore:'총 망치 수 (A-Z 가능)',cin:'426 이후 보유 수정',sin:'스테이지 수 (1~)',mcalc:'이론치 계산',gcalc:'이론치 계산',ext:'확장 기능',vname:'변수명',vval:'값 (예:10A)',vadd:'추가',mtitle:'제목',mtxt:'메모 (자동 저장)',cph:'수식 입력',exp:'발행 및 복사',imp:'코드 복원',cph2:'인계 코드 출력 / 붙여넣기 복원',expOk:'복사되었습니다',impOk:'복원되었습니다',impErr:'잘못된 코드',mItems:['지팡이','스크롤','가방','플라스크','랜턴'],gItems:['달','별'],optHdr:'【최적 투자】 남은 수량:',optLv:'Lv.',optAdd:'+',optAtk:'공격력 배율: ',optCd:'치명타 피해 배율: ',optTotal:'종합 화력 배율: ',cryMsg:(t,r,rem)=>`최대 뽑기 횟수: <b>${t}회</b><br>（환급 합계: <b>+${r}개</b> / 최종 잔여: <b>${rem}개</b>）`,stgMsg:(area,hp,boss)=>`지역: <b>${area}</b><br>현재 스테이지 추정 보스 HP: <b>${hp}</b><br>지역 최종 보스 HP: <b>${boss}</b>`,jel:'보유 황금 젤리',pity:'SS 확정 천장까지',pityHit:'다음 소환 SS 이상 확정!',pu:'픽업 설정 (없음 / SS 3종 선택)',puNone:'없음 (균등)',g1:'1회 소환 (1)',g10:'10회 소환 (10)',gss:'SS 나올 때까지',grst:'기록 초기화',gNoJel:'황금 젤리가 부족합니다 (매일 UTC 0:00에 100개 충전)',gCur:'【이번 소환 결과】',gBag:'【누적 획득 목록】총 소환:',gTab0:'누적 획득',gTab1:'슬라임 도감',gDex:'도감 달성률:',gRstOk:'기록이 초기화되었습니다'}
+const $=id=>document.getElementById(id),FB_URL='https://firebaseio.com',ADM_HASH='8579d697a47b476e4a8751811312c8225a9f706f6999c35471c539c113866c97';
+const I18N={
+  ja:{title:'スライム伝説 統合ツール',magic:'マジック理論値',gear:'武具理論値',crystal:'水晶ラッシュ (426~)',stage:'ボスHP推定',gacha:'黄金の錬金釜',astro:'占星術最適化',calc:'計算機 (拡張付)',memo:'メモ帳',chat:'チャット / 掲示板',inq:'お問い合わせ',ver:'バージョン情報・更新履歴',back:'← ホーム',mcore:'総核数 (A-Z可)',gcore:'総ハンマー数 (A-Z可)',cin:'426以降の所持水晶',sin:'ステージ数 (1~)',mcalc:'理論値を計算',gcalc:'理論値を計算',ext:'拡張機能',vname:'変数名',vval:'値 (例:10A)',vadd:'追加',mtitle:'題名',mtxt:'メモ（自動保存）',cph:'式を入力',exp:'発行＆コピー',imp:'コード復元',cph2:'引き継ぎコード出力 / 貼り付けて復元',expOk:'コピーしました',impOk:'復元しました',impErr:'無効なコード',mItems:['スタッフ','スクロール','バッグ','フラスコ','ランタン'],gItems:['月','星'],optHdr:'【最適投資】 残り:',optLv:'Lv.',optAdd:'+',optTotal:'総合火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選回数: <b>${t}回</b><br>（還元合計: <b>+${r}個</b> / 最終余り: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`エリア: <b>${area}</b><br>このステージの推定ボスHP: <b>${hp}</b><br>エリアラスボスHP: <b>${boss}</b>`,jel:'所持金ゼリー',pity:'SS確定天井まであと',pityHit:'次回SS以上確定！',pu:'ピックアップ設定 (なし / SS 3体選択)',puNone:'なし (均等)',g1:'1回召喚 (1)',g10:'10回召喚 (10)',gss:'SS出るまで',grst:'履歴リセット',gNoJel:'金ゼリーが不足しています（毎日UTC 0:00に100個補充）',gCur:'【今回の召喚結果】',gBag:'【累計獲得リスト】総召喚:',gTab0:'累計獲得リスト',gTab1:'スライム図鑑',gDex:'図鑑達成率:',gRstOk:'履歴をリセットしました'},
+  en:{title:'Slime Legend Integrated Tool',magic:'Magic Item',gear:'Divine Instrument',crystal:'Crystal Rush (426+)',stage:'Boss HP Est.',gacha:'Gold Alchemy Cauldron',astro:'Astrology Optimizer',calc:'Calculator',memo:'Memo',chat:'Chat / Board',inq:'Contact / Feedback',ver:'Version & Updates',back:'← Home',mcore:'Total Cores (A-Z)',gcore:'Total Hammers (A-Z)',cin:'Crystals after 426',sin:'Stage (1+)',mcalc:'Calculate',gcalc:'Calculate',ext:'Ext',vname:'Var',vval:'Val (e.g. 10A)',vadd:'Add',mtitle:'Title',mtxt:'Memo (Auto-saved)',cph:'Enter expression',exp:'Export & Copy',imp:'Import',cph2:'Export / Paste code to restore',expOk:'Copied!',impOk:'Restored!',impErr:'Invalid code',mItems:['Staff','Scroll','Bag','Flask','Lantern'],gItems:['Moon','Star'],optHdr:'[Optimal] Rem:',optLv:'Lv.',optAdd:'+',optTotal:'Total DMG Mult: ',cryMsg:(t,r,rem)=>`Max Pulls: <b>${t}</b><br>(Refunded: <b>+${r}</b> / Rem: <b>${rem}</b>)`,stgMsg:(area,hp,boss)=>`Area: <b>${area}</b><br>Est. Stage Boss HP: <b>${hp}</b><br>Area Final Boss HP: <b>${boss}</b>`,jel:'Gold Jelly',pity:'SS slime within',pityHit:'Next pull guaranteed SS+!',pu:'Pick-Up (None / 3 SS)',puNone:'None',g1:'Summon x1 (1)',g10:'Summon x10 (10)',gss:'Until SS',grst:'Reset History',gNoJel:'Not enough Gold Jelly (Refills 100 at UTC 0:00)',gCur:'[Summon Result]',gBag:'[Total Obtained] Pulls:',gTab0:'Obtained List',gTab1:'Slime Dex',gDex:'Dex Completion:',gRstOk:'History reset'},
+  zh:{title:'史萊姆傳說 整合工具',magic:'魔法物品理論值',gear:'裝備理論值',crystal:'水晶衝刺 (426~)',stage:'首領HP推算',gacha:'黃金煉金釜',astro:'占星術最佳化',calc:'計算機 (含擴充)',memo:'記事本',chat:'聊天 / 討論區',inq:'意見回饋 / 聯絡',ver:'版本資訊・更新紀錄',back:'← 首頁',mcore:'總核心數 (可用A-Z)',gcore:'總鐵鎚數 (可用A-Z)',cin:'426以後持有水晶',sin:'關卡數 (1~)',mcalc:'計算理論值',gcalc:'計算理論值',ext:'擴充功能',vname:'變數名',vval:'值 (例:10A)',vadd:'新增',mtitle:'標題',mtxt:'備忘錄（自動儲存）',cph:'輸入算式',exp:'匯出並複製',imp:'匯入代碼',cph2:'匯出 / 貼上代碼以還原',expOk:'已複製',impOk:'已還原',impErr:'無效代碼',mItems:['法杖','卷軸','背包','燒瓶','燈籠'],gItems:['月亮','星星'],optHdr:'【最佳投資】 剩餘:',optLv:'Lv.',optAdd:'+',optTotal:'總火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選次數: <b>${t}次</b><br>（回饋總計: <b>+${r}個</b> / 剩餘: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`區域: <b>${area}</b><br>本關推算首領HP: <b>${hp}</b><br>區域最終首領HP: <b>${boss}</b>`,jel:'持有金果凍',pity:'距離SS保底還剩',pityHit:'下次必出SS以上！',pu:'精選設定 (無 / 自選3隻SS)',puNone:'無 (均等)',g1:'召喚1次 (1)',g10:'召喚10次 (10)',gss:'抽到SS為止',grst:'重置紀錄',gNoJel:'金果凍不足（每日UTC 0:00補充100個）',gCur:'【本次召喚結果】',gBag:'【累計獲得清單】總召喚:',gTab0:'累計獲得',gTab1:'史萊姆圖鑑',gDex:'圖鑑達成率:',gRstOk:'紀錄已重置'},
+  ko:{title:'슬라임 전설 통합 툴',magic:'마법 아이템 이론치',gear:'장비 이론치',crystal:'수정 러시 (426~)',stage:'보스 HP 추정',gacha:'황금 연금솥',astro:'점성술 최적화',calc:'계산기 (확장)',memo:'메모장',chat:'채팅 / 게시판',inq:'문의 / 제보',ver:'버전 정보・업데이트 내역',back:'← 홈',mcore:'총 코어 수 (A-Z 가능)',gcore:'총 망치 수 (A-Z 가능)',cin:'426 이후 보유 수정',sin:'스테이지 수 (1~)',mcalc:'이론치 계산',gcalc:'이론치 계산',ext:'확장 기능',vname:'변수명',vval:'값 (예:10A)',vadd:'추가',mtitle:'제목',mtxt:'메모 (자동 저장)',cph:'수식 입력',exp:'발행 및 복사',imp:'코드 복원',cph2:'인계 코드 출력 / 붙여넣기 복원',expOk:'복사되었습니다',impOk:'복원되었습니다',impErr:'잘못된 코드',mItems:['지팡이','스크롤','가방','플라스크','랜턴'],gItems:['달','별'],optHdr:'【최적 투자】 남은 수량:',optLv:'Lv.',optAdd:'+',optTotal:'종합 화력 배율: ',cryMsg:(t,r,rem)=>`최대 뽑기 횟수: <b>${t}회</b><br>（환급 합계: <b>+${r}개</b> / 최종 잔여: <b>${rem}개</b>）`,stgMsg:(area,hp,boss)=>`지역: <b>${area}</b><br>현재 스테이지 추정 보스 HP: <b>${hp}</b><br>지역 최종 보스 HP: <b>${boss}</b>`,jel:'보유 황금 젤리',pity:'SS 확정 천장까지',pityHit:'다음 소환 SS 이상 확정!',pu:'픽업 설정 (없음 / SS 3종 선택)',puNone:'없음 (균등)',g1:'1회 소환 (1)',g10:'10회 소환 (10)',gss:'SS 나올 때까지',grst:'기록 초기화',gNoJel:'황금 젤리가 부족합니다 (매일 UTC 0:00에 100개 충전)',gCur:'【이번 소환 결과】',gBag:'【누적 획득 목록】총 소환:',gTab0:'누적 획득',gTab1:'슬라임 도감',gDex:'도감 달성률:',gRstOk:'기록이 초기화되었습니다'}
 };let lang='ja';const T=k=>I18N[lang][k];
+const HELP_TXT={
+  magic:['マジックアイテム理論値','所持している「総核数（10Aなどの単位入力可）」と各アイテムの等級・現在Lvを入力すると、総合火力倍率が最大になる最適な強化配分を自動計算します。'],
+  gear:['武具理論値','所持している「総ハンマー数（A-Z単位可）」と月・星の等級・現在Lvを入力すると、最も効率よく火力が伸びる強化配分を計算します。'],
+  crystal:['水晶ラッシュ (426個以降)','水晶ラッシュ426個目以降の「25個消費ごとに10個還元」のループを含め、手持ちの水晶で最大何回抽選できるかを自動計算します。'],
+  stage:['ボスHP推定','ステージ番号を入力すると、該当エリア名・そのステージの推定ボスHP・エリア最終ボスのHPを指数補間で算出します。'],
+  gacha:['黄金の錬金釜','毎日UTC 0:00に100個補充される金ゼリーを使って召喚シミュレーションができます。SS3体ピックアップ設定や100連天井、獲得図鑑も完備しています。'],
+  astro:['占星術最適化','①ビルド軸と装備枠、②各星座の星Lv、③所持スライム/スキル/仲間を入力し、④で約10秒間の超精密探索（焼きなまし法＋全交換収束）を実行して最大倍率の配置を導きます。'],
+  calc:['計算機 (拡張付)','A-Z単位（10A, 2.5Bなど）や × / ÷ 記号、関数（sin, log, √, ^, !）、カスタム変数登録、複数タブ切り替えに対応した関数電卓です。'],
+  memo:['メモ帳','10個のメモを自動保存できます。「+ 大見出し」「+ 中見出し」「+ 小見出し」で階層を作り、「閲覧 (折りたたみ)」タブに切り替えると見出しごとに開閉できます。'],
+  chat:['チャット / 掲示板','ログイン不要のリアルタイム掲示板です。名前は自動保存され、外国語の投稿は「[翻訳]」ボタンで現在の言語に翻訳できます。'],
+  inq:['お問い合わせ','ツールの要望やバグ報告を送信できます。送信後に発行される受付番号が自動保存され、管理者からの返信もこの画面で確認できます。'],
+  ver:['バージョン情報・更新履歴','ツールの最新バージョンと更新内容を確認できます。ホーム画面で管理者キーを認証している場合は、ここからバージョン表記の変更や履歴の追加・編集・削除が可能です。']
+};
+const showHelp=k=>{const d=HELP_TXT[k];if(!d)return;$('help-title').textContent=d[0];$('help-body').textContent=d[1];$('help-modal').classList.remove('hide');};
+let isAdm=false,admRawKey='';
+const sha256=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');};
+const chkAdmin=async v=>{
+  const clean=String(v||'').replace(/\s+/g,'');
+  if(!clean){isAdm=false;admRawKey='';if($('adm-stat'))$('adm-stat').textContent='';return;}
+  const h=await sha256(clean);
+  if(h===ADM_HASH){
+    isAdm=true;admRawKey=clean;
+    if($('adm-stat'))$('adm-stat').innerHTML='<span style="color:#34d399;font-weight:700">✔ 管理者認証中 (ADMIN MODE)</span>';
+    save();
+  }else{
+    isAdm=false;admRawKey='';
+    if($('adm-stat'))$('adm-stat').innerHTML='<span style="color:#f87171">キーが一致しません</span>';
+  }
+};
+const clrAdmin=()=>{isAdm=false;admRawKey='';if($('adm-key'))$('adm-key').value='';if($('adm-stat'))$('adm-stat').textContent='';save();};
+const trText=async(txt,btn)=>{
+  if(!txt)return;
+  if(btn)btn.textContent='...';
+  try{
+    const tl={ja:'ja',en:'en',zh:'zh-TW',ko:'ko'}[lang]||'ja';
+    const r=await fetch(`https://googleapis.com{tl}&dt=t&q=${encodeURIComponent(txt)}`);
+    const d=await r.json();
+    const res=d[0].map(x=>x[0]).join('');
+    if(btn&&btn.dataset.tid){const el=$(btn.dataset.tid);if(el)el.textContent=res;btn.textContent='✔';}
+    return res;
+  }catch(e){if(btn)btn.textContent='Err';}
+};
 const G_PU=['赤兎','パラディン','メリッサ'],G_SS=['メロニ','トッケビ','モール','ターキ','グレツキー','ヴァイパー','ユニ','クロニャン','カポ','ゼロン','シャイン','スカー','ダッキー','モリー','ヴラド','カシム','ジンジェル','グラフィ','サクラ','スカーレット','悟空','スウィーティー','ティンバー','シャーキー','メデューサ','族長','ジョーカー','コバロス','クロービー','デバ','オステオン','ゴースト','メカ','ペンギン','イグニス','ヒーロー','バニー','鉱夫','紳士','ツバメ','ポセイドン','ラボフ','月ウサギ','ゾンビスタイン','アリ','ルドルフ4世','タオ','豊作の王','ロビン','オオガ','ケロ','ブリキの木こり','ゴードン','セイバー'],G_SS_ALL=[...G_PU,...G_SS];
 const G_S=['セルフィン','アストリエ','オルニス','アンバー','サンタ','農民','ラブニャン','ケトス','ドラゴ','カササギ','ベルカ','ボロちゃん','ブリニ','ママ','パパ','レオン','イエティ','ピザボーイ','ピエロ'],G_A=['アーク','イチ','スラッガー','天桃'],G_F=['ニュービー','オヤジ'],G_SSS=['レオニダス','ラムセス','クタン','ゼウス','ハデス'],G_SH=['魔王城の欠片','空の欠片','森の欠片','村の欠片'];
 const G_ALL_SLIMES=[...G_SSS,...G_SS_ALL,...G_S,...G_A,...G_F];
@@ -49,14 +92,35 @@ const AREAS=[
 ];
 const EST_BOSS=s=>{if(s>4100)return 1.92e153*Math.pow(1000003.08,(s-4100)/100);let prev=[0,1],next=null;for(const a of AREAS){if(a[3]){const v=pNum(a[3]);if(s<=a[1]){next=[a[1],v];break;}prev=[a[1],v];}}if(!next)return prev[1];const t=(s-prev[0])/(next[0]-prev[0]);return prev[1]*Math.pow(next[1]/prev[1],t);};
 const calcStg=()=>{const s=Math.max(1,parseInt($('s-in').value)||1);let ai=AREAS.findIndex(a=>s>=a[0]&&s<=a[1]),aName='',bEnd=0;if(ai>=0){const a=AREAS[ai];aName=`${ai+1}. ${a[2]} (${a[0]}~${a[1]})`;bEnd=a[1];}else{const idx=Math.floor((s-1)/100)+1,st=(idx-1)*100+1,ed=idx*100;aName=`${idx}. 未知エリア (${st}~${ed})`;bEnd=ed;}const hp=EST_BOSS(s),boss=EST_BOSS(bEnd);$('s-res').innerHTML=T('stgMsg')(aName,fNum(hp),fNum(boss));};
-
-let cTabs=[{name:'タブ1',disp:'',ans:'0',vars:{},isDeg:false,fmtMode:0}],curTab=0,isExt=false,memos=Array.from({length:10},(_,i)=>({t:`メモ${i+1}`,c:''})),curMemo=0;
+let cTabs=[{name:'タブ1',disp:'',ans:'0',vars:{},isDeg:false,fmtMode:0}],curTab=0,isExt=false,memos=Array.from({length:10},(_,i)=>({t:`メモ${i+1}`,c:'',folds:{}})),curMemo=0,memoMode='edit';
 const curC=()=>cTabs[curTab],syncTab=()=>{const c=curC();if(!c)return;c.disp=$('disp').value;c.ans=$('ans').textContent;};
 const renderTabs=()=>{const el=$('calc-tabs');if(!el)return;el.innerHTML=cTabs.map((t,i)=>`<button class="sub ${i===curTab?'act':''}" style="padding:5px 10px;font-size:12px;white-space:nowrap" onclick="selTab(${i})">${t.name}${cTabs.length>1?` <b style="color:#ff8a80" onclick="event.stopPropagation();delTab(${i})">×</b>`:''}</button>`).join('')+`<button class="sub" style="padding:5px 10px;font-size:12px" onclick="addTab()">+</button>`;};
 const loadTab=i=>{curTab=i;const c=curC();$('disp').value=c.disp;$('ans').textContent=c.ans;$('btn-deg').textContent=c.isDeg?'DEG':'RAD';$('btn-fmt').textContent=['表記: A-Z','表記: 指数','表記: 通常'][c.fmtMode];renderVars();renderTabs();};
 const selTab=i=>{syncTab();loadTab(i);save();},addTab=()=>{syncTab();cTabs.push({name:`タブ${cTabs.length+1}`,disp:'',ans:'0',vars:{},isDeg:false,fmtMode:0});loadTab(cTabs.length-1);save();},delTab=i=>{if(cTabs.length<=1)return;cTabs.splice(i,1);loadTab(Math.min(curTab,cTabs.length-1));save();};
 const renderMemos=()=>{const s=$('memo-sel');if(!s)return;s.innerHTML=memos.map((m,i)=>`<option value="${i}" ${i===curMemo?'selected':''}>${i+1}. ${m.t||`メモ${i+1}`}</option>`).join('');};
-const selMemo=i=>{curMemo=i;$('memo-title').value=memos[i].t;$('memo-txt').value=memos[i].c;renderMemos();save();},updMemo=()=>{memos[curMemo].t=$('memo-title').value;memos[curMemo].c=$('memo-txt').value;renderMemos();save();};
+const selMemo=i=>{curMemo=i;if(!memos[i].folds)memos[i].folds={};$('memo-title').value=memos[i].t;$('memo-txt').value=memos[i].c;renderMemos();if(memoMode==='view')renderMemoView();save();};
+const updMemo=()=>{memos[curMemo].t=$('memo-title').value;memos[curMemo].c=$('memo-txt').value;renderMemos();save();};
+const setMemoMode=m=>{memoMode=m;$('m-mode-edit').classList.toggle('act',m==='edit');$('m-mode-view').classList.toggle('act',m==='view');$('memo-edit-box').classList.toggle('hide',m!=='edit');$('memo-view-box').classList.toggle('hide',m!=='view');if(m==='view')renderMemoView();};
+const insHead=lv=>{const ta=$('memo-txt'),pfx='#'.repeat(lv)+' ';const st=ta.selectionStart??ta.value.length,v=ta.value;const needNl=st>0&&v[st-1]!=='\n'?'\n':'';ta.value=v.slice(0,st)+needNl+pfx+v.slice(st);ta.focus();ta.selectionStart=ta.selectionEnd=st+needNl.length+pfx.length;updMemo();};
+const toggleMemoSec=idx=>{const f=memos[curMemo].folds||(memos[curMemo].folds={});f[idx]=!f[idx];renderMemoView();save();};
+const foldAllMemo=close=>{const f=(memos[curMemo].folds={});if(close){const lines=($('memo-txt').value||'').split('\n');let s=0;lines.forEach(l=>{if(/^#{1,3}\s+/.test(l))f[s++]=true;});}renderMemoView();save();};
+const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const renderMemoView=()=>{
+  const lines=($('memo-txt').value||'').split('\n'),secs=[];
+  let cur={lv:0,title:'',body:[]};
+  lines.forEach(l=>{
+    const m=l.match(/^(#{1,3})\s+(.*)$/);
+    if(m){if(cur.lv>0||cur.body.length)secs.push(cur);cur={lv:m[1].length,title:m[2],body:[]};}
+    else cur.body.push(l);
+  });
+  if(cur.lv>0||cur.body.length)secs.push(cur);
+  const f=memos[curMemo].folds||(memos[curMemo].folds={});
+  $('memo-render').innerHTML=secs.map((s,i)=>{
+    if(s.lv===0)return`<div class="m-sec"><div class="m-body">${escH(s.body.join('\n'))}</div></div>`;
+    const cl=!!f[i],bTxt=s.body.join('\n').trim();
+    return`<div class="m-sec"><div class="m-hdr lv${s.lv}" onclick="toggleMemoSec(${i})"><span>${cl?'▶':'▼'}</span><span>${escH(s.title)}</span></div>${cl?'':`<div class="m-body">${bTxt?escH(bTxt):'<span style="color:#64748b">(内容なし)</span>'}</div>`}</div>`;
+  }).join('')||'<div style="color:#94a3b8;font-size:13px">メモが空です</div>';
+};
 const STD=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','C','+','(',')','⌫','='];
 const EXT=['sin(','cos(','tan(','log(','ln(','√(','^','π','e','!','asin(','acos(','atan(','abs(','Ans'];
 $('std-btns').innerHTML=STD.map(k=>`<button class="${'/*-+='.includes(k)?'':'sub'}" onclick="press('${k}')">${k}</button>`).join('');
@@ -67,10 +131,198 @@ const toggleFmt=()=>{const c=curC();c.fmtMode=(c.fmtMode+1)%3;$('btn-fmt').textC
 const addVar=()=>{const k=$('v-name').value.trim(),v=pNum($('v-val').value);if(!k||isNaN(v))return;curC().vars[k]=v;$('v-name').value=$('v-val').value='';renderVars();save();};
 const renderVars=()=>{$('var-list').innerHTML=Object.entries(curC().vars).map(([k,v])=>`<span class="tag" onclick="press('${k}')">${k}=${fNum(v)}<b onclick="event.stopPropagation();delete curC().vars['${k}'];renderVars();save()">×</b></span>`).join('');};
 const fact=n=>n<0||n>170?NaN:n<=1?1:n*fact(n-1);
-const evalExp=raw=>{try{const c=curC(),d2r=x=>c.isDeg?x*Math.PI/180:x,r2d=x=>c.isDeg?x*180/Math.PI:x;let s=raw.replace(/π/g,'Math.PI').replace(/\be\b/g,'Math.E').replace(/Ans/g,`(${pNum(c.ans)||0})`).replace(/√\(/g,'Math.sqrt(').replace(/ln\(/g,'Math.log(').replace(/log\(/g,'Math.log10(').replace(/asin\(/g,'r2d(Math.asin(').replace(/acos\(/g,'r2d(Math.acos(').replace(/atan\(/g,'r2d(Math.atan(').replace(/sin\(/g,'Math.sin(d2r(').replace(/cos\(/g,'Math.cos(d2r(').replace(/tan\(/g,'Math.tan(d2r(').replace(/abs\(/g,'Math.abs(').replace(/\^/g,'**').replace(/(\d+(?:\.\d+)?)!/g,'fact($1)');s=s.replace(/\b(\d*\.?\d+[A-Z]+)\b/gi,m=>pNum(m));for(const[k,v]of Object.entries(c.vars))s=s.replace(new RegExp(`\\b${k}\\b`,'g'),`(${v})`);const open=(s.match(/\(/g)||[]).length,close=(s.match(/\)/g)||[]).length;if(open>close)s+=')'.repeat(open-close);const r=Function('d2r','r2d','fact',`"use strict";return(${s})`)(d2r,r2d,fact);return fNum(r,c.fmtMode);}catch(e){return'Error';}};
+const evalExp=raw=>{try{const c=curC(),d2r=x=>c.isDeg?x*Math.PI/180:x,r2d=x=>c.isDeg?x*180/Math.PI:x;let s=raw.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/＋/g,'+').replace(/π/g,'Math.PI').replace(/\be\b/g,'Math.E').replace(/Ans/g,`(${pNum(c.ans)||0})`).replace(/√\(/g,'Math.sqrt(').replace(/ln\(/g,'Math.log(').replace(/log\(/g,'Math.log10(').replace(/asin\(/g,'r2d(Math.asin(').replace(/acos\(/g,'r2d(Math.acos(').replace(/atan\(/g,'r2d(Math.atan(').replace(/sin\(/g,'Math.sin(d2r(').replace(/cos\(/g,'Math.cos(d2r(').replace(/tan\(/g,'Math.tan(d2r(').replace(/abs\(/g,'Math.abs(').replace(/\^/g,'**').replace(/(\d+(?:\.\d+)?)!/g,'fact($1)');s=s.replace(/\b(\d*\.?\d+[A-Z]+)\b/gi,m=>pNum(m));for(const[k,v]of Object.entries(c.vars))s=s.replace(new RegExp(`\\b${k}\\b`,'g'),`(${v})`);const open=(s.match(/\(/g)||[]).length,close=(s.match(/\)/g)||[]).length;if(open>close)s+=')'.repeat(open-close);const r=Function('d2r','r2d','fact',`"use strict";return(${s})`)(d2r,r2d,fact);return fNum(r,c.fmtMode);}catch(e){return'Error';}};
 const press=k=>{const d=$('disp');if(k==='C')d.value='';else if(k==='⌫')d.value=d.value.slice(0,-1);else if(k==='='){$('ans').textContent=evalExp(d.value);syncTab();}else d.value+=k;save();};
-const setLang=(l,skip)=>{lang=l;$('sel-lang').value=l;if($('lang-note'))$('lang-note').textContent={ja:'',en:'* English names follow the global version.',zh:'※繁體中文為參考翻譯',ko:'※한국어는 참고 번역입니다'}[l]||'';['title','magic','gear','crystal','stage','gacha','astro','calc','memo'].forEach(k=>{if($('b-'+k))$('b-'+k).textContent=T(k);if($('t-'+k))$('t-'+k).textContent=T(k);});document.querySelectorAll('.b-back').forEach(e=>e.textContent=T('back'));['mcore','gcore','cin','sin'].forEach(k=>{$('l-'+k).textContent=T(k);});['mcalc','gcalc','vadd','exp','imp','g1','g10','gss','grst'].forEach(k=>{if($('b-'+k))$('b-'+k).textContent=T(k);});if($('gtab-0'))$('gtab-0').textContent=T('gTab0');if($('gtab-1'))$('gtab-1').textContent=T('gTab1');$('btn-ext').textContent=T('ext');$('v-name').placeholder=T('vname');$('v-val').placeholder=T('vval');$('memo-title').placeholder=T('mtitle');$('memo-txt').placeholder=T('mtxt');$('disp').placeholder=T('cph');$('code-io').placeholder=T('cph2');$('l-pu').textContent=T('pu');const oldM=T('mItems').map((_,i)=>[$('m-rk'+i)?.value,$('m-r'+i)?.value]),oldG=T('gItems').map((_,i)=>[$('g-rk'+i)?.value,$('g-r'+i)?.value]);bldIn();oldM.forEach(([rk,v],i)=>{if(rk!==undefined)$('m-rk'+i).value=rk;if(v!==undefined)$('m-r'+i).value=v;});oldG.forEach(([rk,v],i)=>{if(rk!==undefined)$('g-rk'+i).value=rk;if(v!==undefined)$('g-r'+i).value=v;});renderG();if(window.updateAstroLang)updateAstroLang();if(!skip)save();};
-const VER_LOG=[{v:'version α',d:'2026/12/09',c:['初回公開（マジック・武具理論値 / 水晶ラッシュ / ボスHP推定 / 黄金の錬金釜 / 占星術最適化 / 拡張計算機 / メモ帳）','占星術：真の総合倍率計算式（仲間所持×スキル所持×スライム昇級）に基づく反復ハンガリアン最適化・各ビルド特化ロジック実装']}];
-const go=v=>{const ld=$('loader');const run=()=>{['home','magic','gear','crystal','stage','gacha','astro','calc','memo','ver'].forEach(id=>{const el=$('v-'+id);if(el)el.classList.toggle('hide',id!==v);});if(v==='crystal')calcCry();if(v==='stage')calcStg();if(v==='gacha')renderG();if(v==='astro'&&window.initAstro)initAstro();if(v==='ver'&&$('ver-list'))$('ver-list').innerHTML=VER_LOG.map(x=>`<div style="margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#34d399;font-size:15px">${x.v}</b><small style="color:#94a3b8">${x.d}</small></div><ul style="margin:6px 0 0 18px;padding:0;font-size:13px;line-height:1.5">${x.c.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');};if(!ld){run();return;}ld.classList.add('show');setTimeout(()=>{run();requestAnimationFrame(()=>ld.classList.remove('show'));},180);};
-const getSt=()=>{try{syncTab();}catch(e){}return{lang,mc:$('m-core')?.value,mr:T('mItems').map((_,i)=>[$('m-rk'+i)?.value,$('m-r'+i)?.value]),gc:$('g-core')?.value,gr:T('gItems').map((_,i)=>[$('g-rk'+i)?.value,$('g-r'+i)?.value]),ci:$('c-in')?.value,si:$('s-in')?.value,gCnt,gBag,gJel,gDay,gPity,gPu,cTabs,curTab,memos,curMemo,astro:window.getAstroSt?getAstroSt():null};},setSt=s=>{if(!s)return;if(s.lang)lang=s.lang;if(s.mc!==undefined)$('m-core').value=s.mc;if(s.mr)s.mr.forEach((v,i)=>{if(Array.isArray(v)){if($('m-rk'+i))$('m-rk'+i).value=v[0];if($('m-r'+i))$('m-r'+i).value=v[1];}else if($('m-r'+i))$('m-r'+i).value=v;});if(s.gc!==undefined)$('g-core').value=s.gc;if(s.gr)s.gr.forEach((v,i)=>{if(Array.isArray(v)){if($('g-rk'+i))$('g-rk'+i).value=v[0];if($('g-r'+i))$('g-r'+i).value=v[1];}else if($('g-r'+i))$('g-r'+i).value=v;});if(s.ci!==undefined)$('c-in').value=s.ci;if(s.si!==undefined)$('s-in').value=s.si;if(s.gCnt!==undefined)gCnt=s.gCnt;if(s.gBag)gBag=s.gBag;if(s.gJel!==undefined)gJel=s.gJel;if(s.gDay!==undefined)gDay=s.gDay;if(s.gPity!==undefined)gPity=s.gPity;if(s.gPu)gPu=s.gPu;if(s.cTabs&&s.cTabs.length){cTabs=s.cTabs;loadTab(Math.min(s.curTab||0,cTabs.length-1));}else{cTabs=[{name:'タブ1',disp:s.disp||'',ans:'0',vars:s.vars||{},isDeg:!!s.isDeg,fmtMode:s.fmtMode||0}];loadTab(0);}if(s.memos&&s.memos.length)memos=s.memos;else if(s.memo!==undefined)memos[0].c=s.memo;selMemo(Math.min(s.curMemo||0,9));if(s.astro&&window.setAstroSt)setAstroSt(s.astro);};
-const KEY='slime_tool_v2',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(getSt()));}catch(e){}},expData=()=>{const c=btoa(encodeURIComponent(JSON.stringify(getSt())));$('code-io').value=c;navigator.clipboard?.writeText(c);alert(T('expOk'));},impData=()=>{try{const c=$('code-io').value.trim();if(c){setSt(JSON.parse(decodeURIComponent(atob(c))));setLang(lang,1);save();alert(T('impOk'));}}catch(e){alert(T('impErr'));}};window.onload=()=>{try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.gJel===undefined)s.gJel=0;setSt(s);}catch(e){}setLang(lang,1);renderTabs();chkUtc();};
+let verData={curVer:'version α',logs:[{id:'init',v:'version α',d:'2026/12/09',t:'初回公開',c:'マジック・武具理論値 / 水晶ラッシュ / ボスHP推定 / 黄金の錬金釜 / 占星術最適化 / 拡張計算機 / メモ帳を公開'}]},myInqs=[],lastChatTs=0;
+const applyVerUI=()=>{
+  const v=verData.curVer||'version α';
+  if($('sp-ver-badge'))$('sp-ver-badge').textContent=v;
+  if($('b-ver-top'))$('b-ver-top').textContent=v;
+};
+const syncVerFromFB=async()=>{
+  try{
+    const r=await fetch(`${FB_URL}/ver_data.json`);
+    const d=await r.json();
+    if(d&&d.curVer){verData={curVer:d.curVer,logs:Array.isArray(d.logs)?d.logs:Object.values(d.logs||{})};applyVerUI();save();}
+  }catch(e){}
+};
+const pushVerToFB=async()=>{
+  if(!isAdm)return;
+  try{
+    await fetch(`${FB_URL}/ver_data.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...verData,_k:admRawKey})});
+    applyVerUI();renderVer();save();
+  }catch(e){alert('通信エラー');}
+};
+const renderVer=()=>{
+  const adm=$('ver-adm');
+  if(isAdm){
+    adm.classList.remove('hide');
+    adm.innerHTML=`<b style="color:#34d399;font-size:13px">管理者パネル (全体リアルタイム反映)</b>
+    <div style="display:flex;gap:6px;margin:6px 0"><input id="v-top-in" value="${escH(verData.curVer)}" style="flex:1;padding:6px 8px"><button style="padding:6px 10px" onclick="verData.curVer=$('v-top-in').value.trim()||'version α';pushVerToFB()">表記変更</button></div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin-top:6px">
+      <div style="display:flex;gap:6px;margin-bottom:6px"><input id="v-new-v" placeholder="バージョン (例: version β)" style="width:48%;padding:6px 8px"><input id="v-new-t" placeholder="タイトル" style="width:52%;padding:6px 8px"></div>
+      <textarea id="v-new-c" rows="3" style="width:100%;margin-bottom:6px" placeholder="更新内容"></textarea>
+      <button style="width:100%" onclick="addVerLog()">新規履歴を追加</button>
+    </div>`;
+  }else adm.classList.add('hide');
+  const list=(verData.logs||[]).filter(x=>x&&!x.deleted);
+  $('ver-list').innerHTML=list.map((x,idx)=>`<div style="margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#34d399;font-size:14px">${escH(x.v)} - <span id="vt-${idx}">${escH(x.t||'')}</span></b><div><button class="sub" style="padding:2px 6px;font-size:11px" data-tid="vc-${idx}" onclick="trText(${JSON.stringify(x.c||'')},this);trText(${JSON.stringify(x.t||'')},null).then(r=>{if(r)$('vt-${idx}').textContent=r})">翻訳</button> <small style="color:#94a3b8">${escH(x.d||'')}</small></div></div>
+    <div id="vc-${idx}" style="margin-top:5px;font-size:13px;line-height:1.55;white-space:pre-wrap">${escH(x.c||'')}</div>
+    ${isAdm?`<div style="margin-top:6px;display:flex;gap:6px"><button class="sub" style="padding:3px 8px;font-size:11px" onclick="editVerLog(${idx})">編集</button><button class="sub" style="padding:3px 8px;font-size:11px;color:#f87171" onclick="delVerLog(${idx})">削除</button></div>`:''}
+  </div>`).join('')||'履歴なし';
+};
+const addVerLog=()=>{
+  const v=$('v-new-v').value.trim()||verData.curVer,t=$('v-new-t').value.trim(),c=$('v-new-c').value.trim();
+  if(!t&&!c)return;
+  const d=new Date().toISOString().slice(0,10).replace(/-/g,'/');
+  verData.logs.unshift({id:'v'+Date.now(),v,d,t,c});
+  if($('v-new-v').value.trim())verData.curVer=v;
+  pushVerToFB();
+};
+const editVerLog=idx=>{
+  const x=verData.logs[idx];if(!x)return;
+  const nt=prompt('タイトルを編集',x.t||'');if(nt===null)return;
+  const nc=prompt('内容を編集',x.c||'');if(nc===null)return;
+  x.t=nt;x.c=nc;pushVerToFB();
+};
+const delVerLog=idx=>{if(!confirm('削除しますか？'))return;verData.logs.splice(idx,1);pushVerToFB();};
+const loadChat=async()=>{
+  const box=$('chat-list');if(!box)return;
+  box.innerHTML='<div style="color:#94a3b8;font-size:12px">読み込み中...</div>';
+  try{
+    const r=await fetch(`${FB_URL}/chat.json?orderBy="$key"&limitToLast=40`);
+    const d=await r.json()||{};
+    const arr=Object.entries(d).filter(([,v])=>v&&!v.deleted&&v.txt).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+    box.innerHTML=arr.map(([id,m],i)=>`<div class="c-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a3b8;margin-bottom:3px">
+        <span><b style="color:${m.adm?'#fbbf24':'#34d399'}">${m.adm?'[ADMIN] ':''}${escH(m.nm||'名無しスライム')}</b> ・ ${escH(m.tm||'')}</span>
+        <div><button class="sub" style="padding:1px 6px;font-size:10px" data-tid="cm-${i}" onclick="trText(${JSON.stringify(m.txt)},this)">翻訳</button>${isAdm?` <button class="sub" style="padding:1px 6px;font-size:10px;color:#f87171" onclick="delChat('${id}')">削除</button>`:''}</div>
+      </div>
+      <div id="cm-${i}" style="font-size:13px;white-space:pre-wrap">${escH(m.txt)}</div>
+    </div>`).join('')||'<div style="color:#94a3b8;font-size:12px">まだ投稿がありません</div>';
+  }catch(e){box.innerHTML='<div style="color:#f87171;font-size:12px">読み込み失敗</div>';}
+};
+const sendChat=async()=>{
+  const inp=$('chat-in'),txt=inp.value.trim();
+  if(!txt)return;
+  if(Date.now()-lastChatTs<4000)return alert('連投防止のため数秒お待ちください');
+  lastChatTs=Date.now();
+  const nm=($('chat-name').value.trim()||'名無しスライム').slice(0,20);
+  const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const id='c'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+  inp.value='';save();
+  await fetch(`${FB_URL}/chat/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({nm,txt:txt.slice(0,150),tm,ts:Date.now(),adm:isAdm})});
+  loadChat();
+};
+const delChat=async id=>{
+  if(!isAdm||!confirm('削除しますか？'))return;
+  await fetch(`${FB_URL}/chat/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deleted:true,_k:admRawKey})});
+  loadChat();
+};
+const sendInq=async()=>{
+  const type=$('inq-type').value,detail=$('inq-detail').value.trim();
+  if(!detail)return alert('詳細を入力してください');
+  const id='Q'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,detail:detail.slice(0,1000),tm,ts:Date.now(),ver:verData.curVer})});
+  myInqs.unshift(id);$('inq-detail').value='';save();
+  alert(`送信しました！受付番号: #${id}`);
+  loadInq();
+};
+const loadInq=async()=>{
+  try{
+    const r=await fetch(`${FB_URL}/inquiries.json`);
+    const d=await r.json()||{};
+    const myBox=$('inq-my');
+    const myList=myInqs.map(id=>[id,d[id]]).filter(([,v])=>v&&!v.deleted);
+    myBox.innerHTML=myList.length?`<div class="card"><b style="font-size:13px;color:#34d399">あなたの送信履歴・返信確認</b>`+myList.map(([id,q],i)=>`<div class="c-item" style="margin-top:6px">
+      <div style="font-size:11px;color:#94a3b8">#${id} [${escH(q.type)}] ${escH(q.tm||'')}</div>
+      <div style="font-size:13px;margin:4px 0">${escH(q.detail)}</div>
+      ${q.reply?`<div style="background:rgba(52,211,153,.12);border-left:2px solid #34d399;padding:6px 8px;border-radius:4px;font-size:12.5px"><b style="color:#34d399">管理者返信:</b> <span id="ir-${i}">${escH(q.reply)}</span> <button class="sub" style="padding:1px 6px;font-size:10px" data-tid="ir-${i}" onclick="trText(${JSON.stringify(q.reply)},this)">翻訳</button></div>`:'<div style="font-size:11px;color:#64748b">返信待ち</div>'}
+    </div>`).join('')+`</div>`:'';
+    const admBox=$('inq-adm');
+    if(isAdm){
+      admBox.classList.remove('hide');
+      const all=Object.entries(d).filter(([,v])=>v&&!v.deleted&&v.detail).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+      admBox.innerHTML=`<div class="card"><b style="font-size:13px;color:#fbbf24">管理者受信ボックス (${all.length}件)</b>`+all.map(([id,q],i)=>`<div class="c-item" style="margin-top:6px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span>#${id} [${escH(q.type)}] (${escH(q.ver||'')}) ${escH(q.tm||'')}</span><button class="sub" style="padding:1px 6px;font-size:10px" data-tid="iq-${i}" onclick="trText(${JSON.stringify(q.detail)},this)">翻訳</button></div>
+        <div id="iq-${i}" style="font-size:13px;margin:4px 0;white-space:pre-wrap">${escH(q.detail)}</div>
+        ${q.reply?`<div style="font-size:12px;color:#34d399;margin-bottom:4px">返信済: ${escH(q.reply)}</div>`:''}
+        <div style="display:flex;gap:4px"><input id="rep-${id}" placeholder="返信を入力" style="flex:1;padding:5px 8px;font-size:12px"><button style="padding:5px 8px;font-size:12px" onclick="replyInq('${id}')">返信</button><button class="sub" style="padding:5px 8px;font-size:12px;color:#f87171" onclick="delInq('${id}')">削除</button></div>
+      </div>`).join('')+`</div>`;
+    }else admBox.classList.add('hide');
+  }catch(e){}
+};
+const replyInq=async id=>{
+  if(!isAdm)return;
+  const rep=$('rep-'+id)?.value.trim();if(!rep)return;
+  const r=await fetch(`${FB_URL}/inquiries/${id}.json`);const cur=await r.json();
+  if(!cur)return;
+  await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cur,reply:rep,_k:admRawKey})});
+  loadInq();
+};
+const delInq=async id=>{
+  if(!isAdm||!confirm('削除しますか？'))return;
+  await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deleted:true,_k:admRawKey})});
+  loadInq();
+};
+const setLang=(l,skip)=>{
+  lang=l;$('sel-lang').value=l;
+  if($('lang-note'))$('lang-note').textContent={ja:'',en:'* English names follow the global version.',zh:'※繁體中文為參考翻譯',ko:'※한국어는 참고 번역입니다'}[l]||'';
+  ['title','magic','gear','crystal','stage','gacha','astro','calc','memo','chat','inq','ver'].forEach(k=>{if($('b-'+k))$('b-'+k).textContent=T(k);if($('t-'+k))$('t-'+k).textContent=T(k);});
+  document.querySelectorAll('.b-back').forEach(e=>e.textContent=T('back'));
+  ['mcore','gcore','cin','sin'].forEach(k=>{$('l-'+k).textContent=T(k);});
+  ['mcalc','gcalc','vadd','exp','imp','g1','g10','gss','grst'].forEach(k=>{if($('b-'+k))$('b-'+k).textContent=T(k);});
+  if($('gtab-0'))$('gtab-0').textContent=T('gTab0');if($('gtab-1'))$('gtab-1').textContent=T('gTab1');
+  $('btn-ext').textContent=T('ext');$('v-name').placeholder=T('vname');$('v-val').placeholder=T('vval');
+  $('memo-title').placeholder=T('mtitle');$('memo-txt').placeholder=T('mtxt');$('disp').placeholder=T('cph');$('code-io').placeholder=T('cph2');$('l-pu').textContent=T('pu');
+  const oldM=T('mItems').map((_,i)=>[$('m-rk'+i)?.value,$('m-r'+i)?.value]),oldG=T('gItems').map((_,i)=>[$('g-rk'+i)?.value,$('g-r'+i)?.value]);
+  bldIn();
+  oldM.forEach(([rk,v],i)=>{if(rk!==undefined)$('m-rk'+i).value=rk;if(v!==undefined)$('m-r'+i).value=v;});
+  oldG.forEach(([rk,v],i)=>{if(rk!==undefined)$('g-rk'+i).value=rk;if(v!==undefined)$('g-r'+i).value=v;});
+  renderG();applyVerUI();
+  if(window.updateAstroLang)updateAstroLang();
+  if(!skip)save();
+};
+const go=v=>{
+  const ld=$('loader');
+  const run=()=>{
+    ['home','magic','gear','crystal','stage','gacha','astro','calc','memo','chat','inq','ver'].forEach(id=>{const el=$('v-'+id);if(el)el.classList.toggle('hide',id!==v);});
+    if(v==='crystal')calcCry();
+    if(v==='stage')calcStg();
+    if(v==='gacha')renderG();
+    if(v==='astro'&&window.initAstro)initAstro();
+    if(v==='chat')loadChat();
+    if(v==='inq')loadInq();
+    if(v==='ver'){renderVer();syncVerFromFB().then(renderVer);}
+  };
+  if(!ld){run();return;}
+  ld.classList.add('show');
+  setTimeout(()=>{run();requestAnimationFrame(()=>ld.classList.remove('show'));},180);
+};
+const getSt=()=>{
+  try{syncTab();}catch(e){}
+  return{lang,mc:$('m-core')?.value,mr:T('mItems').map((_,i)=>[$('m-rk'+i)?.value,$('m-r'+i)?.value]),gc:$('g-core')?.value,gr:T('gItems').map((_,i)=>[$('g-rk'+i)?.value,$('g-r'+i)?.value]),ci:$('c-in')?.value,si:$('s-in')?.value,gCnt,gBag,gJel,gDay,gPity,gPu,cTabs,curTab,memos,curMemo,chatNm:$('chat-name')?.value,myInqs,verData,admRawKey:isAdm?admRawKey:'',astro:window.getAstroSt?getAstroSt():null};
+};
+const setSt=s=>{
+  if(!s)return;
+  if(s.lang)lang=s.lang;
+  if(s.mc!==undefined)$('m-core').value=s.mc;
+  if(s.mr)s.mr.forEach((v,i)=>{if(Array.isArray(v)){if($('m-rk'+i))$('m-rk'+i).value=v[0];if($('m-r'+i))$('m-r'+i).value=v[1];}else if($('m-r'+i))$('m-r'+i).value=v[1];});
+  if(s.gc!==undefined)$('g-core').value=s.gc;
+  if(s.gr)s.gr.forEach((v,i)=>{if(Array.isArray(v)){if($('g-rk'+i))$('g-rk'+i).value=v[0];if($('g-r'+i))$('g-r'+i).value=v[1];}else if($('g-r'+i))$('g-r'+i).value=v[1];});
+  if(s.ci!==undefined)$('c-in').value=s.ci;
+  if(s.si!==undefined)$('s-in').value=s.si;
+  if(s.gCnt!==undefined)gCnt=s.gCnt;if(s.gBag)gBag=s.gBag;if(s.gJel!==undefined)gJel=s.gJel;if(s.gDay!==undefined)gDay=s.gDay;if(s.gPity!==undefined)gPity=s.gPity;if(s.gPu)gPu=s.gPu;
+  if(s.cTabs&&s.cTabs.length){cTabs=s.cTabs;loadTab(Math.min(s.curTab||0,cTabs.length-1));}else{cTabs=[{name:'タブ1',disp:s.disp||'',ans:'0',vars:s.vars||{},isDeg:!!s.isDeg,fmtMode:s.fmtMode||0}];loadTab(0);}
+  if(s.memos&&s.memos.length)memos=s.memos;else if(s.memo!==undefined)memos[0].c=s.memo;
+  selMemo(Math.min(s.curMemo||0,9));
+  if(s.chatNm&&$('chat-name'))$('chat-name').value=s.chatNm;
+  if(Array.isArray(s.myInqs))myInqs=s.myInqs;
+  if(s.verData&&s.verData.curVer)verData=s.verData;
+  if(s.admRawKey&&$('adm-key')){$('adm-key').value=s.admRawKey;chkAdmin(s.admRawKey);}
+  if(s.astro&&window.setAstroSt)setAstroSt(s.astro);
+};
+const KEY='slime_tool_v2',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(getSt()));}catch(e){}},expData=()=>{const c=btoa(encodeURIComponent(JSON.stringify(getSt())));$('code-io').value=c;navigator.clipboard?.writeText(c);alert(T('expOk'));},impData=()=>{try{const c=$('code-io').value.trim();if(c){setSt(JSON.parse(decodeURIComponent(atob(c))));setLang(lang,1);save();alert(T('impOk'));}}catch(e){alert(T('impErr'));}};
+window.onload=()=>{try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.gJel===undefined)s.gJel=0;setSt(s);}catch(e){}setLang(lang,1);renderTabs();chkUtc();syncVerFromFB();};
