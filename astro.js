@@ -65,6 +65,7 @@ const A_CONSTS=[
   {s:'ε',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}},
   {s:'ζ',t:'slime',eff:'promo_s',max:50,req:{rar:'S',lv:100}}
 ]},
+
 {id:'gcat',name:'大人しいネコ座',bonus:'ネコ仲間1匹ごとにATK+50%',stars:[
   {s:'α',t:'comp',eff:'c_atk',max:100,req:{rar:'コモン',tag:'ネコ'}},
   {s:'β',t:'comp',eff:'c_atk',max:100,req:{rar:'アンコモン',tag:'ネコ'}},
@@ -227,6 +228,7 @@ const initADef=()=>{if(aSt.birdMask===undefined)aSt.birdMask=1;if(aSt.frogCelado
 window.getAstroSt=()=>aSt;window.setAstroSt=s=>{if(s){aSt={...aSt,...s};initADef();}};
 function setATab(t){aTab=t;for(let i=0;i<4;i++)$('atab-'+i).classList.toggle('act',i===t);renderAstro();}
 function initAstro(){initADef();updateAstroLang();renderAstro();}
+
 function renderAstro(){
   const b=$('astro-body');if(!b)return;
   const note=AT('note')?`<div style="font-size:11px;color:#fb7185;margin-bottom:6px">${AT('note')}</div>`:'';
@@ -242,8 +244,7 @@ function renderAstro(){
     b.innerHTML=note+`<div class="card" style="padding:10px"><div style="font-size:12px;color:#94a3b8;margin-bottom:6px">${AT('stHelp')}</div><div class="grid g3"><button class="sub" onclick="setAllSt(0)">${AT('all0')}</button><button class="sub" onclick="setAllSt(1)">${AT('all1')}</button><button class="sub" onclick="setAllSt(999)">${AT('allM')}</button></div></div>`+
     A_CONSTS.map(c=>`<div class="card" style="padding:10px"><div class="row" style="margin-bottom:4px"><b style="font-size:13px">${c.name}</b><div><button class="sub" style="padding:3px 6px;font-size:11px" onclick="setCSt('${c.id}',0)">0</button> <button class="sub" style="padding:3px 6px;font-size:11px" onclick="setCSt('${c.id}',999)">MAX</button></div></div><div style="font-size:11px;color:#34d399;margin-bottom:6px">${c.bonus}</div>`+
     c.stars.map(st=>{const k=c.id+'_'+st.s,rq=[st.req.nm,st.req.rar?trRar(st.req.rar):'',st.req.typ?trTyp(st.req.typ):'',st.req.tag?trTag(st.req.tag):'',st.req.lv?`Lv.${st.req.lv}↑`:''].filter(Boolean).join('/');return`<div class="arow"><span><b>${st.s}</b> (${trEff(st.eff)})<br><small style="color:#94a3b8">${AT('req')}: ${rq||AT('none')} / ${AT('maxLv')}${st.max}</small></span><input type="number" min="0" max="${st.max}" value="${aSt.stLv[k]||0}" style="width:68px" onchange="aSt.stLv['${k}']=Math.max(0,Math.min(${st.max},+this.value||0));save()"></div>`;}).join('')+`</div>`).join('');
-  }
-  else if(aTab===2){
+  }else if(aTab===2){
     const sub=aSt.subTab||'slime',sbs=AT('subs');
     let h=note+`<div class="grid g3" style="margin-bottom:8px"><button class="sub ${sub==='slime'?'act':''}" onclick="aSt.subTab='slime';renderAstro()">${sbs[0]}</button><button class="sub ${sub==='skill'?'act':''}" onclick="aSt.subTab='skill';renderAstro()">${sbs[1]}</button><button class="sub ${sub==='comp'?'act':''}" onclick="aSt.subTab='comp';renderAstro()">${sbs[2]}</button></div>`;
     if(sub==='slime'){
@@ -274,13 +275,19 @@ function canFit(st,item){
   if(rq.lv&&item.lv<rq.lv)return false;
   return true;
 }
+
 function calcTotalPower(assign,slPool,skPool,cpPool,slots){
   const ax=aSt.axis,isTh=(ax==='thunder'),isSp=(ax==='spirit'),isBd=(ax==='bird'),isGb=(ax==='goblin');
   const starMap={};
   for(const[k,nm]of Object.entries(assign))starMap[nm]=slots.find(s=>s.cid+'_'+s.s===k);
   const compDone={};
-  A_CONSTS.forEach(c=>{if(c.stars.length&&c.stars.every(st=>assign[c.id+'_'+st.s]))compDone[c.id]=true;});
-
+  A_CONSTS.forEach(c=>{
+    if(!c.stars.length)return;
+    const allOwned=c.stars.every(st=>(aSt.stLv[c.id+'_'+st.s]||0)>0);
+    if(!allOwned)return;
+    if(c.id==='fury'){if(c.stars.every(st=>assign[c.id+'_'+st.s]))compDone[c.id]=true;}
+    else compDone[c.id]=true;
+  });
   let cpAdd=1,cpMul=1;
   const ancCpB=compDone.hands?1.2:1;
   const lovecatLv=Math.max(0,(aSt.sPr['ラブニャン']??-1)>=0?100+aSt.sPr['ラブニャン']*20:0);
@@ -293,7 +300,6 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
     const eff=base*bonus;
     if(ri>=6)cpMul*=(1+eff/100);else cpAdd+=eff/100;
   });
-
   let skAdd=1,skMul=1;
   const ancSkB=compDone.sparkle?1.2:1;
   skPool.forEach(it=>{
@@ -304,7 +310,6 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
     const eff=base*bonus;
     if(ri>=6)skMul*=(1+eff/100);else skAdd+=eff/100;
   });
-
   let slMul=1;
   slPool.forEach(it=>{
     const st=starMap[it.nm];
@@ -312,13 +317,10 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
     const bonus=(st&&isEff(st.eff,'promo'))?(1+st.val/100):1;
     slMul*=(1+(base*bonus)/100);
   });
-
   let total=Math.log((cpAdd*cpMul)*(skAdd*skMul)*slMul);
-
   if(compDone.worker)total+=Math.log(4);
   if(compDone.elder)total+=Math.log(1.1);
   if(compDone.fury)total+=Math.log(11);
-
   const mainSt=starMap[aSt.main];
   if(isGb){
     const mainIt=slPool.find(s=>s.nm===aSt.main);
@@ -327,8 +329,7 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
     if(compDone.jelly)total+=Math.log(11);
     if(compDone.sgrade&&mainIt&&mainIt.rar==='S')total+=Math.log(51);
   }
-
-  let eqBirds=0,eqCats=0,compAtkSum=0,birdAtkSum=0;
+  let eqBirds=0,eqCats=0,eqFrogs=0,compAtkSum=0,birdAtkSum=0;
   aSt.eqC.forEach(nm=>{
     const it=cpPool.find(c=>c.nm===nm);if(!it)return;
     const st=starMap[nm];
@@ -336,24 +337,25 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
     if(st&&st.eff.startsWith('tag_'))tgs.add(st.eff.slice(4));
     if(tgs.has('鳥類'))eqBirds++;
     if(tgs.has('ネコ'))eqCats++;
-    let atk=getCompAtk(it.rar,it.lv)*(1+(st&&isEff(st.eff,'c_atk')?st.val/100:0));
-    if(tgs.has('カエル')&&compDone.rainy&&aSt.eqS.includes('黒雲'))atk*=4;
-    if(tgs.has('ニワトリ')&&compDone.gchicken&&aSt.main==='オルニス')atk*=2;
-    compAtkSum+=atk;
-    if(tgs.has('鳥類'))birdAtkSum+=atk;
+    if(tgs.has('カエル'))eqFrogs++;
+    if(isBd||isGb){
+      let atk=getCompAtk(it.rar,it.lv)*(1+(st&&isEff(st.eff,'c_atk')?st.val/100:0));
+      if(tgs.has('カエル')&&compDone.rainy&&aSt.eqS.includes('黒雲'))atk*=4;
+      if(tgs.has('ニワトリ')&&compDone.gchicken&&aSt.main==='オルニス')atk*=2;
+      compAtkSum+=atk;
+      if(tgs.has('鳥類'))birdAtkSum+=atk;
+    }
   });
   if(compDone.gcat&&eqCats>0)total+=Math.log(1+0.5*eqCats);
+  if(aSt.frogCeladon&&eqFrogs>0)total+=Math.log(1+0.25*eqFrogs)*((isTh||isSp)?1.8:1.1)+eqFrogs*0.8;
   if(isBd){
-    if(compAtkSum>0)total+=Math.log(compAtkSum+birdAtkSum*2)*1.5;
+    if(compAtkSum>0)total+=Math.log(compAtkSum+birdAtkSum*2)*1.6;
     if(aSt.birdMask&&eqBirds>=4)total+=22;
     if(compDone.bbird&&eqBirds>0)total+=Math.log(1+4*eqBirds)*0.5;
     const eggSt=starMap['エッグスロー'];
-    if(eggSt)total+=Math.log(1+eggSt.val/100)*2.5;
+    if(eggSt&&isEff(eggSt.eff,'s_dir')&&aSt.eqS.includes('エッグスロー'))total+=Math.log(1+eggSt.val/100)*2.5;
   }
-  if(isGb){
-    if(compAtkSum>0)total+=Math.log(compAtkSum)*1.6;
-    if(eqCats>0)total+=eqCats*3;
-  }
+  if(isGb&&compAtkSum>0)total+=Math.log(compAtkSum)*1.6;
   if(isTh||isSp){
     const coreNm=isTh?'雷':'悪霊召喚';
     aSt.eqS.forEach(nm=>{
@@ -366,76 +368,120 @@ function calcTotalPower(assign,slPool,skPool,cpPool,slots){
   }
   return total;
 }
-function solveHungarianMatrix(slots,pool,weightFn){
-  const n=slots.length,m=pool.length;
-  if(!n||!m)return{};
-  const sz=Math.max(n,m);
-  const w=Array.from({length:sz},()=>new Float64Array(sz));
-  for(let i=0;i<n;i++){
-    for(let j=0;j<m;j++){
-      if(canFit(slots[i],pool[j])){
-        const sc=weightFn(slots[i],pool[j]);
-        if(sc>0)w[i][j]=sc;
-      }
-    }
-  }
-  const u=new Float64Array(sz+1),v=new Float64Array(sz+1),p=new Int32Array(sz+1),way=new Int32Array(sz+1);
-  for(let i=1;i<=sz;i++){
-    p[0]=i;let j0=0;
-    const minv=new Float64Array(sz+1).fill(1e18),used=new Uint8Array(sz+1);
-    do{
-      used[j0]=1;const i0=p[j0];let delta=1e18,j1=0;
-      for(let j=1;j<=sz;j++){
-        if(!used[j]){
-          const cur=-w[i0-1][j-1]-u[i0]-v[j];
-          if(cur<minv[j]){minv[j]=cur;way[j]=j0;}
-          if(minv[j]<delta){delta=minv[j];j1=j;}
-        }
-      }
-      for(let j=0;j<=sz;j++){
-        if(used[j]){u[p[j]]+=delta;v[j]-=delta;}
-        else minv[j]-=delta;
-      }
-      j0=j1;
-    }while(p[j0]!==0);
-    do{const j1=way[j0];p[j0]=p[j1];j0=j1;}while(j0);
-  }
-  const assign={};
-  for(let j=1;j<=sz;j++){
-    const i=p[j];
-    if(i>=1&&i<=n&&j>=1&&j<=m&&w[i-1][j-1]>0){
-      assign[slots[i-1].cid+'_'+slots[i-1].s]=pool[j-1].nm;
-    }
-  }
-  return assign;
+function isUsefulSlot(st,it){
+  const e=st.eff;
+  if(e==='cd'||e==='cd_sp'||e==='sp_c')return st.cid==='fury';
+  if(e.startsWith('tag_')||isEff(e,'c_atk'))return aSt.eqC.includes(it.nm);
+  if(isEff(e,'s_dir'))return aSt.eqS.includes(it.nm);
+  return true;
 }
-function optimizeCategory(catSlots,catPool,baseAssign,slPool,skPool,cpPool,allSlots){
-  if(!catSlots.length||!catPool.length)return{};
-  let cur={};
-  for(let iter=0;iter<4;iter++){
-    const next=solveHungarianMatrix(catSlots,catPool,(st,it)=>{
-      const k=st.cid+'_'+st.s;
-      const tmp={...baseAssign,...cur};
-      for(const[tk,tnm]of Object.entries(tmp))if(tnm===it.nm&&tk!==k)delete tmp[tk];
-      tmp[k]=it.nm;
-      return calcTotalPower(tmp,slPool,skPool,cpPool,allSlots)+1000;
-    });
-    if(JSON.stringify(next)===JSON.stringify(cur))break;
-    cur=next;
+
+function optimizeAllGlobal(slots,slPool,skPool,cpPool){
+  const pools={slime:slPool,skill:skPool,comp:cpPool};
+  const gSlots=[],gPools=[];
+  ['slime','skill','comp'].forEach(t=>{
+    const sub=slots.filter(s=>s.t===t);
+    if(sub.length&&pools[t].length){gSlots.push(...sub);gPools.push(pools[t]);}
+  });
+  const n=gSlots.length;
+  if(!n)return{};
+  const slotPoolIdx=gSlots.map(s=>s.t==='slime'?0:s.t==='skill'?1:2);
+  const slotCands=gSlots.map((st,si)=>{
+    const pl=gPools[slotPoolIdx[si]],arr=[];
+    pl.forEach((it,ii)=>{if(canFit(st,it)&&isUsefulSlot(st,it))arr.push(ii);});
+    return arr;
+  });
+  const usedBy=gPools.map(pl=>new Int32Array(pl.length).fill(-1));
+  const cur=new Int32Array(n).fill(-1);
+  const toObj=()=>{
+    const o={};
+    for(let i=0;i<n;i++)if(cur[i]>=0)o[gSlots[i].cid+'_'+gSlots[i].s]=gPools[slotPoolIdx[i]][cur[i]].nm;
+    return o;
+  };
+  let curSc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
+  let bestArr=cur.slice(),bestSc=curSc;
+  for(let run=0;run<6;run++){
+    cur.fill(-1);usedBy.forEach(u=>u.fill(-1));
+    const order=Array.from({length:n},(_,i)=>i).sort(()=>Math.random()-0.5);
+    for(const si of order){
+      const pIdx=slotPoolIdx[si],cands=slotCands[si].filter(ii=>usedBy[pIdx][ii]<0);
+      if(cands.length){const pick=cands[Math.floor(Math.random()*cands.length)];cur[si]=pick;usedBy[pIdx][pick]=si;}
+    }
+    curSc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
+    if(curSc>bestSc){bestSc=curSc;bestArr=cur.slice();}
+    const steps=1600;
+    for(let stp=0;stp<steps;stp++){
+      const temp=1.5*Math.pow(0.002,stp/steps);
+      const si=Math.floor(Math.random()*n),pIdx=slotPoolIdx[si],cands=slotCands[si];
+      if(!cands.length)continue;
+      const prevIi=cur[si];
+      const nextIi=Math.random()<0.15?-1:cands[Math.floor(Math.random()*cands.length)];
+      if(nextIi===prevIi)continue;
+      const otherSi=nextIi>=0?usedBy[pIdx][nextIi]:-1;
+      if(otherSi>=0&&prevIi>=0&&!slotCands[otherSi].includes(prevIi))continue;
+      cur[si]=nextIi;if(prevIi>=0)usedBy[pIdx][prevIi]=-1;if(nextIi>=0)usedBy[pIdx][nextIi]=si;
+      if(otherSi>=0){cur[otherSi]=prevIi;if(prevIi>=0)usedBy[pIdx][prevIi]=otherSi;}
+      const nextSc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
+      if(nextSc>=curSc||Math.random()<Math.exp((nextSc-curSc)/temp)){
+        curSc=nextSc;if(curSc>bestSc){bestSc=curSc;bestArr=cur.slice();}
+      }else{
+        cur[si]=prevIi;if(nextIi>=0)usedBy[pIdx][nextIi]=-1;if(prevIi>=0)usedBy[pIdx][prevIi]=si;
+        if(otherSi>=0){cur[otherSi]=nextIi;usedBy[pIdx][nextIi]=otherSi;}
+      }
+    }
   }
-  return cur;
+  cur.set(bestArr);usedBy.forEach(u=>u.fill(-1));
+  for(let i=0;i<n;i++)if(cur[i]>=0)usedBy[slotPoolIdx[i]][cur[i]]=i;
+  curSc=bestSc;
+  let improved=true,guard=0;
+  while(improved&&guard++<30){
+    improved=false;
+    for(let i=0;i<n;i++){
+      const pIdx=slotPoolIdx[i],prevIi=cur[i];
+      for(const candIi of [-1,...slotCands[i]]){
+        if(candIi===prevIi)continue;
+        const j=candIi>=0?usedBy[pIdx][candIi]:-1;
+        if(j>=0&&prevIi>=0&&!slotCands[j].includes(prevIi))continue;
+        cur[i]=candIi;if(prevIi>=0)usedBy[pIdx][prevIi]=-1;if(candIi>=0)usedBy[pIdx][candIi]=i;
+        if(j>=0){cur[j]=prevIi;if(prevIi>=0)usedBy[pIdx][prevIi]=j;}
+        const sc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
+        if(sc>curSc+1e-9){curSc=sc;improved=true;break;}
+        cur[i]=prevIi;if(candIi>=0)usedBy[pIdx][candIi]=-1;if(prevIi>=0)usedBy[pIdx][prevIi]=i;
+        if(j>=0){cur[j]=candIi;usedBy[pIdx][candIi]=j;}
+      }
+    }
+    for(let i=0;i<n;i++){
+      const pIdx=slotPoolIdx[i];
+      for(let j=0;j<n;j++){
+        if(i===j||slotPoolIdx[j]!==pIdx||cur[j]<0||!slotCands[i].includes(cur[j]))continue;
+        for(let k=0;k<n;k++){
+          if(k===i||k===j||slotPoolIdx[k]!==pIdx||cur[k]<0||!slotCands[j].includes(cur[k]))continue;
+          const ai=cur[i],aj=cur[j],ak=cur[k];
+          if(ai>=0&&!slotCands[k].includes(ai))continue;
+          cur[i]=aj;cur[j]=ak;cur[k]=ai;
+          const sc=calcTotalPower(toObj(),slPool,skPool,cpPool,slots);
+          if(sc>curSc+1e-9){
+            usedBy[pIdx][aj]=i;usedBy[pIdx][ak]=j;if(ai>=0)usedBy[pIdx][ai]=k;
+            curSc=sc;improved=true;break;
+          }
+          cur[i]=ai;cur[j]=aj;cur[k]=ak;
+        }
+        if(improved)break;
+      }
+      if(improved)break;
+    }
+  }
+  return toObj();
 }
 async function runAstroOpt(){
   initADef();
   const pBox=$('a-prog'),pTxt=$('a-ptxt'),pFill=$('a-pfill'),rBox=$('a-res');
   pBox.classList.remove('hide');rBox.classList.add('hide');
   const updP=p=>{pTxt.textContent=`${AT('prog')} ${Math.round(p)}%`;pFill.style.width=Math.round(p)+'%';};
-  updP(15);await new Promise(r=>setTimeout(r,20));
-
+  updP(20);await new Promise(r=>setTimeout(r,20));
   const slPool=A_SLIMES.filter(([n])=>(aSt.sPr[n]??-1)>=0).map(([n,r])=>({nm:n,rar:r,typ:aSt.sTyp[n]||'森',pr:aSt.sPr[n],lv:100+(aSt.sPr[n]*20),tags:[]}));
   const skPool=A_SKILLS.filter(([n])=>(aSt.skLv[n]||0)>0).map(([n,r])=>({nm:n,rar:r,lv:aSt.skLv[n],tags:[]}));
   const cpPool=A_COMPS.filter(([n])=>(aSt.cpLv[n]||0)>0).map(([n,r,tg])=>({nm:n,rar:r,lv:aSt.cpLv[n],tags:[...tg]}));
-
   let slots=[];
   A_CONSTS.forEach(c=>{
     c.stars.forEach(st=>{
@@ -443,29 +489,19 @@ async function runAstroOpt(){
       if(lv>0)slots.push({cid:c.id,cname:c.name,bonus:c.bonus,...st,lv,val:starVal(st.eff,lv)});
     });
   });
-
   if(!slots.length){pBox.classList.add('hide');rBox.classList.remove('hide');rBox.innerHTML=AT('noStar');return;}
-
-  const slSlots=slots.filter(s=>s.t==='slime'),skSlots=slots.filter(s=>s.t==='skill'),cpSlots=slots.filter(s=>s.t==='comp');
-  let bestAssign={};
-  for(let pass=0;pass<2;pass++){
-    const aSl=optimizeCategory(slSlots,slPool,bestAssign,slPool,skPool,cpPool,slots);
-    bestAssign={...aSl,...Object.fromEntries(Object.entries(bestAssign).filter(([k])=>!slSlots.some(s=>s.cid+'_'+s.s===k)))};
-    updP(pass===0?35:70);await new Promise(r=>setTimeout(r,15));
-
-    const aSk=optimizeCategory(skSlots,skPool,bestAssign,slPool,skPool,cpPool,slots);
-    bestAssign={...aSk,...Object.fromEntries(Object.entries(bestAssign).filter(([k])=>!skSlots.some(s=>s.cid+'_'+s.s===k)))};
-    updP(pass===0?50:85);await new Promise(r=>setTimeout(r,15));
-
-    const aCp=optimizeCategory(cpSlots,cpPool,bestAssign,slPool,skPool,cpPool,slots);
-    bestAssign={...aCp,...Object.fromEntries(Object.entries(bestAssign).filter(([k])=>!cpSlots.some(s=>s.cid+'_'+s.s===k)))};
-    updP(pass===0?60:100);await new Promise(r=>setTimeout(r,15));
-  }
-
+  updP(55);await new Promise(r=>setTimeout(r,20));
+  const bestAssign=optimizeAllGlobal(slots,slPool,skPool,cpPool);
+  updP(100);await new Promise(r=>setTimeout(r,20));
   pBox.classList.add('hide');rBox.classList.remove('hide');
   const compDone={};
-  A_CONSTS.forEach(c=>{if(c.stars.length&&c.stars.every(st=>bestAssign[c.id+'_'+st.s]))compDone[c.id]=true;});
-
+  A_CONSTS.forEach(c=>{
+    if(!c.stars.length)return;
+    const allOwned=c.stars.every(st=>(aSt.stLv[c.id+'_'+st.s]||0)>0);
+    if(!allOwned)return;
+    if(c.id==='fury'){if(c.stars.every(st=>bestAssign[c.id+'_'+st.s]))compDone[c.id]=true;}
+    else compDone[c.id]=true;
+  });
   const actConsts=Object.keys(compDone).map(id=>A_CONSTS.find(c=>c.id===id));
   let out=`<div><b>${AT('compBonus')} (${actConsts.length}):</b><br><span style="font-size:12px;color:#34d399">${actConsts.length?actConsts.map(c=>`・${c.name}: ${c.bonus}`).join('<br>'):AT('none')}</span></div>`;
   A_CONSTS.forEach(c=>{
