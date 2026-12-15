@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),FB_URL='https://firebaseio.com',ADM_HASH='8579d697a47b476e4a8751811312c8225a9f706f6999c35471c539c113866c97';
+const $=id=>document.getElementById(id),FB_URL='https://firebaseio.com',ADM_KEY='蒼穹Slime#星詠み9x★슬라임7vΩ煉金術2m';
 const I18N={
   ja:{title:'スライム伝説 統合ツール',magic:'マジック理論値',gear:'武具理論値',crystal:'水晶ラッシュ (426~)',stage:'ボスHP推定',gacha:'黄金の錬金釜',astro:'占星術最適化',calc:'計算機 (拡張付)',memo:'メモ帳',chat:'チャット / 掲示板',inq:'お問い合わせ',ver:'バージョン情報・更新履歴',back:'← ホーム',mcore:'総核数 (A-Z可)',gcore:'総ハンマー数 (A-Z可)',cin:'426以降の所持水晶',sin:'ステージ数 (1~)',mcalc:'理論値を計算',gcalc:'理論値を計算',ext:'拡張機能',vname:'変数名',vval:'値 (例:10A)',vadd:'追加',mtitle:'題名',mtxt:'メモ（自動保存）',cph:'式を入力',exp:'発行＆コピー',imp:'コード復元',cph2:'引き継ぎコード出力 / 貼り付けて復元',expOk:'コピーしました',impOk:'復元しました',impErr:'無効なコード',mItems:['スタッフ','スクロール','バッグ','フラスコ','ランタン'],gItems:['月','星'],optHdr:'【最適投資】 残り:',optLv:'Lv.',optAdd:'+',optTotal:'総合火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選回数: <b>${t}回</b><br>（還元合計: <b>+${r}個</b> / 最終余り: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`エリア: <b>${area}</b><br>このステージの推定ボスHP: <b>${hp}</b><br>エリアラスボスHP: <b>${boss}</b>`,jel:'所持金ゼリー',pity:'SS確定天井まであと',pityHit:'次回SS以上確定！',pu:'ピックアップ設定 (なし / SS 3体選択)',puNone:'なし (均等)',g1:'1回召喚 (1)',g10:'10回召喚 (10)',gss:'SS出るまで',grst:'履歴リセット',gNoJel:'金ゼリーが不足しています（毎日UTC 0:00に100個補充）',gCur:'【今回の召喚結果】',gBag:'【累計獲得リスト】総召喚:',gTab0:'累計獲得リスト',gTab1:'スライム図鑑',gDex:'図鑑達成率:',gRstOk:'履歴をリセットしました'},
   en:{title:'Slime Legend Integrated Tool',magic:'Magic Item',gear:'Divine Instrument',crystal:'Crystal Rush (426+)',stage:'Boss HP Est.',gacha:'Gold Alchemy Cauldron',astro:'Astrology Optimizer',calc:'Calculator',memo:'Memo',chat:'Chat / Board',inq:'Contact / Feedback',ver:'Version & Updates',back:'← Home',mcore:'Total Cores (A-Z)',gcore:'Total Hammers (A-Z)',cin:'Crystals after 426',sin:'Stage (1+)',mcalc:'Calculate',gcalc:'Calculate',ext:'Ext',vname:'Var',vval:'Val (e.g. 10A)',vadd:'Add',mtitle:'Title',mtxt:'Memo (Auto-saved)',cph:'Enter expression',exp:'Export & Copy',imp:'Import',cph2:'Export / Paste code to restore',expOk:'Copied!',impOk:'Restored!',impErr:'Invalid code',mItems:['Staff','Scroll','Bag','Flask','Lantern'],gItems:['Moon','Star'],optHdr:'[Optimal] Rem:',optLv:'Lv.',optAdd:'+',optTotal:'Total DMG Mult: ',cryMsg:(t,r,rem)=>`Max Pulls: <b>${t}</b><br>(Refunded: <b>+${r}</b> / Rem: <b>${rem}</b>)`,stgMsg:(area,hp,boss)=>`Area: <b>${area}</b><br>Est. Stage Boss HP: <b>${hp}</b><br>Area Final Boss HP: <b>${boss}</b>`,jel:'Gold Jelly',pity:'SS slime within',pityHit:'Next pull guaranteed SS+!',pu:'Pick-Up (None / 3 SS)',puNone:'None',g1:'Summon x1 (1)',g10:'Summon x10 (10)',gss:'Until SS',grst:'Reset History',gNoJel:'Not enough Gold Jelly (Refills 100 at UTC 0:00)',gCur:'[Summon Result]',gBag:'[Total Obtained] Pulls:',gTab0:'Obtained List',gTab1:'Slime Dex',gDex:'Dex Completion:',gRstOk:'History reset'},
@@ -20,13 +20,11 @@ const HELP_TXT={
 };
 const showHelp=k=>{const d=HELP_TXT[k];if(!d)return;$('help-title').textContent=d[0];$('help-body').textContent=d[1];$('help-modal').classList.remove('hide');};
 let isAdm=false,admRawKey='';
-const sha256=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');};
-const chkAdmin=async v=>{
-  const clean=String(v||'').replace(/\s+/g,'');
+const chkAdmin=v=>{
+  const clean=String(v||'').normalize('NFC').replace(/\s+/g,'');
   if(!clean){isAdm=false;admRawKey='';if($('adm-stat'))$('adm-stat').textContent='';return;}
-  const h=await sha256(clean);
-  if(h===ADM_HASH){
-    isAdm=true;admRawKey=clean;
+  if(clean===ADM_KEY){
+    isAdm=true;admRawKey=ADM_KEY;
     if($('adm-stat'))$('adm-stat').innerHTML='<span style="color:#34d399;font-weight:700">✔ 管理者認証中 (ADMIN MODE)</span>';
     save();
   }else{
@@ -37,13 +35,16 @@ const chkAdmin=async v=>{
 const clrAdmin=()=>{isAdm=false;admRawKey='';if($('adm-key'))$('adm-key').value='';if($('adm-stat'))$('adm-stat').textContent='';save();};
 const trText=async(txt,btn)=>{
   if(!txt)return;
-  if(btn)btn.textContent='...';
+  if(btn){if(btn.dataset.orig){const el=$(btn.dataset.tid);if(el)el.textContent=btn.dataset.orig;delete btn.dataset.orig;btn.textContent='翻訳';return;}btn.dataset.orig=txt;btn.textContent='...';}
   try{
     const tl={ja:'ja',en:'en',zh:'zh-TW',ko:'ko'}[lang]||'ja';
-    const r=await fetch(`https://googleapis.com{tl}&dt=t&q=${encodeURIComponent(txt)}`);
+    const hasJa=/[\u3040-\u30ff\u4e00-\u9faf]/.test(txt),hasKo=/[\uac00-\ud7af]/.test(txt);
+    const sl=hasKo?'ko':hasJa?'ja':'en';
+    if(sl===tl){if(btn)btn.textContent='そのまま';return txt;}
+    const r=await fetch(`https://translated.net{encodeURIComponent(txt)}&langpair=${sl}|${tl}`);
     const d=await r.json();
-    const res=d[0].map(x=>x[0]).join('');
-    if(btn&&btn.dataset.tid){const el=$(btn.dataset.tid);if(el)el.textContent=res;btn.textContent='✔';}
+    const res=d?.responseData?.translatedText||txt;
+    if(btn&&btn.dataset.tid){const el=$(btn.dataset.tid);if(el)el.textContent=res;btn.textContent='原文';}
     return res;
   }catch(e){if(btn)btn.textContent='Err';}
 };
