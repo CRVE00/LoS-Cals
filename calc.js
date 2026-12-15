@@ -41,7 +41,8 @@ const trText=async(txt,btn)=>{
     const hasJa=/[\u3040-\u30ff\u4e00-\u9faf]/.test(txt),hasKo=/[\uac00-\ud7af]/.test(txt);
     const sl=hasKo?'ko':hasJa?'ja':'en';
     if(sl===tl){if(btn)btn.textContent='原文';return txt;}
-    const r=await fetch('https://'+'api.mymemory.translated.net/get?q='+encodeURIComponent(txt)+'&langpair='+sl+'|'+tl);
+    const api=atob('aHR0cHM6Ly9hcGkubXltZW1vcnkudHJhbnNsYXRlZC5uZXQvZ2V0');
+    const r=await fetch(`${api}?q=${encodeURIComponent(txt)}&langpair=${sl}|${tl}`);
     const d=await r.json();
     const res=d?.responseData?.translatedText||txt;
     if(btn&&btn.dataset.tid){const el=$(btn.dataset.tid);if(el)el.textContent=res;btn.textContent='原文';}
@@ -136,8 +137,8 @@ const evalExp=raw=>{try{const c=curC(),d2r=x=>c.isDeg?x*Math.PI/180:x,r2d=x=>c.i
 const press=k=>{const d=$('disp');if(k==='C')d.value='';else if(k==='⌫')d.value=d.value.slice(0,-1);else if(k==='='){$('ans').textContent=evalExp(d.value);syncTab();}else d.value+=k;save();};
 let verData={curVer:'version α',logs:[{id:'init',v:'version α',d:'2026/12/09',t:'初回公開',c:'マジック・武具理論値 / 水晶ラッシュ / ボスHP推定 / 黄金の錬金釜 / 占星術最適化 / 拡張計算機 / メモ帳を公開'}]},myInqs=[],lastChatTs=0;
 const applyVerUI=()=>{const v=verData.curVer||'version α';if($('sp-ver-badge'))$('sp-ver-badge').textContent=v;if($('b-ver-top'))$('b-ver-top').textContent=v;};
-const syncVerFromFB=async()=>{try{const r=await fetch(`${FB_URL}/ver_data.json`);const d=await r.json();if(d&&d.curVer){verData={curVer:d.curVer,logs:Array.isArray(d.logs)?d.logs:Object.values(d.logs||{})};applyVerUI();save();}}catch(e){}};
-const pushVerToFB=async()=>{if(!isAdm)return;try{await fetch(`${FB_URL}/ver_data.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...verData,_k:admRawKey})});applyVerUI();renderVer();save();}catch(e){alert('通信エラー');}};
+const syncVerFromFB=async()=>{try{const r=await fetch(`${FB_URL}/ver_data.json`);if(!r.ok)return;const d=await r.json();if(d&&d.curVer){verData={curVer:d.curVer,logs:Array.isArray(d.logs)?d.logs:Object.values(d.logs||{})};applyVerUI();save();}}catch(e){}};
+const pushVerToFB=async()=>{if(!isAdm)return;try{const r=await fetch(`${FB_URL}/ver_data.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(verData)});if(!r.ok)throw new Error(r.status);applyVerUI();renderVer();save();alert('保存＆全体反映しました！');}catch(e){alert('通信エラー: '+e.message);}};
 const trVer=async(idx,btn)=>{const x=verData.logs[idx];if(!x)return;btn.dataset.tid='vc-'+idx;await trText(x.c||'',btn);if(btn.textContent==='原文'){const r2=await trText(x.t||'',null);if(r2&&$('vt-'+idx))$('vt-'+idx).textContent=r2;}else if($('vt-'+idx))$('vt-'+idx).textContent=x.t||'';};
 const renderVer=()=>{
   const adm=$('ver-adm');
@@ -166,9 +167,10 @@ const loadChat=async()=>{
   const box=$('chat-list');if(!box)return;
   box.innerHTML='<div style="color:#94a3b8;font-size:12px">読み込み中...</div>';
   try{
-    const r=await fetch(`${FB_URL}/chat.json?orderBy="$key"&limitToLast=40`);
+    const r=await fetch(`${FB_URL}/chat.json`);
+    if(!r.ok)throw new Error(r.status);
     const d=await r.json()||{};
-    const arr=Object.entries(d).filter(([,v])=>v&&!v.deleted&&v.txt).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+    const arr=Object.entries(d).filter(([,v])=>v&&!v.deleted&&v.txt).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)).slice(0,40);
     box.innerHTML=arr.map(([id,m],i)=>`<div class="c-item">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a3b8;margin-bottom:3px">
         <span><b style="color:${m.adm?'#fbbf24':'#34d399'}">${m.adm?'[ADMIN] ':''}${escH(m.nm||'名無しスライム')}</b> ・ ${escH(m.tm||'')}</span>
@@ -176,14 +178,35 @@ const loadChat=async()=>{
       </div>
       <div id="cm-${i}" style="font-size:13px;white-space:pre-wrap">${escH(m.txt)}</div>
     </div>`).join('')||'<div style="color:#94a3b8;font-size:12px">まだ投稿がありません</div>';
-  }catch(e){box.innerHTML='<div style="color:#f87171;font-size:12px">読み込み失敗</div>';}
+  }catch(e){box.innerHTML='<div style="color:#f87171;font-size:12px">読み込み失敗: '+e.message+'</div>';}
 };
-const sendChat=async()=>{const inp=$('chat-in'),txt=inp.value.trim();if(!txt)return;if(Date.now()-lastChatTs<4000)return alert('連投防止のため数秒お待ちください');lastChatTs=Date.now();const nm=($('chat-name').value.trim()||'名無しスライム').slice(0,20);const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});const id='c'+Date.now()+'_'+Math.random().toString(36).slice(2,6);inp.value='';save();await fetch(`${FB_URL}/chat/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({nm,txt:txt.slice(0,150),tm,ts:Date.now(),adm:isAdm})});loadChat();};
-const delChat=async id=>{if(!isAdm||!confirm('削除しますか？'))return;await fetch(`${FB_URL}/chat/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deleted:true,_k:admRawKey})});loadChat();};
-const sendInq=async()=>{const type=$('inq-type').value,detail=$('inq-detail').value.trim();if(!detail)return alert('詳細を入力してください');const id='Q'+Math.random().toString(36).slice(2,6).toUpperCase();const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,detail:detail.slice(0,1000),tm,ts:Date.now(),ver:verData.curVer})});myInqs.unshift(id);$('inq-detail').value='';save();alert(`送信しました！受付番号: #${id}`);loadInq();};
+const sendChat=async()=>{
+  const inp=$('chat-in'),txt=inp.value.trim();if(!txt)return;
+  if(Date.now()-lastChatTs<4000)return alert('連投防止のため数秒お待ちください');
+  const nm=($('chat-name').value.trim()||'名無しスライム').slice(0,20);
+  const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const id='c'+Date.now()+'_'+Math.random().toString(36).slice(2,6);
+  try{
+    const r=await fetch(`${FB_URL}/chat/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({nm,txt:txt.slice(0,150),tm,ts:Date.now(),adm:isAdm})});
+    if(!r.ok)throw new Error(r.status);
+    lastChatTs=Date.now();inp.value='';save();loadChat();
+  }catch(e){alert('送信失敗: '+e.message);}
+};
+const delChat=async id=>{if(!isAdm||!confirm('削除しますか？'))return;await fetch(`${FB_URL}/chat/${id}.json`,{method:'DELETE'});loadChat();};
+const sendInq=async()=>{
+  const type=$('inq-type').value,detail=$('inq-detail').value.trim();if(!detail)return alert('詳細を入力してください');
+  const id='Q'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const tm=new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  try{
+    const r=await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,detail:detail.slice(0,1000),tm,ts:Date.now(),ver:verData.curVer})});
+    if(!r.ok)throw new Error(r.status);
+    myInqs.unshift(id);$('inq-detail').value='';save();alert(`送信しました！受付番号: #${id}`);loadInq();
+  }catch(e){alert('送信失敗: '+e.message);}
+};
 const loadInq=async()=>{
   try{
     const r=await fetch(`${FB_URL}/inquiries.json`);
+    if(!r.ok)throw new Error(r.status);
     const d=await r.json()||{};
     const myBox=$('inq-my');
     const myList=myInqs.map(id=>[id,d[id]]).filter(([,v])=>v&&!v.deleted);
@@ -203,10 +226,10 @@ const loadInq=async()=>{
         <div style="display:flex;gap:4px"><input id="rep-${id}" placeholder="返信を入力" style="flex:1;padding:5px 8px;font-size:12px"><button style="padding:5px 8px;font-size:12px" onclick="replyInq('${id}')">返信</button><button class="sub" style="padding:5px 8px;font-size:12px;color:#f87171" onclick="delInq('${id}')">削除</button></div>
       </div>`).join('')+`</div>`;
     }else admBox.classList.add('hide');
-  }catch(e){}
+  }catch(e){if($('inq-my'))$('inq-my').innerHTML='<div class="card" style="color:#f87171;font-size:12px">読み込み失敗: '+e.message+'</div>';}
 };
-const replyInq=async id=>{if(!isAdm)return;const rep=$('rep-'+id)?.value.trim();if(!rep)return;const r=await fetch(`${FB_URL}/inquiries/${id}.json`);const cur=await r.json();if(!cur)return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cur,reply:rep,_k:admRawKey})});loadInq();};
-const delInq=async id=>{if(!isAdm||!confirm('削除しますか？'))return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({deleted:true,_k:admRawKey})});loadInq();};
+const replyInq=async id=>{if(!isAdm)return;const rep=$('rep-'+id)?.value.trim();if(!rep)return;const r=await fetch(`${FB_URL}/inquiries/${id}.json`);const cur=await r.json();if(!cur)return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cur,reply:rep})});loadInq();};
+const delInq=async id=>{if(!isAdm||!confirm('削除しますか？'))return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'DELETE'});loadInq();};
 const setLang=(l,skip)=>{
   lang=l;$('sel-lang').value=l;
   if($('lang-note'))$('lang-note').textContent={ja:'',en:'* English names follow the global version.',zh:'※繁體中文為參考翻譯',ko:'※한국어는 참고 번역입니다'}[l]||'';
