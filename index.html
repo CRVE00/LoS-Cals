@@ -109,7 +109,7 @@ button:active{transform:scale(.98)}
     <textarea id="code-io" rows="2" style="width:100%" placeholder="引き継ぎコード出力 / 貼り付けて復元"></textarea>
     <div class="grid g2" style="margin-top:8px"><button id="b-exp" class="sub" onclick="expData()">発行＆コピー</button><button id="b-imp" class="sub" onclick="impData()">コード復元</button></div>
     <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)">
-      <div style="display:flex;gap:6px"><input id="adm-key" type="password" placeholder="管理者キー (Admin Key)" style="flex:1;padding:7px 10px;font-size:12px" oninput="chkAdmin(this.value)"><button id="b-adm-clr" class="sub" style="padding:7px 10px;font-size:12px" onclick="clrAdmin()">解除</button></div>
+      <div style="display:flex;gap:6px"><input id="adm-key" type="text" placeholder="管理者キー (Admin Key)" style="flex:1;padding:7px 10px;font-size:12px" oninput="chkAdmin(this.value)"><button id="b-adm-clr" class="sub" style="padding:7px 10px;font-size:12px" onclick="clrAdmin()">解除</button></div>
       <div id="adm-stat" style="font-size:11px;color:#94a3b8;margin-top:4px"></div>
     </div>
   </div>
