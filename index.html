@@ -7,6 +7,7 @@
 body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 50% -10%,rgba(52,211,153,.14),transparent 55%),radial-gradient(rgba(255,255,255,.065) 1px,transparent 1px);background-size:100% 100%,22px 22px;background-attachment:fixed;animation:bgDrift 18s linear infinite;color:var(--text);padding:16px 14px 32px;max-width:480px;margin:auto;line-height:1.5;font-size:14px}
 h2{margin:10px 0 14px;font-size:1.1rem;font-weight:700;letter-spacing:.02em;color:#fff;display:flex;align-items:center;gap:8px}
 h2::before{content:"";display:inline-block;width:3px;height:16px;background:var(--accent);border-radius:2px}
+.hbtn{margin-left:auto;padding:2px 9px;font-size:12px;border-radius:99px;background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.45);font-weight:700;line-height:1.4}
 button,input,select,textarea{font-family:inherit;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13.5px;transition:all .18s ease;outline:none}
 select{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:30px;font-weight:600;color:#e2e8f0;background-color:#151922;background-image:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0)),url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat,no-repeat;background-position:0 0,right 9px center;background-size:100% 100%,14px 14px;border:1px solid rgba(52,211,153,.28);border-left:3px solid #34d399;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.25)}
 select:hover{border-color:rgba(52,211,153,.65);background-color:#1a202c;box-shadow:0 0 12px rgba(52,211,153,.18)}
@@ -17,7 +18,6 @@ button:active{transform:scale(.98)}
 .sub{background:var(--surface2);color:var(--text);border:1px solid var(--border);font-weight:500}
 .sub:hover{background:#232833;border-color:var(--border-hi)}
 .grid{display:grid;gap:8px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
-
 #v-home>.grid:first-of-type{grid-template-columns:1fr;gap:8px}
 #v-home>.grid:first-of-type button{position:relative;display:flex;align-items:center;justify-content:flex-end;height:52px;padding:0 16px 0 88px;background-color:#0b0e13;color:var(--text);border:1px solid var(--border);border-radius:10px;text-align:right;font-weight:700;font-size:14px;overflow:hidden;box-shadow:none}
 #v-home>.grid:first-of-type button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:82px;background-repeat:no-repeat;background-position:left center;background-size:auto 100%;pointer-events:none}
@@ -30,8 +30,8 @@ button:active{transform:scale(.98)}
 #b-stage::before{background-image:url('icons/boss.png')}
 #b-gacha::before{background-image:url('icons/alchemy.png')}
 #b-astro::before{background-image:url('icons/astro.png')}
-#b-calc,#b-memo{padding-left:16px}
-#b-calc::before,#b-calc::after,#b-memo::before,#b-memo::after{display:none}
+#b-calc,#b-memo,#b-chat,#b-inq{padding-left:16px}
+#b-calc::before,#b-calc::after,#b-memo::before,#b-memo::after,#b-chat::before,#b-chat::after,#b-inq::before,#b-inq::after{display:none}
 .card{background:var(--surface);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border);padding:14px;border-radius:12px;margin-bottom:12px}
 .hide{display:none!important}
 .res{background:rgba(13,18,24,.9);border:1px solid var(--border-hi);border-left:3px solid var(--accent);padding:12px 14px;border-radius:8px;margin-top:12px;line-height:1.65;font-size:13.5px;word-break:break-word}
@@ -45,27 +45,28 @@ button:active{transform:scale(.98)}
 .arow input,.arow select{padding:6px 8px;font-size:13px}
 .pbar{width:100%;height:8px;background:#07090c;border:1px solid var(--border);border-radius:99px;overflow:hidden;margin:8px 0}.pfill{height:100%;background:var(--accent);width:0%;transition:width .15s}
 .dex-grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.dex-it{font-size:11px;padding:3px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface2)}.dex-it.un{opacity:.3;filter:grayscale(1)}
+.m-sec{border:1px solid rgba(255,255,255,.08);border-radius:8px;margin-bottom:6px;overflow:hidden;background:rgba(10,13,18,.65)}
+.m-hdr{display:flex;align-items:center;gap:6px;padding:8px 10px;cursor:pointer;user-select:none;font-weight:700}
+.m-hdr.lv1{font-size:15px;color:#34d399;background:rgba(52,211,153,.1)}.m-hdr.lv2{font-size:14px;color:#38bdf8;background:rgba(56,189,248,.08)}.m-hdr.lv3{font-size:13px;color:#fbbf24;background:rgba(251,191,36,.07)}
+.m-body{padding:8px 12px;font-size:13px;white-space:pre-wrap;border-top:1px solid rgba(255,255,255,.06)}
+.c-item{padding:8px 10px;border-radius:8px;background:rgba(12,15,22,.8);border:1px solid rgba(255,255,255,.07);margin-bottom:6px}
+#help-modal{position:fixed;inset:0;background:rgba(5,7,11,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10005}
 #loader{position:fixed;inset:0;background:rgba(9,11,15,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .12s ease}
 #loader.show{opacity:1;pointer-events:auto}
 .spin{width:30px;height:30px;border:2.5px solid rgba(52,211,153,.2);border-top-color:#34d399;border-radius:50%;animation:sp .6s linear infinite}
 .fx-rip{position:fixed;border-radius:50%;border:2px solid rgba(52,211,153,.85);box-shadow:0 0 12px rgba(52,211,153,.5),inset 0 0 8px rgba(255,255,255,.3);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:10000;animation:fxRip .55s cubic-bezier(.16,1,.3,1) forwards}
 .fx-shd{position:fixed;pointer-events:none;z-index:10001;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(52,211,153,.38) 55%,rgba(56,189,248,.22));border:1px solid rgba(255,255,255,.65);box-shadow:0 0 6px rgba(52,211,153,.4);will-change:transform,opacity}
-
 .sp-drop{opacity:0;transform:translateY(-130px)}
-.sp-drop.fall{animation:spDrop .62s cubic-bezier(.22,1.25,.36,1) forwards}
-@keyframes spDrop{0%{opacity:0;transform:translateY(-130px)}68%{opacity:1;transform:translateY(7px)}84%{transform:translateY(-3px)}100%{opacity:1;transform:translateY(0)}}
 #white-shock{position:fixed;width:40px;height:40px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 70%);box-shadow:0 0 40px #fff,inset 0 0 24px #fff;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;z-index:10002}
 #white-shock.boom{animation:whiteBoom .55s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes whiteBoom{0%{transform:translate(-50%,-50%) scale(0);opacity:1}70%{opacity:.85}100%{transform:translate(-50%,-50%) scale(45);opacity:0}}
 #shutter{position:fixed;inset:0;background:#000;z-index:10003;transform:translateY(-100%);pointer-events:none}
 #shutter.close{transition:transform .34s cubic-bezier(.4,0,.2,1);transform:translateY(0%)}
 #shutter.open{transition:transform .38s cubic-bezier(.4,0,.2,1);transform:translateY(100%)}
-
 @keyframes sp{to{transform:rotate(360deg)}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes pulseBtn{0%,100%{box-shadow:0 0 20px rgba(16,185,129,.45)}50%{box-shadow:0 0 34px rgba(52,211,153,.85)}}
 @keyframes bgDrift{0%{background-position:0 0,0 0}100%{background-position:0 0,44px 44px}}
 @keyframes fxRip{0%{width:0;height:0;opacity:1}100%{width:110px;height:110px;opacity:0}}
+@keyframes whiteBoom{0%{transform:translate(-50%,-50%) scale(0);opacity:1}70%{opacity:.85}100%{transform:translate(-50%,-50%) scale(45);opacity:0}}
 </style></head><body>
 <canvas id="bg-fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1"></canvas>
 <div id="white-shock"></div>
@@ -95,30 +96,85 @@ button:active{transform:scale(.98)}
     </div>
     <div id="sp-d1" class="sp-drop" style="font-size:11px;letter-spacing:.25em;color:#34d399;font-weight:700;margin-bottom:6px">LEGEND OF SLIME // SUITE</div>
     <h1 id="sp-d2" class="sp-drop" style="margin:0 0 8px;font-size:1.65rem;font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,#fff,#a7f3d0);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Legend of Slime Integrated Tool</h1>
-    <div id="sp-d3" class="sp-drop" style="font-size:12px;color:#94a3b8;margin-bottom:28px">Astrology Optimizer &amp; Theorycraft Utility <span style="color:#34d399;border:1px solid rgba(52,211,153,.4);padding:1px 7px;border-radius:99px;font-size:11px;margin-left:4px">version α</span></div>
+    <div id="sp-d3" class="sp-drop" style="font-size:12px;color:#94a3b8;margin-bottom:28px">Astrology Optimizer &amp; Theorycraft Utility <span id="sp-ver-badge" style="color:#34d399;border:1px solid rgba(52,211,153,.4);padding:1px 7px;border-radius:99px;font-size:11px;margin-left:4px">version α</span></div>
     <button type="button" id="btn-start" class="sp-drop" onclick="startApp(event)" style="padding:14px 48px;font-size:15px;letter-spacing:.18em;border-radius:99px;box-shadow:0 0 24px rgba(16,185,129,.45);cursor:pointer;position:relative;z-index:5">START</button>
   </div>
 </div>
 <div id="v-home">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px"><h2 id="t-title" style="margin:0">スライム伝説 統合ツール</h2><button class="sub" style="padding:4px 10px;font-size:12px;color:#34d399;border-color:rgba(52,211,153,.35)" onclick="go('ver')">version α</button></div>
-  <div class="grid"><button id="b-magic" onclick="go('magic')">マジック理論値</button><button id="b-gear" onclick="go('gear')">武具理論値</button><button id="b-crystal" onclick="go('crystal')">水晶ラッシュ (426~)</button><button id="b-stage" onclick="go('stage')">ボスHP推定</button><button id="b-gacha" onclick="go('gacha')">黄金の錬金釜</button><button id="b-astro" onclick="go('astro')">占星術最適化</button><button id="b-calc" onclick="go('calc')">計算機 (拡張付)</button><button id="b-memo" onclick="go('memo')">メモ帳</button></div>
-  <div class="card" style="margin-top:12px"><div class="row"><span>Language</span><select id="sel-lang" onchange="setLang(this.value)"><option value="ja">日本語</option><option value="en">English</option><option value="zh">繁體中文</option><option value="ko">한국어</option></select></div><div id="lang-note" style="font-size:11px;color:#94a3b8;margin-bottom:8px"></div><textarea id="code-io" rows="2" style="width:100%" placeholder="引き継ぎコード出力 / 貼り付けて復元"></textarea><div class="grid g2" style="margin-top:8px"><button id="b-exp" class="sub" onclick="expData()">発行＆コピー</button><button id="b-imp" class="sub" onclick="impData()">コード復元</button></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px"><h2 id="t-title" style="margin:0">スライム伝説 統合ツール</h2><button id="b-ver-top" class="sub" style="padding:4px 10px;font-size:12px;color:#34d399;border-color:rgba(52,211,153,.35)" onclick="go('ver')">version α</button></div>
+  <div class="grid"><button id="b-magic" onclick="go('magic')">マジック理論値</button><button id="b-gear" onclick="go('gear')">武具理論値</button><button id="b-crystal" onclick="go('crystal')">水晶ラッシュ (426~)</button><button id="b-stage" onclick="go('stage')">ボスHP推定</button><button id="b-gacha" onclick="go('gacha')">黄金の錬金釜</button><button id="b-astro" onclick="go('astro')">占星術最適化</button><button id="b-calc" onclick="go('calc')">計算機 (拡張付)</button><button id="b-memo" onclick="go('memo')">メモ帳</button><button id="b-chat" onclick="go('chat')">チャット / 掲示板</button><button id="b-inq" onclick="go('inq')">お問い合わせ</button></div>
+  <div class="card" style="margin-top:12px">
+    <div class="row"><span>Language</span><select id="sel-lang" onchange="setLang(this.value)"><option value="ja">日本語</option><option value="en">English</option><option value="zh">繁體中文</option><option value="ko">한국어</option></select></div>
+    <div id="lang-note" style="font-size:11px;color:#94a3b8;margin-bottom:8px"></div>
+    <textarea id="code-io" rows="2" style="width:100%" placeholder="引き継ぎコード出力 / 貼り付けて復元"></textarea>
+    <div class="grid g2" style="margin-top:8px"><button id="b-exp" class="sub" onclick="expData()">発行＆コピー</button><button id="b-imp" class="sub" onclick="impData()">コード復元</button></div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)">
+      <div style="display:flex;gap:6px"><input id="adm-key" type="password" placeholder="管理者キー (Admin Key)" style="flex:1;padding:7px 10px;font-size:12px" oninput="chkAdmin(this.value)"><button id="b-adm-clr" class="sub" style="padding:7px 10px;font-size:12px" onclick="clrAdmin()">解除</button></div>
+      <div id="adm-stat" style="font-size:11px;color:#94a3b8;margin-top:4px"></div>
+    </div>
+  </div>
 </div>
-<div id="v-magic" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-magic">マジックアイテム理論値</h2><div class="card"><div class="row"><span id="l-mcore">総核数 (A-Z可)</span><input id="m-core" value="1000" oninput="save()"></div><div id="m-inputs"></div><button id="b-mcalc" style="width:100%" onclick="calcOpt('m')">理論値を計算</button><div id="m-res" class="res hide"></div></div></div>
-<div id="v-gear" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-gear">武具理論値</h2><div class="card"><div class="row"><span id="l-gcore">総ハンマー数 (A-Z可)</span><input id="g-core" value="1000" oninput="save()"></div><div id="g-inputs"></div><button id="b-gcalc" style="width:100%" onclick="calcOpt('g')">理論値を計算</button><div id="g-res" class="res hide"></div></div></div>
-<div id="v-crystal" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-crystal">水晶ラッシュ (426個以降)</h2><div class="card"><div class="row"><span id="l-cin">426以降の所持水晶</span><input id="c-in" value="100" oninput="calcCry()"></div><div id="c-res" class="res"></div></div></div>
-<div id="v-stage" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-stage">ボスHP推定</h2><div class="card"><div class="row"><span id="l-sin">ステージ数 (1~)</span><input id="s-in" value="1000" oninput="calcStg()"></div><div id="s-res" class="res"></div></div></div>
-<div id="v-gacha" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-gacha">黄金の錬金釜</h2><div class="card"><div class="row" style="margin-bottom:6px"><b id="g-jel">所持金ゼリー: 100</b><span id="g-utc" style="font-size:12px;color:#94a3b8"></span></div><div id="g-pity" style="font-size:13px;color:#fb7185;margin-bottom:8px"></div><div class="card" style="padding:8px;margin-bottom:8px;background:rgba(10,12,16,.6)"><div id="l-pu" style="font-size:12px;color:#94a3b8;margin-bottom:4px">ピックアップ設定 (なし / SS 3体選択)</div><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:4px"><select id="pu0" onchange="setPu()"></select><select id="pu1" onchange="setPu()"></select><select id="pu2" onchange="setPu()"></select></div></div><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px"><button id="b-g1" onclick="pullG(1)">1回召喚 (1)</button><button id="b-g10" onclick="pullG(10)">10回召喚 (10)</button><button id="b-gss" onclick="pullG(-1)">SS出るまで</button></div><div id="g-cur" class="res hide"></div><div class="grid g2" style="margin-top:8px"><button id="gtab-0" class="sub atab act" onclick="setGTab(0)">累計獲得リスト</button><button id="gtab-1" class="sub atab" onclick="setGTab(1)">スライム図鑑</button></div><div id="g-bag" class="res" style="margin-top:6px"></div><button id="b-grst" class="sub" style="width:100%;margin-top:8px" onclick="rstG()">履歴リセット</button></div></div>
-<div id="v-astro" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-astro">占星術最適化</h2><div class="grid g4" style="margin-bottom:8px"><button id="atab-0" class="sub atab act" onclick="setATab(0)">①編成・軸</button><button id="atab-1" class="sub atab" onclick="setATab(1)">②星座・星Lv</button><button id="atab-2" class="sub atab" onclick="setATab(2)">③所持育成</button><button id="atab-3" class="sub atab" onclick="setATab(3)">④最適計算</button></div><div id="astro-body"></div></div>
+<div id="v-magic" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-magic">マジックアイテム理論値</span><button class="hbtn" onclick="showHelp('magic')">？</button></h2><div class="card"><div class="row"><span id="l-mcore">総核数 (A-Z可)</span><input id="m-core" value="1000" oninput="save()"></div><div id="m-inputs"></div><button id="b-mcalc" style="width:100%" onclick="calcOpt('m')">理論値を計算</button><div id="m-res" class="res hide"></div></div></div>
+<div id="v-gear" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-gear">武具理論値</span><button class="hbtn" onclick="showHelp('gear')">？</button></h2><div class="card"><div class="row"><span id="l-gcore">総ハンマー数 (A-Z可)</span><input id="g-core" value="1000" oninput="save()"></div><div id="g-inputs"></div><button id="b-gcalc" style="width:100%" onclick="calcOpt('g')">理論値を計算</button><div id="g-res" class="res hide"></div></div></div>
+<div id="v-crystal" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-crystal">水晶ラッシュ (426個以降)</span><button class="hbtn" onclick="showHelp('crystal')">？</button></h2><div class="card"><div class="row"><span id="l-cin">426以降の所持水晶</span><input id="c-in" value="100" oninput="calcCry()"></div><div id="c-res" class="res"></div></div></div>
+<div id="v-stage" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-stage">ボスHP推定</span><button class="hbtn" onclick="showHelp('stage')">？</button></h2><div class="card"><div class="row"><span id="l-sin">ステージ数 (1~)</span><input id="s-in" value="1000" oninput="calcStg()"></div><div id="s-res" class="res"></div></div></div>
+<div id="v-gacha" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-gacha">黄金の錬金釜</span><button class="hbtn" onclick="showHelp('gacha')">？</button></h2><div class="card"><div class="row" style="margin-bottom:6px"><b id="g-jel">所持金ゼリー: 100</b><span id="g-utc" style="font-size:12px;color:#94a3b8"></span></div><div id="g-pity" style="font-size:13px;color:#fb7185;margin-bottom:8px"></div><div class="card" style="padding:8px;margin-bottom:8px;background:rgba(10,12,16,.6)"><div id="l-pu" style="font-size:12px;color:#94a3b8;margin-bottom:4px">ピックアップ設定 (なし / SS 3体選択)</div><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:4px"><select id="pu0" onchange="setPu()"></select><select id="pu1" onchange="setPu()"></select><select id="pu2" onchange="setPu()"></select></div></div><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px"><button id="b-g1" onclick="pullG(1)">1回召喚 (1)</button><button id="b-g10" onclick="pullG(10)">10回召喚 (10)</button><button id="b-gss" onclick="pullG(-1)">SS出るまで</button></div><div id="g-cur" class="res hide"></div><div class="grid g2" style="margin-top:8px"><button id="gtab-0" class="sub atab act" onclick="setGTab(0)">累計獲得リスト</button><button id="gtab-1" class="sub atab" onclick="setGTab(1)">スライム図鑑</button></div><div id="g-bag" class="res" style="margin-top:6px"></div><button id="b-grst" class="sub" style="width:100%;margin-top:8px" onclick="rstG()">履歴リセット</button></div></div>
+<div id="v-astro" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-astro">占星術最適化</span><button class="hbtn" onclick="showHelp('astro')">？</button></h2><div class="grid g4" style="margin-bottom:8px"><button id="atab-0" class="sub atab act" onclick="setATab(0)">①編成・軸</button><button id="atab-1" class="sub atab" onclick="setATab(1)">②星座・星Lv</button><button id="atab-2" class="sub atab" onclick="setATab(2)">③所持育成</button><button id="atab-3" class="sub atab" onclick="setATab(3)">④最適計算</button></div><div id="astro-body"></div></div>
 <div id="v-calc" class="hide">
-  <div class="row"><button class="sub b-back" onclick="go('home')">← ホーム</button><div><button class="sub" id="btn-deg" onclick="toggleDeg()">RAD</button> <button class="sub" id="btn-fmt" onclick="toggleFmt()">表記: A-Z</button> <button class="sub" id="btn-ext" onclick="toggleExt()">拡張機能</button></div></div>
+  <div class="row"><button class="sub b-back" onclick="go('home')">← ホーム</button><div><button class="sub" id="btn-deg" onclick="toggleDeg()">RAD</button> <button class="sub" id="btn-fmt" onclick="toggleFmt()">表記: A-Z</button> <button class="sub" id="btn-ext" onclick="toggleExt()">拡張機能</button> <button class="hbtn" onclick="showHelp('calc')">？</button></div></div>
   <div id="calc-tabs" style="display:flex;gap:4px;overflow-x:auto;margin-bottom:6px;padding-bottom:2px"></div>
   <div class="card"><input id="disp" placeholder="式を入力" oninput="save()"><div id="ans">0</div><div id="ext-panel" class="hide" style="margin-bottom:8px;border-bottom:1px solid #333;padding-bottom:8px"><div id="ext-btns" class="grid g5" style="margin-bottom:6px"></div><div class="row"><input id="v-name" placeholder="変数名" style="width:28%"><input id="v-val" placeholder="値 (例:10A)" style="width:48%"><button id="b-vadd" onclick="addVar()" style="width:22%">追加</button></div><div id="var-list"></div></div><div id="std-btns" class="grid g4"></div></div>
 </div>
-<div id="v-memo" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-memo">メモ帳</h2><div class="card"><div class="row"><select id="memo-sel" style="width:42%" onchange="selMemo(+this.value)"></select><input id="memo-title" style="width:56%" placeholder="題名" oninput="updMemo()"></div><textarea id="memo-txt" rows="13" style="width:100%" placeholder="メモ（自動保存）" oninput="updMemo()"></textarea></div></div>
-<div id="v-ver" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2 id="t-ver">バージョン情報・更新履歴</h2><div class="card" id="ver-list"></div></div>
+<div id="v-memo" class="hide">
+  <button class="sub b-back" onclick="go('home')">← ホーム</button>
+  <h2><span id="t-memo">メモ帳</span><button class="hbtn" onclick="showHelp('memo')">？</button></h2>
+  <div class="card">
+    <div class="row"><select id="memo-sel" style="width:42%" onchange="selMemo(+this.value)"></select><input id="memo-title" style="width:56%" placeholder="題名" oninput="updMemo()"></div>
+    <div class="grid g2" style="margin-bottom:8px"><button id="m-mode-edit" class="sub atab act" onclick="setMemoMode('edit')">編集</button><button id="m-mode-view" class="sub atab" onclick="setMemoMode('view')">閲覧 (折りたたみ)</button></div>
+    <div id="memo-edit-box">
+      <div class="grid g3" style="margin-bottom:6px"><button class="sub" style="padding:5px;font-size:12px" onclick="insHead(1)">+ 大見出し</button><button class="sub" style="padding:5px;font-size:12px" onclick="insHead(2)">+ 中見出し</button><button class="sub" style="padding:5px;font-size:12px" onclick="insHead(3)">+ 小見出し</button></div>
+      <textarea id="memo-txt" rows="12" style="width:100%" placeholder="メモ（自動保存）" oninput="updMemo()"></textarea>
+    </div>
+    <div id="memo-view-box" class="hide">
+      <div class="grid g2" style="margin-bottom:8px"><button class="sub" style="padding:5px;font-size:12px" onclick="foldAllMemo(false)">すべて開く</button><button class="sub" style="padding:5px;font-size:12px" onclick="foldAllMemo(true)">すべて閉じる</button></div>
+      <div id="memo-render"></div>
+    </div>
+  </div>
+</div>
+<div id="v-chat" class="hide">
+  <button class="sub b-back" onclick="go('home')">← ホーム</button>
+  <h2><span id="t-chat">チャット / 掲示板</span><button class="hbtn" onclick="showHelp('chat')">？</button></h2>
+  <div class="card">
+    <div style="display:flex;gap:6px;margin-bottom:8px"><input id="chat-name" placeholder="名前 (未入力で名無し)" style="width:48%" oninput="save()"><button id="b-cref" class="sub" style="width:52%" onclick="loadChat()">最新に更新</button></div>
+    <div style="display:flex;gap:6px"><input id="chat-in" maxlength="150" placeholder="メッセージ (150文字まで)" style="flex:1"><button id="b-csend" onclick="sendChat()">送信</button></div>
+    <div id="chat-list" style="margin-top:10px;max-height:380px;overflow-y:auto"></div>
+  </div>
+</div>
+<div id="v-inq" class="hide">
+  <button class="sub b-back" onclick="go('home')">← ホーム</button>
+  <h2><span id="t-inq">お問い合わせ</span><button class="hbtn" onclick="showHelp('inq')">？</button></h2>
+  <div class="card">
+    <div class="row"><span id="l-itype">種類</span><select id="inq-type"><option value="要望">要望</option><option value="バグ">バグ</option><option value="その他">その他</option></select></div>
+    <textarea id="inq-detail" rows="4" style="width:100%;margin-bottom:8px" placeholder="詳細を入力してください"></textarea>
+    <button id="b-isend" style="width:100%" onclick="sendInq()">送信する</button>
+  </div>
+  <div id="inq-my"></div>
+  <div id="inq-adm" class="hide"></div>
+</div>
+<div id="v-ver" class="hide">
+  <button class="sub b-back" onclick="go('home')">← ホーム</button>
+  <h2><span id="t-ver">バージョン情報・更新履歴</span><button class="hbtn" onclick="showHelp('ver')">？</button></h2>
+  <div id="ver-adm" class="card hide"></div>
+  <div class="card" id="ver-list"></div>
+</div>
+<div id="help-modal" class="hide" onclick="if(event.target===this)this.classList.add('hide')">
+  <div class="card" style="width:100%;max-width:420px;margin:0;border-color:var(--accent)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="help-title" style="color:#34d399;font-size:15px"></b><button class="sub" style="padding:3px 10px;font-size:12px" onclick="$('help-modal').classList.add('hide')">×</button></div>
+    <div id="help-body" style="font-size:13px;line-height:1.65;white-space:pre-wrap;color:#e2e8f0"></div>
+  </div>
+</div>
 <div id="loader"><div class="spin"></div><div style="font-size:11px;letter-spacing:.12em;color:#34d399;font-weight:700">LOADING...</div></div>
-<script src="calc.js?v=25"></script><script src="astro.js?v=15"></script><script src="lang.js?v=10"></script>
+<script src="calc.js?v=26"></script><script src="astro.js?v=16"></script><script src="lang.js?v=10"></script>
 <script>
 function spawnFx(x,y,cnt=9,big=false){
   const r=document.createElement('div');
@@ -136,16 +192,12 @@ function spawnFx(x,y,cnt=9,big=false){
     setTimeout(()=>s.remove(),660);
   }
 }
-
 (function(){
   const gid=id=>document.getElementById(id);
   const box=gid('boot-box'),bar=gid('boot-bar'),pct=gid('boot-pct'),msg=gid('boot-msg'),rdy=gid('splash-ready');
   if(!box||!bar||!rdy)return;
   const ids=['sp-d0','sp-d1','sp-d2','sp-d3','btn-start'];
-  ids.forEach(id=>{
-    const el=gid(id);
-    if(el){el.classList.remove('sp-drop');el.style.opacity='0';el.style.transform='translateY(-140px)';}
-  });
+  ids.forEach(id=>{const el=gid(id);if(el){el.classList.remove('sp-drop');el.style.opacity='0';el.style.transform='translateY(-140px)';}});
   const msgs=['INITIALIZING ASTROLOGY ENGINE...','LOADING SLIME & SKILL DATABASE...','SYNCING CONSTELLATION TABLES...','CALIBRATING THEORYCRAFT CORE...','FINALIZING SYSTEM...'];
   let cur=0;
   const iv=setInterval(()=>{
@@ -156,18 +208,9 @@ function spawnFx(x,y,cnt=9,big=false){
       bar.style.background='linear-gradient(90deg,#34d399,#fef08a,#ffffff)';
       pct.style.color='#fef08a';
       setTimeout(()=>{
-        box.style.display='none';
-        rdy.classList.remove('hide');
-        rdy.style.display='flex';
+        box.style.display='none';rdy.classList.remove('hide');rdy.style.display='flex';
         ids.forEach((id,idx)=>{
-          setTimeout(()=>{
-            const el=gid(id);
-            if(el){
-              el.style.transition='transform 0.55s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.35s ease';
-              el.style.opacity='1';
-              el.style.transform='translateY(0px)';
-            }
-          },idx*95);
+          setTimeout(()=>{const el=gid(id);if(el){el.style.transition='transform 0.55s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.35s ease';el.style.opacity='1';el.style.transform='translateY(0px)';}},idx*95);
         });
       },180);
     }else{
@@ -176,47 +219,20 @@ function spawnFx(x,y,cnt=9,big=false){
     }
   },35);
 })();
-
 let appStarted=false;
 function startApp(e){
-  if(appStarted)return;
-  appStarted=true;
+  if(appStarted)return;appStarted=true;
   const sw=document.getElementById('white-shock'),sh=document.getElementById('shutter'),sp=document.getElementById('v-splash');
   const rect=e&&e.currentTarget?e.currentTarget.getBoundingClientRect():null;
-  if(sw){
-    sw.style.left=(rect?rect.left+rect.width/2:innerWidth/2)+'px';
-    sw.style.top=(rect?rect.top+rect.height/2:innerHeight*0.6)+'px';
-    sw.classList.add('boom');
-  }
-  setTimeout(()=>{
-    if(sh)sh.classList.add('close');
-    setTimeout(()=>{
-      if(sp)sp.remove();
-      if(sh){
-        sh.classList.remove('close');
-        sh.classList.add('open');
-        setTimeout(()=>sh.remove(),420);
-      }
-    },360);
-  },220);
+  if(sw){sw.style.left=(rect?rect.left+rect.width/2:innerWidth/2)+'px';sw.style.top=(rect?rect.top+rect.height/2:innerHeight*0.6)+'px';sw.classList.add('boom');}
+  setTimeout(()=>{if(sh)sh.classList.add('close');setTimeout(()=>{if(sp)sp.remove();if(sh){sh.classList.remove('close');sh.classList.add('open');setTimeout(()=>sh.remove(),420);}},360);},220);
 }
-
 (function(){
   const cv=document.getElementById('bg-fx');if(!cv)return;
   const ctx=cv.getContext('2d');let w,h;
   const rsz=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight;};rsz();addEventListener('resize',rsz);
   const pts=Array.from({length:28},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.2,vy:-.18-Math.random()*.35,vx:(Math.random()-.5)*.2,a:.15+Math.random()*.45}));
-  const loop=()=>{
-    ctx.clearRect(0,0,w,h);
-    for(const p of pts){
-      p.x+=p.vx;p.y+=p.vy;
-      if(p.y<-10){p.y=h+10;p.x=Math.random()*w;}
-      if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(52,211,153,${p.a})`;ctx.fill();
-    }
-    requestAnimationFrame(loop);
-  };
+  const loop=()=>{ctx.clearRect(0,0,w,h);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=h+10;p.x=Math.random()*w;}if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(52,211,153,${p.a})`;ctx.fill();}requestAnimationFrame(loop);};
   loop();
 })();
 document.addEventListener('pointerdown',e=>spawnFx(e.clientX,e.clientY,9,false),{passive:true});
