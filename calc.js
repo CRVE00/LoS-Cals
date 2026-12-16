@@ -235,11 +235,11 @@ const delInq=async id=>{if(!isAdm||!confirm('削除しますか？'))return;awai
 /* === 外伝計算 (Gaiden Calculator) === */
 const GAI_S_BASE=411.24444444444447,GAI_S_STEP=1232/15;
 const GAI_SS_BASE=1969.5216666666668,GAI_SS_STEP=5908.75/15;
-const gaiCompAtk=(rk,lv)=>{const l=Math.max(1,Math.min(100,parseInt(lv)||1));if(rk==='S')return GAI_S_BASE+GAI_S_STEP*(l-1);if(rk==='SS')return GAI_SS_BASE+GAI_SS_STEP*(l-1);return 0;};
+const gaiCompAtk=(rk,lv)=>{const n=parseInt(lv);if(isNaN(n)||n<=0)return 0;const l=Math.min(100,n);if(rk==='S')return GAI_S_BASE+GAI_S_STEP*(l-1);if(rk==='SS')return GAI_SS_BASE+GAI_SS_STEP*(l-1);return 0;};
 let gaiSt={slimes:[{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100}],skillSum:'14900',ownEffs:[{val:'0'}],stat:'0',relOwn:'0',relStatue:'0',relMask:'0',relBook:'0',bonuses:[{val:'0'}]};
 const renderGai=()=>{
   const sBox=$('gai-slimes');if(!sBox)return;
-  sBox.innerHTML=gaiSt.slimes.map((s,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:24%;font-size:13px">${i+1}体目</span><select style="width:42%" onchange="gaiSt.slimes[${i}].rk=this.value;calcGai()"><option value="SS" ${s.rk==='SS'?'selected':''}>SS (ジニ/コムリド)</option><option value="S" ${s.rk==='S'?'selected':''}>S (ヘマー)</option><option value="NONE" ${s.rk==='NONE'?'selected':''}>なし</option></select><input type="number" min="1" max="100" value="${s.lv}" style="width:30%" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;calcGai()"></div>`).join('');
+  sBox.innerHTML=gaiSt.slimes.map((s,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:24%;font-size:13px">${i+1}体目</span><select style="width:42%" onchange="gaiSt.slimes[${i}].rk=this.value;calcGai()"><option value="SS" ${s.rk==='SS'?'selected':''}>SS</option><option value="S" ${s.rk==='S'?'selected':''}>S</option><option value="NONE" ${s.rk==='NONE'?'selected':''}>なし</option></select><input type="number" min="0" max="100" value="${s.lv}" style="width:30%" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;calcGai()"></div>`).join('');
   const oBox=$('gai-own-list');
   if(oBox)oBox.innerHTML=gaiSt.ownEffs.map((o,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:36%;font-size:13px">所持効果 ${i+1}</span><input value="${escH(o.val??'0')}" style="width:48%" placeholder="n (%)" oninput="gaiSt.ownEffs[${i}].val=this.value;calcGai()"><button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiOwn(${i})">×</button></div>`).join('');
   const bBox=$('gai-bonus-list');
