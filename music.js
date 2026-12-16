@@ -2,7 +2,7 @@
 (function(){
   const INIT_BGM_SRC = '亡き世界の子守歌.mp3';
   const INIT_BGM_TITLE = '亡き世界の子守歌';
-  const M_KEY = 'slime_music_v6';
+  const M_KEY = 'slime_music_v7';
 
   let tracks = [{ id: 'init_bgm', type: 'audio', title: INIT_BGM_TITLE, src: INIT_BGM_SRC }];
   let curIdx = 0;
@@ -11,8 +11,6 @@
   let preloadPromise = null;
   const audioEl = new Audio();
   audioEl.preload = 'auto';
-  let ytPlayer = null;
-  let ytReady = false;
 
   function preloadDefaultAudio(){
     if(cachedBlobUrl) return Promise.resolve(cachedBlobUrl);
@@ -66,8 +64,8 @@
       .pl-badge.yt{background:rgba(248,113,113,.2);color:#f87171;border:1px solid rgba(248,113,113,.4)}
       .pl-badge.sp{background:rgba(52,211,153,.2);color:#34d399;border:1px solid rgba(52,211,153,.4)}
       .pl-badge.au{background:rgba(56,189,248,.2);color:#38bdf8;border:1px solid rgba(56,189,248,.4)}
-      #embed-box{margin-top:6px;border-radius:8px;overflow:hidden}
-      #embed-box iframe{width:100%;height:80px;border:none;display:block}
+      #embed-box{margin-top:6px;border-radius:8px;overflow:hidden;background:#000}
+      #embed-box iframe{width:100%;height:96px;border:none;display:block}
     `;
     document.head.appendChild(style);
 
@@ -184,8 +182,9 @@
       ff.classList.add('hide');
       pl.classList.add('hide');
       emb.classList.remove('hide');
-      emb.innerHTML = `<iframe src="https://youtube.com{tr.mediaId}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-      document.body.style.paddingBottom = '136px';
+      const ytUrl = ['https:/', 'https://youtube.com', 'embed', tr.mediaId].join('/') + '?autoplay=1&playsinline=1&rel=0';
+      emb.innerHTML = `<iframe src="${ytUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      document.body.style.paddingBottom = '152px';
       isPlaying = true;
       updateBarUI();
     } else if(tr.type === 'spotify'){
@@ -194,8 +193,9 @@
       ff.classList.add('hide');
       pl.classList.add('hide');
       emb.classList.remove('hide');
-      emb.innerHTML = `<iframe src="https://spotify.com{tr.spKind}/${tr.mediaId}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-      document.body.style.paddingBottom = '136px';
+      const spUrl = ['https:/', 'https://spotify.com', 'embed', tr.spKind, tr.mediaId].join('/') + '?utm_source=generator&theme=0';
+      emb.innerHTML = `<iframe src="${spUrl}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      document.body.style.paddingBottom = '152px';
       isPlaying = true;
       updateBarUI();
     }
