@@ -12,7 +12,7 @@ const HELP_TXT={
   stage:['ボスHP推定','ステージ番号を入力すると、該当エリア名・そのステージの推定ボスHP・エリア最終ボスのHPを指数補間で算出します。'],
   gacha:['黄金の錬金釜','毎日UTC 0:00に100個補充される金ゼリーを使って召喚シミュレーションができます。SS3体ピックアップ設定や100連天井、獲得図鑑も完備しています。'],
   astro:['占星術最適化','①ビルド軸と装備枠、②各星座の星Lv、③所持スライム/スキル/仲間を入力し、④で約10秒間の超精密探索（焼きなまし法＋全交換収束）を実行して最大倍率の配置を導きます。'],
-  gaiden:['外伝計算','1〜5体目のスライムランク(S/SS)とLvから仲間の攻撃力合計を算出し、固有スキル合計・所持効果(攻撃/クリダメ)・ステータス・遺物所持効果・遺物効果(彫刻像/キツネの仮面/怪しい本)・ボーナスの積をすべて掛け合わせて外伝の総合火力倍率を計算します。'],
+  gaiden:['外伝計算','1〜5体目のスライム（レア度・所持効果・Lv）・固有スキル合計・ゴールド強化・遺物所持効果・遺物効果・主人公効果・ボーナスを入力して最終ダメージを計算します。'],
   calc:['計算機 (拡張付)','A-Z単位（10A, 2.5Bなど）や × / ÷ 記号、関数（sin, log, √, ^, !）、カスタム変数登録、複数タブ切り替えに対応した関数電卓です。'],
   memo:['メモ帳','10個のメモを自動保存できます。「+ 大見出し」「+ 中見出し」「+ 小見出し」で階層を作り、「閲覧 (折りたたみ)」タブに切り替えると見出しごとに開閉できます。'],
   chat:['チャット / 掲示板','ログイン不要のリアルタイム掲示板です。名前は自動保存され、外国語の投稿は「[翻訳]」ボタンで現在の言語に翻訳できます。'],
@@ -93,8 +93,34 @@ const AREAS=[
 [3601,3700,'大昔🦖','1.9CC'],[3701,3800,'月明かり葦森🎑','1.91CE'],[3801,3900,'スイカ畑🍉','1.91CG'],[3901,4000,'プール🛟','1.92CI'],[4001,4100,'遊園地🎡','1.92CK'],
 [4101,4200,'パフォーマンスステージ🎤',''],[4201,4300,'都市🏢',''],[4301,4400,'実験室⚗️','']
 ];
-const EST_BOSS=s=>{if(s>4100)return 1.92e153*Math.pow(1000003.08,(s-4100)/100);let prev=[0,1],next=null;for(const a of AREAS){if(a[3]){const v=pNum(a[3]);if(s<=a[1]){next=[a[1],v];break;}prev=[a[1],v];}}if(!next)return prev[1];const t=(s-prev[0])/(next[0]-prev[0]);return prev[1]*Math.pow(next[1]/prev[1],t);};
-const calcStg=()=>{const s=Math.max(1,parseInt($('s-in').value)||1);let ai=AREAS.findIndex(a=>s>=a[0]&&s<=a[1]),aName='',bEnd=0;if(ai>=0){const a=AREAS[ai];aName=`${ai+1}. ${a[2]} (${a[0]}~${a[1]})`;bEnd=a[1];}else{const idx=Math.floor((s-1)/100)+1,st=(idx-1)*100+1,ed=idx*100;aName=`${idx}. 未知エリア (${st}~${ed})`;bEnd=ed;}const hp=EST_BOSS(s),boss=EST_BOSS(bEnd);$('s-res').innerHTML=T('stgMsg')(aName,fNum(hp),fNum(boss));};
+const EST_BOSS=s=>{
+  if(s>4100){
+    const steps=(s-4100)/100;
+    const log10Val=Math.log10(1.92)+189+steps*6.000001337;
+    const idx=Math.min(Math.floor(log10Val/3),EXT_SFX.length-1);
+    const mant=Math.pow(10,log10Val-idx*3);
+    return Number(mant.toFixed(3))+EXT_SFX[idx];
+  }
+  let prev=[0,1],next=null;
+  for(const a of AREAS){
+    if(a[3]){
+      const v=pNum(a[3]);
+      if(s<=a[1]){next=[a[1],v];break;}
+      prev=[a[1],v];
+    }
+  }
+  const val=!next?prev[1]:prev[1]*Math.pow(next[1]/prev[1],(s-prev[0])/(next[0]-prev[0]));
+  return fNum(val);
+};
+const calcStg=()=>{
+  const el=$('s-in'),res=$('s-res');if(!el||!res)return;
+  const s=Math.max(1,parseInt(el.value)||1);
+  let ai=AREAS.findIndex(a=>s>=a[0]&&s<=a[1]),aName='',bEnd=0;
+  if(ai>=0){const a=AREAS[ai];aName=`${ai+1}. ${a[2]} (${a[0]}~${a[1]})`;bEnd=a[1];}
+  else{const off=Math.floor((s-4401)/100),idx=56+off,st=4401+off*100,ed=st+99;aName=`${idx}. 未知エリア (${st}~${ed})`;bEnd=ed;}
+  res.innerHTML=T('stgMsg')(aName,EST_BOSS(s),EST_BOSS(bEnd));
+  save();
+};
 
 let cTabs=[{name:'タブ1',disp:'',ans:'0',vars:{},isDeg:false,fmtMode:0}],curTab=0,isExt=false,memos=Array.from({length:10},(_,i)=>({t:`メモ${i+1}`,c:'',folds:{}})),curMemo=0,memoMode='edit';
 const curC=()=>cTabs[curTab],syncTab=()=>{const c=curC();if(!c)return;c.disp=$('disp').value;c.ans=$('ans').textContent;};
@@ -232,42 +258,135 @@ const loadInq=async()=>{
 };
 const replyInq=async id=>{if(!isAdm)return;const rep=$('rep-'+id)?.value.trim();if(!rep)return;const r=await fetch(`${FB_URL}/inquiries/${id}.json`);const cur=await r.json();if(!cur)return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cur,reply:rep})});loadInq();};
 const delInq=async id=>{if(!isAdm||!confirm('削除しますか？'))return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'DELETE'});loadInq();};
+
 /* === 外伝計算 (Gaiden Calculator) === */
 const GAI_S_BASE=411.24444444444447,GAI_S_STEP=1232/15;
 const GAI_SS_BASE=1969.5216666666668,GAI_SS_STEP=5908.75/15;
 const gaiCompAtk=(rk,lv)=>{const n=parseInt(lv);if(isNaN(n)||n<=0)return 0;const l=Math.min(100,n);if(rk==='S')return GAI_S_BASE+GAI_S_STEP*(l-1);if(rk==='SS')return GAI_SS_BASE+GAI_SS_STEP*(l-1);return 0;};
-let gaiSt={slimes:[{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100}],skillSum:'14900',ownEffs:[{val:'0'}],stat:'0',relOwn:'0',relStatue:'0',relMask:'0',relBook:'0',bonuses:[{val:'0'}]};
+let gaiSt={
+  slimes:[
+    {rk:'SS',eff:'atk',val:'0',lv:100},
+    {rk:'SS',eff:'atk',val:'0',lv:100},
+    {rk:'SS',eff:'atk',val:'0',lv:100},
+    {rk:'SS',eff:'atk',val:'0',lv:100},
+    {rk:'SS',eff:'atk',val:'0',lv:100}
+  ],
+  skillSum:'0',goldAtk:'0',goldCrit:'0',
+  relOwns:['0','0','0','0','0','0'],
+  relStatue:'0',relMask:'0',relBook:'0',hero:'0',
+  bonuses:[{val:'0'}]
+};
 const saveGaiOnly=()=>{syncGaiInputs();save();};
 const renderGai=()=>{
-  const sBox=$('gai-slimes');if(!sBox)return;
-  sBox.innerHTML=gaiSt.slimes.map((s,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:24%;font-size:13px">${i+1}体目</span><select style="width:42%" onchange="gaiSt.slimes[${i}].rk=this.value;saveGaiOnly()"><option value="SS" ${s.rk==='SS'?'selected':''}>SS</option><option value="S" ${s.rk==='S'?'selected':''}>S</option><option value="NONE" ${s.rk==='NONE'?'selected':''}>なし</option></select><input type="number" min="0" max="100" value="${s.lv}" style="width:30%" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;saveGaiOnly()"></div>`).join('');
-  const oBox=$('gai-own-list');
-  if(oBox)oBox.innerHTML=gaiSt.ownEffs.map((o,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:36%;font-size:13px">所持効果 ${i+1}</span><input value="${escH(o.val??'0')}" style="width:48%" placeholder="%" oninput="gaiSt.ownEffs[${i}].val=this.value;saveGaiOnly()"><button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiOwn(${i})">×</button></div>`).join('');
+  const sBox=$('gai-slimes');
+  if(sBox){
+    sBox.innerHTML=gaiSt.slimes.map((s,i)=>`
+      <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)">
+        <div style="font-size:11.5px;color:#94a3b8;margin-bottom:4px">${i+1}体目</div>
+        <div style="display:flex;gap:4px">
+          <select style="width:24%;padding:7px 4px" onchange="gaiSt.slimes[${i}].rk=this.value;saveGaiOnly()">
+            <option value="SS" ${s.rk==='SS'?'selected':''}>SS</option>
+            <option value="S" ${s.rk==='S'?'selected':''}>S</option>
+            <option value="NONE" ${s.rk==='NONE'?'selected':''}>なし</option>
+          </select>
+          <select style="width:32%;padding:7px 4px" onchange="gaiSt.slimes[${i}].eff=this.value;saveGaiOnly()">
+            <option value="atk" ${s.eff==='atk'?'selected':''}>攻撃力</option>
+            <option value="crit" ${s.eff==='crit'?'selected':''}>会心ダメ</option>
+            <option value="skill" ${s.eff==='skill'?'selected':''}>スキルダメ</option>
+          </select>
+          <input value="${escH(s.val??'0')}" style="width:24%;padding:7px 6px" placeholder="%" oninput="gaiSt.slimes[${i}].val=this.value;saveGaiOnly()">
+          <input type="number" min="0" max="100" value="${s.lv??0}" style="width:20%;padding:7px 6px" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;saveGaiOnly()">
+        </div>
+      </div>
+    `).join('');
+  }
+  const rBox=$('gai-relown-list');
+  if(rBox){
+    rBox.innerHTML=gaiSt.relOwns.map((v,i)=>`
+      <div class="row" style="margin-bottom:6px">
+        <span>遺物${i+1}</span>
+        <input value="${escH(v??'0')}" placeholder="%" oninput="gaiSt.relOwns[${i}]=this.value;saveGaiOnly()">
+      </div>
+    `).join('');
+  }
   const bBox=$('gai-bonus-list');
-  if(bBox)bBox.innerHTML=gaiSt.bonuses.map((b,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:36%;font-size:13px">ボーナス ${i+1}</span><input value="${escH(b.val??'0')}" style="width:48%" placeholder="%" oninput="gaiSt.bonuses[${i}].val=this.value;saveGaiOnly()"><button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiBonus(${i})">×</button></div>`).join('');
+  if(bBox){
+    bBox.innerHTML=gaiSt.bonuses.map((b,i)=>`
+      <div class="row" style="margin-bottom:6px">
+        <span style="width:36%;font-size:13px">ボーナス${i+1} (%)</span>
+        <input value="${escH(b.val??'0')}" style="width:48%" placeholder="%" oninput="gaiSt.bonuses[${i}].val=this.value;saveGaiOnly()">
+        <button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiBonus(${i})">×</button>
+      </div>
+    `).join('');
+  }
 };
-const addGaiOwn=()=>{gaiSt.ownEffs.push({val:'0'});renderGai();saveGaiOnly();};
-const delGaiOwn=i=>{if(gaiSt.ownEffs.length<=1)gaiSt.ownEffs[0]={val:'0'};else gaiSt.ownEffs.splice(i,1);renderGai();saveGaiOnly();};
 const addGaiBonus=()=>{gaiSt.bonuses.push({val:'0'});renderGai();saveGaiOnly();};
 const delGaiBonus=i=>{if(gaiSt.bonuses.length<=1)gaiSt.bonuses[0]={val:'0'};else gaiSt.bonuses.splice(i,1);renderGai();saveGaiOnly();};
-const syncGaiInputs=()=>{if($('gai-skill'))gaiSt.skillSum=$('gai-skill').value;if($('gai-stat'))gaiSt.stat=$('gai-stat').value;if($('gai-rel-own'))gaiSt.relOwn=$('gai-rel-own').value;if($('gai-rel-statue'))gaiSt.relStatue=$('gai-rel-statue').value;if($('gai-rel-mask'))gaiSt.relMask=$('gai-rel-mask').value;if($('gai-rel-book'))gaiSt.relBook=$('gai-rel-book').value;};
-const loadGaiInputs=()=>{if($('gai-skill'))$('gai-skill').value=gaiSt.skillSum??'14900';if($('gai-stat'))$('gai-stat').value=gaiSt.stat??'0';if($('gai-rel-own'))$('gai-rel-own').value=gaiSt.relOwn??'0';if($('gai-rel-statue'))$('gai-rel-statue').value=gaiSt.relStatue??'0';if($('gai-rel-mask'))$('gai-rel-mask').value=gaiSt.relMask??'0';if($('gai-rel-book'))$('gai-rel-book').value=gaiSt.relBook??'0';};
+const syncGaiInputs=()=>{
+  if($('gai-skill'))gaiSt.skillSum=$('gai-skill').value;
+  if($('gai-gold-atk'))gaiSt.goldAtk=$('gai-gold-atk').value;
+  if($('gai-gold-crit'))gaiSt.goldCrit=$('gai-gold-crit').value;
+  if($('gai-rel-statue'))gaiSt.relStatue=$('gai-rel-statue').value;
+  if($('gai-rel-mask'))gaiSt.relMask=$('gai-rel-mask').value;
+  if($('gai-rel-book'))gaiSt.relBook=$('gai-rel-book').value;
+  if($('gai-hero'))gaiSt.hero=$('gai-hero').value;
+};
+const loadGaiInputs=()=>{
+  if($('gai-skill'))$('gai-skill').value=gaiSt.skillSum??'0';
+  if($('gai-gold-atk'))$('gai-gold-atk').value=gaiSt.goldAtk??'0';
+  if($('gai-gold-crit'))$('gai-gold-crit').value=gaiSt.goldCrit??'0';
+  if($('gai-rel-statue'))$('gai-rel-statue').value=gaiSt.relStatue??'0';
+  if($('gai-rel-mask'))$('gai-rel-mask').value=gaiSt.relMask??'0';
+  if($('gai-rel-book'))$('gai-rel-book').value=gaiSt.relBook??'0';
+  if($('gai-hero'))$('gai-hero').value=gaiSt.hero??'0';
+};
 const calcGai=()=>{
   syncGaiInputs();const resEl=$('gai-res');if(!resEl)return;
-  const pct=v=>{const n=pNum(v);return isNaN(n)?0:n;},mult1p=v=>1+pct(v)/100;
-  const compBaseSum=gaiSt.slimes.map(s=>gaiCompAtk(s.rk,s.lv)).reduce((a,b)=>a+b,0);
-  const statueMult=mult1p(gaiSt.relStatue),compTotalMult=(compBaseSum/100)*statueMult;
-  const skillSumPct=pct(gaiSt.skillSum),skillMult=skillSumPct/100;
-  let ownTotalMult=1;gaiSt.ownEffs.forEach(o=>{ownTotalMult*=mult1p(o.val);});
-  const statMult=mult1p(gaiSt.stat),relOwnMult=mult1p(gaiSt.relOwn),maskMult=mult1p(gaiSt.relMask),bookMult=mult1p(gaiSt.relBook);
+  const val=v=>{const n=pNum(v);return isNaN(n)?0:n;};
+  const mult1p=v=>1+val(v)/100;
+
+  const gAtkLv=Math.max(0,val(gaiSt.goldAtk));
+  const goldAtkVal=gAtkLv>0?gAtkLv*10:1;
+  const gCritLv=Math.max(0,val(gaiSt.goldCrit));
+  const goldCritMult=1+(gCritLv+119)/100;
+
+  let sAtkMult=1,sCritMult=1,sSkillMult=1;
+  gaiSt.slimes.forEach(s=>{
+    const m=mult1p(s.val);
+    if(s.eff==='crit')sCritMult*=m;
+    else if(s.eff==='skill')sSkillMult*=m;
+    else sAtkMult*=m;
+  });
+
+  const relOwnSum=gaiSt.relOwns.reduce((a,b)=>a+val(b),0);
+  const relOwnMult=1+relOwnSum/100;
+
+  const statueMult=mult1p(gaiSt.relStatue);
+  const maskMult=mult1p(gaiSt.relMask);
+  const bookMult=mult1p(gaiSt.relBook);
+  const heroMult=mult1p(gaiSt.hero);
   let bonusMult=1;gaiSt.bonuses.forEach(b=>{bonusMult*=mult1p(b.val);});
-  const totalMult=compTotalMult*skillMult*ownTotalMult*statMult*relOwnMult*maskMult*bookMult*bonusMult;
+
+  const compBaseSum=gaiSt.slimes.map(s=>gaiCompAtk(s.rk,s.lv)).reduce((a,b)=>a+b,0);
+  const compWithStatue=(compBaseSum/100)*statueMult;
+
+  const totalAtk=goldAtkVal*sAtkMult*relOwnMult*maskMult*bookMult*heroMult*bonusMult;
+  const skillSumMult=mult1p(gaiSt.skillSum);
+  const skillDmg=totalAtk*compWithStatue*skillSumMult*sSkillMult;
+  const totalCrit=goldCritMult*sCritMult;
+  const finalDmg=skillDmg*(1+totalCrit);
+
   resEl.classList.remove('hide');
-  resEl.innerHTML=`<b>【外伝 総合火力倍率】</b><br><span style="font-size:18px;color:#34d399;font-weight:800">${fNum(totalMult)}x</span><br><br>仲間攻撃力合計: <b>${compBaseSum.toFixed(2)}%</b> (彫刻像込: <b>${fNum(compTotalMult)}x</b>)<br>固有スキル合計: <b>${fNum(skillSumPct)}%</b> (<b>${fNum(skillMult)}x</b>)<br>所持効果積: <b>${fNum(ownTotalMult)}x</b><br>ステータス: <b>${fNum(statMult)}x</b> / 遺物所持: <b>${fNum(relOwnMult)}x</b><br>キツネの仮面: <b>${fNum(maskMult)}x</b> / 怪しい本: <b>${fNum(bookMult)}x</b><br>ボーナス積: <b>${fNum(bonusMult)}x</b>`;
+  resEl.innerHTML=
+    `<b>【最終ダメージ】</b><br>`+
+    `<span style="font-size:20px;color:#34d399;font-weight:800">${fNum(finalDmg)}</span><br><br>`+
+    `攻撃力: <b>${fNum(totalAtk)}</b><br>`+
+    `固有スキルダメージ: <b>${fNum(skillDmg)}</b><br>`+
+    `会心ダメ倍率: <b>${fNum(totalCrit)}x</b><br>`+
+    `仲間補正 (彫刻像込): <b>${fNum(compWithStatue)}x</b> (${compBaseSum.toFixed(2)}%)`;
   save();
 };
 const initGaiden=()=>{loadGaiInputs();renderGai();};
-
 
 const setLang=(l,skip)=>{
   lang=l;$('sel-lang').value=l;
