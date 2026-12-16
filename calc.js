@@ -265,11 +265,11 @@ const GAI_SS_BASE=1969.5216666666668,GAI_SS_STEP=5908.75/15;
 const gaiCompAtk=(rk,lv)=>{const n=parseInt(lv);if(isNaN(n)||n<=0)return 0;const l=Math.min(100,n);if(rk==='S')return GAI_S_BASE+GAI_S_STEP*(l-1);if(rk==='SS')return GAI_SS_BASE+GAI_SS_STEP*(l-1);return 0;};
 let gaiSt={
   slimes:[
-    {rk:'SS',eff:'atk',val:'0',lv:100},
-    {rk:'SS',eff:'atk',val:'0',lv:100},
-    {rk:'SS',eff:'atk',val:'0',lv:100},
-    {rk:'SS',eff:'atk',val:'0',lv:100},
-    {rk:'SS',eff:'atk',val:'0',lv:100}
+    {rk:'SS',lv:100,atk:'0',crit:'0',skill:'0'},
+    {rk:'SS',lv:100,atk:'0',crit:'0',skill:'0'},
+    {rk:'SS',lv:100,atk:'0',crit:'0',skill:'0'},
+    {rk:'SS',lv:100,atk:'0',crit:'0',skill:'0'},
+    {rk:'SS',lv:100,atk:'0',crit:'0',skill:'0'}
   ],
   skillSum:'0',goldAtk:'0',goldCrit:'0',
   relOwns:['0','0','0','0','0','0'],
@@ -281,21 +281,30 @@ const renderGai=()=>{
   const sBox=$('gai-slimes');
   if(sBox){
     sBox.innerHTML=gaiSt.slimes.map((s,i)=>`
-      <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)">
-        <div style="font-size:11.5px;color:#94a3b8;margin-bottom:4px">${i+1}体目</div>
-        <div style="display:flex;gap:4px">
-          <select style="width:24%;padding:7px 4px" onchange="gaiSt.slimes[${i}].rk=this.value;saveGaiOnly()">
+      <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+          <span style="width:20%;font-size:12.5px;font-weight:700;color:#34d399">${i+1}体目</span>
+          <select style="width:42%;padding:6px 8px" onchange="gaiSt.slimes[${i}].rk=this.value;saveGaiOnly()">
             <option value="SS" ${s.rk==='SS'?'selected':''}>SS</option>
             <option value="S" ${s.rk==='S'?'selected':''}>S</option>
             <option value="NONE" ${s.rk==='NONE'?'selected':''}>なし</option>
           </select>
-          <select style="width:32%;padding:7px 4px" onchange="gaiSt.slimes[${i}].eff=this.value;saveGaiOnly()">
-            <option value="atk" ${s.eff==='atk'?'selected':''}>攻撃力</option>
-            <option value="crit" ${s.eff==='crit'?'selected':''}>会心ダメ</option>
-            <option value="skill" ${s.eff==='skill'?'selected':''}>スキルダメ</option>
-          </select>
-          <input value="${escH(s.val??'0')}" style="width:24%;padding:7px 6px" placeholder="%" oninput="gaiSt.slimes[${i}].val=this.value;saveGaiOnly()">
-          <input type="number" min="0" max="100" value="${s.lv??0}" style="width:20%;padding:7px 6px" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;saveGaiOnly()">
+          <span style="font-size:12px;color:#94a3b8">Lv</span>
+          <input type="number" min="0" max="100" value="${s.lv??0}" style="width:26%;padding:6px 8px" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;saveGaiOnly()">
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+          <div>
+            <div style="font-size:10.5px;color:#94a3b8;margin-bottom:2px">攻撃力 (%)</div>
+            <input value="${escH(s.atk??'0')}" style="width:100%;padding:6px 8px;font-size:12.5px" oninput="gaiSt.slimes[${i}].atk=this.value;saveGaiOnly()">
+          </div>
+          <div>
+            <div style="font-size:10.5px;color:#94a3b8;margin-bottom:2px">会心ダメ (%)</div>
+            <input value="${escH(s.crit??'0')}" style="width:100%;padding:6px 8px;font-size:12.5px" oninput="gaiSt.slimes[${i}].crit=this.value;saveGaiOnly()">
+          </div>
+          <div>
+            <div style="font-size:10.5px;color:#94a3b8;margin-bottom:2px">スキルダメ (%)</div>
+            <input value="${escH(s.skill??'0')}" style="width:100%;padding:6px 8px;font-size:12.5px" oninput="gaiSt.slimes[${i}].skill=this.value;saveGaiOnly()">
+          </div>
         </div>
       </div>
     `).join('');
@@ -352,10 +361,9 @@ const calcGai=()=>{
 
   let sAtkMult=1,sCritMult=1,sSkillMult=1;
   gaiSt.slimes.forEach(s=>{
-    const m=mult1p(s.val);
-    if(s.eff==='crit')sCritMult*=m;
-    else if(s.eff==='skill')sSkillMult*=m;
-    else sAtkMult*=m;
+    sAtkMult*=mult1p(s.atk);
+    sCritMult*=mult1p(s.crit);
+    sSkillMult*=mult1p(s.skill);
   });
 
   const relOwnSum=gaiSt.relOwns.reduce((a,b)=>a+val(b),0);
