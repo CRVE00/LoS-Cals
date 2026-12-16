@@ -237,18 +237,19 @@ const GAI_S_BASE=411.24444444444447,GAI_S_STEP=1232/15;
 const GAI_SS_BASE=1969.5216666666668,GAI_SS_STEP=5908.75/15;
 const gaiCompAtk=(rk,lv)=>{const n=parseInt(lv);if(isNaN(n)||n<=0)return 0;const l=Math.min(100,n);if(rk==='S')return GAI_S_BASE+GAI_S_STEP*(l-1);if(rk==='SS')return GAI_SS_BASE+GAI_SS_STEP*(l-1);return 0;};
 let gaiSt={slimes:[{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100}],skillSum:'14900',ownEffs:[{val:'0'}],stat:'0',relOwn:'0',relStatue:'0',relMask:'0',relBook:'0',bonuses:[{val:'0'}]};
+const saveGaiOnly=()=>{syncGaiInputs();save();};
 const renderGai=()=>{
   const sBox=$('gai-slimes');if(!sBox)return;
-  sBox.innerHTML=gaiSt.slimes.map((s,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:24%;font-size:13px">${i+1}体目</span><select style="width:42%" onchange="gaiSt.slimes[${i}].rk=this.value;calcGai()"><option value="SS" ${s.rk==='SS'?'selected':''}>SS</option><option value="S" ${s.rk==='S'?'selected':''}>S</option><option value="NONE" ${s.rk==='NONE'?'selected':''}>なし</option></select><input type="number" min="0" max="100" value="${s.lv}" style="width:30%" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;calcGai()"></div>`).join('');
+  sBox.innerHTML=gaiSt.slimes.map((s,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:24%;font-size:13px">${i+1}体目</span><select style="width:42%" onchange="gaiSt.slimes[${i}].rk=this.value;saveGaiOnly()"><option value="SS" ${s.rk==='SS'?'selected':''}>SS</option><option value="S" ${s.rk==='S'?'selected':''}>S</option><option value="NONE" ${s.rk==='NONE'?'selected':''}>なし</option></select><input type="number" min="0" max="100" value="${s.lv}" style="width:30%" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;saveGaiOnly()"></div>`).join('');
   const oBox=$('gai-own-list');
-  if(oBox)oBox.innerHTML=gaiSt.ownEffs.map((o,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:36%;font-size:13px">所持効果 ${i+1}</span><input value="${escH(o.val??'0')}" style="width:48%" placeholder="n (%)" oninput="gaiSt.ownEffs[${i}].val=this.value;calcGai()"><button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiOwn(${i})">×</button></div>`).join('');
+  if(oBox)oBox.innerHTML=gaiSt.ownEffs.map((o,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:36%;font-size:13px">所持効果 ${i+1}</span><input value="${escH(o.val??'0')}" style="width:48%" placeholder="%" oninput="gaiSt.ownEffs[${i}].val=this.value;saveGaiOnly()"><button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiOwn(${i})">×</button></div>`).join('');
   const bBox=$('gai-bonus-list');
-  if(bBox)bBox.innerHTML=gaiSt.bonuses.map((b,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:36%;font-size:13px">ボーナス ${i+1}</span><input value="${escH(b.val??'0')}" style="width:48%" placeholder="n (%)" oninput="gaiSt.bonuses[${i}].val=this.value;calcGai()"><button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiBonus(${i})">×</button></div>`).join('');
+  if(bBox)bBox.innerHTML=gaiSt.bonuses.map((b,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:36%;font-size:13px">ボーナス ${i+1}</span><input value="${escH(b.val??'0')}" style="width:48%" placeholder="%" oninput="gaiSt.bonuses[${i}].val=this.value;saveGaiOnly()"><button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiBonus(${i})">×</button></div>`).join('');
 };
-const addGaiOwn=()=>{gaiSt.ownEffs.push({val:'0'});renderGai();calcGai();};
-const delGaiOwn=i=>{if(gaiSt.ownEffs.length<=1)gaiSt.ownEffs[0]={val:'0'};else gaiSt.ownEffs.splice(i,1);renderGai();calcGai();};
-const addGaiBonus=()=>{gaiSt.bonuses.push({val:'0'});renderGai();calcGai();};
-const delGaiBonus=i=>{if(gaiSt.bonuses.length<=1)gaiSt.bonuses[0]={val:'0'};else gaiSt.bonuses.splice(i,1);renderGai();calcGai();};
+const addGaiOwn=()=>{gaiSt.ownEffs.push({val:'0'});renderGai();saveGaiOnly();};
+const delGaiOwn=i=>{if(gaiSt.ownEffs.length<=1)gaiSt.ownEffs[0]={val:'0'};else gaiSt.ownEffs.splice(i,1);renderGai();saveGaiOnly();};
+const addGaiBonus=()=>{gaiSt.bonuses.push({val:'0'});renderGai();saveGaiOnly();};
+const delGaiBonus=i=>{if(gaiSt.bonuses.length<=1)gaiSt.bonuses[0]={val:'0'};else gaiSt.bonuses.splice(i,1);renderGai();saveGaiOnly();};
 const syncGaiInputs=()=>{if($('gai-skill'))gaiSt.skillSum=$('gai-skill').value;if($('gai-stat'))gaiSt.stat=$('gai-stat').value;if($('gai-rel-own'))gaiSt.relOwn=$('gai-rel-own').value;if($('gai-rel-statue'))gaiSt.relStatue=$('gai-rel-statue').value;if($('gai-rel-mask'))gaiSt.relMask=$('gai-rel-mask').value;if($('gai-rel-book'))gaiSt.relBook=$('gai-rel-book').value;};
 const loadGaiInputs=()=>{if($('gai-skill'))$('gai-skill').value=gaiSt.skillSum??'14900';if($('gai-stat'))$('gai-stat').value=gaiSt.stat??'0';if($('gai-rel-own'))$('gai-rel-own').value=gaiSt.relOwn??'0';if($('gai-rel-statue'))$('gai-rel-statue').value=gaiSt.relStatue??'0';if($('gai-rel-mask'))$('gai-rel-mask').value=gaiSt.relMask??'0';if($('gai-rel-book'))$('gai-rel-book').value=gaiSt.relBook??'0';};
 const calcGai=()=>{
@@ -261,10 +262,12 @@ const calcGai=()=>{
   const statMult=mult1p(gaiSt.stat),relOwnMult=mult1p(gaiSt.relOwn),maskMult=mult1p(gaiSt.relMask),bookMult=mult1p(gaiSt.relBook);
   let bonusMult=1;gaiSt.bonuses.forEach(b=>{bonusMult*=mult1p(b.val);});
   const totalMult=compTotalMult*skillMult*ownTotalMult*statMult*relOwnMult*maskMult*bookMult*bonusMult;
+  resEl.classList.remove('hide');
   resEl.innerHTML=`<b>【外伝 総合火力倍率】</b><br><span style="font-size:18px;color:#34d399;font-weight:800">${fNum(totalMult)}x</span><br><br>仲間攻撃力合計: <b>${compBaseSum.toFixed(2)}%</b> (彫刻像込: <b>${fNum(compTotalMult)}x</b>)<br>固有スキル合計: <b>${fNum(skillSumPct)}%</b> (<b>${fNum(skillMult)}x</b>)<br>所持効果積: <b>${fNum(ownTotalMult)}x</b><br>ステータス: <b>${fNum(statMult)}x</b> / 遺物所持: <b>${fNum(relOwnMult)}x</b><br>キツネの仮面: <b>${fNum(maskMult)}x</b> / 怪しい本: <b>${fNum(bookMult)}x</b><br>ボーナス積: <b>${fNum(bonusMult)}x</b>`;
   save();
 };
-const initGaiden=()=>{loadGaiInputs();renderGai();calcGai();};
+const initGaiden=()=>{loadGaiInputs();renderGai();};
+
 
 const setLang=(l,skip)=>{
   lang=l;$('sel-lang').value=l;
