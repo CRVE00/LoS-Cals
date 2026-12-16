@@ -1,9 +1,8 @@
 /* music.js - Legend of Slime Integrated Tool BGM & Playlist Player */
 (function(){
-  const INIT_BGM_SRC = 'bgm.mp3'; // ← リポジトリに置いた音声ファイル名（例: 'bgm.mp3' または 'iCloud.m4a'）
-  const INIT_BGM_TITLE = 'Default BGM (Ambient Piano)';
-  const M_KEY = 'slime_music_v2';
-
+  const INIT_BGM_SRC = encodeURI('亡き世界の子守歌.mp3');
+  const INIT_BGM_TITLE = '亡き世界の子守歌';
+  const M_KEY = 'slime_music_v3';
   let tracks = [{ id: 'init_bgm', type: 'audio', title: INIT_BGM_TITLE, src: INIT_BGM_SRC }];
   let curIdx = 0;
   let isPlaying = false;
