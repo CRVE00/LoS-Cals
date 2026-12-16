@@ -110,7 +110,23 @@ button:active{transform:scale(.98)}
     </div>
   </div>
   <div class="grid"><button id="b-magic" onclick="go('magic')">マジック理論値</button><button id="b-gear" onclick="go('gear')">武具理論値</button><button id="b-crystal" onclick="go('crystal')">水晶ラッシュ (426~)</button><button id="b-stage" onclick="go('stage')">ボスHP推定</button><button id="b-gacha" onclick="go('gacha')">黄金の錬金釜</button><button id="b-astro" onclick="go('astro')">占星術最適化</button><button id="b-gaiden" onclick="go('gaiden')">外伝計算</button><button id="b-calc" onclick="go('calc')">計算機 (拡張付)</button><button id="b-memo" onclick="go('memo')">メモ帳</button><button id="b-chat" onclick="go('chat')">チャット / 掲示板</button><button id="b-inq" onclick="go('inq')">お問い合わせ</button></div>
-
+  <div class="card" style="margin-top:12px">
+    <div class="row"><span>Language</span><select id="sel-lang" onchange="setLang(this.value)"><option value="ja">日本語</option><option value="en">English</option><option value="zh">繁體中文</option><option value="ko">한국어</option></select></div>
+    <div id="lang-note" style="font-size:11px;color:#94a3b8;margin-bottom:8px"></div>
+    <textarea id="code-io" rows="2" style="width:100%" placeholder="引き継ぎコード出力 / 貼り付けて復元"></textarea>
+    <div class="grid g2" style="margin-top:8px"><button id="b-exp" class="sub" onclick="expData()">発行＆コピー</button><button id="b-imp" class="sub" onclick="impData()">コード復元</button></div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)">
+      <div style="display:flex;gap:6px"><input id="adm-key" type="text" autocomplete="off" placeholder="管理者キー (Admin Key)" style="flex:1;padding:7px 10px;font-size:12px" onkeydown="if(event.key==='Enter')chkAdmin(this.value)"><button id="b-adm-ok" style="padding:7px 12px;font-size:12px" onclick="chkAdmin($('adm-key').value)">確定</button></div>
+      <div id="adm-stat" style="font-size:11px;color:#94a3b8;margin-top:4px"></div>
+    </div>
+  </div>
+</div>
+<div id="v-magic" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-magic">マジックアイテム理論値</span><button class="hbtn" onclick="showHelp('magic')">？</button></h2><div class="card"><div class="row"><span id="l-mcore">総核数 (A-Z可)</span><input id="m-core" value="1000" oninput="save()"></div><div id="m-inputs"></div><button id="b-mcalc" style="width:100%" onclick="calcOpt('m')">理論値を計算</button><div id="m-res" class="res hide"></div></div></div>
+<div id="v-gear" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-gear">武具理論値</span><button class="hbtn" onclick="showHelp('gear')">？</button></h2><div class="card"><div class="row"><span id="l-gcore">総ハンマー数 (A-Z可)</span><input id="g-core" value="1000" oninput="save()"></div><div id="g-inputs"></div><button id="b-gcalc" style="width:100%" onclick="calcOpt('g')">理論値を計算</button><div id="g-res" class="res hide"></div></div></div>
+<div id="v-crystal" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-crystal">水晶ラッシュ (426個以降)</span><button class="hbtn" onclick="showHelp('crystal')">？</button></h2><div class="card"><div class="row"><span id="l-cin">426以降の所持水晶</span><input id="c-in" value="100" oninput="calcCry()"></div><div id="c-res" class="res"></div></div></div>
+<div id="v-stage" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-stage">ボスHP推定</span><button class="hbtn" onclick="showHelp('stage')">？</button></h2><div class="card"><div class="row"><span id="l-sin">ステージ数 (1~)</span><input id="s-in" value="1000" oninput="calcStg()"></div><div id="s-res" class="res"></div></div></div>
+<div id="v-gacha" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-gacha">黄金の錬金釜</span><button class="hbtn" onclick="showHelp('gacha')">？</button></h2><div class="card"><div class="row" style="margin-bottom:6px"><b id="g-jel">所持金ゼリー: 100</b><span id="g-utc" style="font-size:12px;color:#94a3b8"></span></div><div id="g-pity" style="font-size:13px;color:#fb7185;margin-bottom:8px"></div><div class="card" style="padding:8px;margin-bottom:8px;background:rgba(10,12,16,.6)"><div id="l-pu" style="font-size:12px;color:#94a3b8;margin-bottom:4px">ピックアップ設定 (なし / SS 3体選択)</div><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:4px"><select id="pu0" onchange="setPu()"></select><select id="pu1" onchange="setPu()"></select><select id="pu2" onchange="setPu()"></select></div></div><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px"><button id="b-g1" onclick="pullG(1)">1回召喚 (1)</button><button id="b-g10" onclick="pullG(10)">10回召喚 (10)</button><button id="b-gss" onclick="pullG(-1)">SS出るまで</button></div><div id="g-cur" class="res hide"></div><div class="grid g2" style="margin-top:8px"><button id="gtab-0" class="sub atab act" onclick="setGTab(0)">累計獲得リスト</button><button id="gtab-1" class="sub atab" onclick="setGTab(1)">スライム図鑑</button></div><div id="g-bag" class="res" style="margin-top:6px"></div><button id="b-grst" class="sub" style="width:100%;margin-top:8px" onclick="rstG()">履歴リセット</button></div></div>
+<div id="v-astro" class="hide"><button class="sub b-back" onclick="go('home')">← ホーム</button><h2><span id="t-astro">占星術最適化</span><button class="hbtn" onclick="showHelp('astro')">？</button></h2><div class="grid g4" style="margin-bottom:8px"><button id="atab-0" class="sub atab act" onclick="setATab(0)">①編成・軸</button><button id="atab-1" class="sub atab" onclick="setATab(1)">②星座・星Lv</button><button id="atab-2" class="sub atab" onclick="setATab(2)">③所持育成</button><button id="atab-3" class="sub atab" onclick="setATab(3)">④最適計算</button></div><div id="astro-body"></div></div>
 <div id="v-gaiden" class="hide">
   <button class="sub b-back" onclick="go('home')">← ホーム</button>
   <h2><span id="t-gaiden">外伝計算</span><button class="hbtn" onclick="showHelp('gaiden')">？</button></h2>
@@ -144,7 +160,7 @@ button:active{transform:scale(.98)}
       <button class="sub" style="padding:3px 10px;font-size:12px" onclick="addGaiBonus()">+ 追加</button>
     </div>
     <div id="gai-bonus-list"></div>
-    <button style="width:100%;margin-top:8px" onclick="calcGai(true)">計算する</button>
+    <button style="width:100%;margin-top:8px" onclick="calcGai()">計算する</button>
     <div id="gai-res" class="res hide"></div>
   </div>
 </div>
