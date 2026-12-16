@@ -289,3 +289,230 @@ const setSt=s=>{
 };
 const KEY='slime_tool_v2',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(getSt()));}catch(e){}},expData=()=>{const c=btoa(encodeURIComponent(JSON.stringify(getSt())));$('code-io').value=c;navigator.clipboard?.writeText(c);alert(T('expOk'));},impData=()=>{try{const c=$('code-io').value.trim();if(c){setSt(JSON.parse(decodeURIComponent(atob(c))));setLang(lang,1);save();alert(T('impOk'));}}catch(e){alert(T('impErr'));}};
 window.onload=()=>{try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.gJel===undefined)s.gJel=0;setSt(s);}catch(e){}setLang(lang,1);renderTabs();chkUtc();syncVerFromFB();};
+/* === 外伝計算 (Gaiden Calculator) === */
+const GAI_S_BASE = 411.24444444444447, GAI_S_STEP = 1232 / 15;
+const GAI_SS_BASE = 1969.5216666666668, GAI_SS_STEP = 5908.75 / 15;
+const gaiCompAtk = (rk, lv) => {
+  const l = Math.max(1, Math.min(100, parseInt(lv) || 1));
+  if (rk === 'S') return GAI_S_BASE + GAI_S_STEP * (l - 1);
+  if (rk === 'SS') return GAI_SS_BASE + GAI_SS_STEP * (l - 1);
+  return 0;
+};
+let gaiSt = {
+  slimes: [
+    { rk: 'SS', lv: 100 },
+    { rk: 'SS', lv: 100 },
+    { rk: 'SS', lv: 100 },
+    { rk: 'SS', lv: 100 },
+    { rk: 'SS', lv: 100 }
+  ],
+  skillSum: '14900',
+  ownEffs: [{ type: 'atk', val: '0' }],
+  stat: '0',
+  relOwn: '0',
+  relStatue: '0',
+  relMask: '0',
+  relBook: '0',
+  bonuses: [{ val: '0' }]
+};
+const renderGai = () => {
+  const sBox = $('gai-slimes');
+  if (!sBox) return;
+  sBox.innerHTML = gaiSt.slimes.map((s, i) => `
+    <div class="row" style="margin-bottom:6px">
+      <span style="width:24%;font-size:13px">${i + 1}体目</span>
+      <select style="width:42%" onchange="gaiSt.slimes[${i}].rk=this.value;calcGai()">
+        <option value="SS" ${s.rk === 'SS' ? 'selected' : ''}>SS (ジニ/コムリド)</option>
+        <option value="S" ${s.rk === 'S' ? 'selected' : ''}>S (ヘマー)</option>
+        <option value="NONE" ${s.rk === 'NONE' ? 'selected' : ''}>なし</option>
+      </select>
+      <input type="number" min="1" max="100" value="${s.lv}" style="width:30%" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;calcGai()">
+    </div>
+  `).join('');
+
+  const oBox = $('gai-own-list');
+  if (oBox) {
+    oBox.innerHTML = gaiSt.ownEffs.map((o, i) => `
+      <div class="row" style="margin-bottom:6px">
+        <select style="width:40%" onchange="gaiSt.ownEffs[${i}].type=this.value;calcGai()">
+          <option value="atk" ${o.type === 'atk' ? 'selected' : ''}>攻撃力 (%)</option>
+          <option value="crit" ${o.type === 'crit' ? 'selected' : ''}>クリダメ (%)</option>
+        </select>
+        <input value="${escH(o.val)}" style="width:44%" placeholder="n (%)" oninput="gaiSt.ownEffs[${i}].val=this.value;calcGai()">
+        <button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiOwn(${i})">×</button>
+      </div>
+    `).join('');
+  }
+
+  const bBox = $('gai-bonus-list');
+  if (bBox) {
+    bBox.innerHTML = gaiSt.bonuses.map((b, i) => `
+      <div class="row" style="margin-bottom:6px">
+        <span style="width:36%;font-size:13px">ボーナス ${i + 1}</span>
+        <input value="${escH(b.val)}" style="width:48%" placeholder="n (%)" oninput="gaiSt.bonuses[${i}].val=this.value;calcGai()">
+        <button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiBonus(${i})">×</button>
+      </div>
+    `).join('');
+  }
+};
+const addGaiOwn = () => {
+  gaiSt.ownEffs.push({ type: 'atk', val: '0' });
+  renderGai();
+  calcGai();
+};
+const delGaiOwn = i => {
+  if (gaiSt.ownEffs.length <= 1) gaiSt.ownEffs[0] = { type: 'atk', val: '0' };
+  else gaiSt.ownEffs.splice(i, 1);
+  renderGai();
+  calcGai();
+};
+const addGaiBonus = () => {
+  gaiSt.bonuses.push({ val: '0' });
+  renderGai();
+  calcGai();
+};
+const delGaiBonus = i => {
+  if (gaiSt.bonuses.length <= 1) gaiSt.bonuses[0] = { val: '0' };
+  else gaiSt.bonuses.splice(i, 1);
+  renderGai();
+  calcGai();
+};
+const syncGaiInputs = () => {
+  if ($('gai-skill')) gaiSt.skillSum = $('gai-skill').value;
+  if ($('gai-stat')) gaiSt.stat = $('gai-stat').value;
+  if ($('gai-rel-own')) gaiSt.relOwn = $('gai-rel-own').value;
+  if ($('gai-rel-statue')) gaiSt.relStatue = $('gai-rel-statue').value;
+  if ($('gai-rel-mask')) gaiSt.relMask = $('gai-rel-mask').value;
+  if ($('gai-rel-book')) gaiSt.relBook = $('gai-rel-book').value;
+};
+const loadGaiInputs = () => {
+  if ($('gai-skill')) $('gai-skill').value = gaiSt.skillSum ?? '14900';
+  if ($('gai-stat')) $('gai-stat').value = gaiSt.stat ?? '0';
+  if ($('gai-rel-own')) $('gai-rel-own').value = gaiSt.relOwn ?? '0';
+  if ($('gai-rel-statue')) $('gai-rel-statue').value = gaiSt.relStatue ?? '0';
+  if ($('gai-rel-mask')) $('gai-rel-mask').value = gaiSt.relMask ?? '0';
+  if ($('gai-rel-book')) $('gai-rel-book').value = gaiSt.relBook ?? '0';
+};
+
+const calcGai = () => {
+  syncGaiInputs();
+  const resEl = $('gai-res');
+  if (!resEl) return;
+
+  const pct = v => {
+    const n = pNum(v);
+    return isNaN(n) ? 0 : n;
+  };
+  const mult1p = v => 1 + pct(v) / 100;
+
+  // 1. 全ての仲間の攻撃力の合計 (%) × スライムの彫刻像 (1+n%)
+  const compList = gaiSt.slimes.map(s => gaiCompAtk(s.rk, s.lv));
+  const compBaseSum = compList.reduce((a, b) => a + b, 0);
+  const statueMult = mult1p(gaiSt.relStatue);
+  const compTotalMult = (compBaseSum / 100) * statueMult;
+
+  // 2. 全てのスライムのスキル倍率の合計 (%)
+  const skillSumPct = pct(gaiSt.skillSum);
+  const skillMult = skillSumPct / 100;
+
+  // 3. 所持効果 (攻撃力・クリダメすべて ×(1+n%) の積)
+  let ownAtkMult = 1, ownCritMult = 1;
+  gaiSt.ownEffs.forEach(o => {
+    const m = mult1p(o.val);
+    if (o.type === 'crit') ownCritMult *= m;
+    else ownAtkMult *= m;
+  });
+  const ownTotalMult = ownAtkMult * ownCritMult;
+
+  // 4. ステータス (1+n%)
+  const statMult = mult1p(gaiSt.stat);
+
+  // 5. 遺物の所持効果 (1+n%) & 遺物効果 (キツネの仮面・怪しい本)
+  const relOwnMult = mult1p(gaiSt.relOwn);
+  const maskMult = mult1p(gaiSt.relMask);
+  const bookMult = mult1p(gaiSt.relBook);
+
+  // 6. ボーナスの積 (すべて攻撃力 ×(1+n%) の積)
+  let bonusMult = 1;
+  gaiSt.bonuses.forEach(b => { bonusMult *= mult1p(b.val); });
+
+  const totalMult = compTotalMult * skillMult * ownTotalMult * statMult * relOwnMult * maskMult * bookMult * bonusMult;
+
+  resEl.innerHTML =
+    `<b>【外伝 総合火力倍率】</b><br>` +
+    `<span style="font-size:18px;color:#34d399;font-weight:800">${fNum(totalMult)}x</span><br><br>` +
+    `仲間攻撃力合計: <b>${compBaseSum.toFixed(2)}%</b> (彫刻像込: <b>${fNum(compTotalMult)}x</b>)<br>` +
+    `固有スキル合計: <b>${fNum(skillSumPct)}%</b> (<b>${fNum(skillMult)}x</b>)<br>` +
+    `所持効果積: <b>${fNum(ownTotalMult)}x</b> (攻撃:${fNum(ownAtkMult)}x / クリ:${fNum(ownCritMult)}x)<br>` +
+    `ステータス: <b>${fNum(statMult)}x</b> / 遺物所持: <b>${fNum(relOwnMult)}x</b><br>` +
+    `キツネの仮面: <b>${fNum(maskMult)}x</b> / 怪しい本: <b>${fNum(bookMult)}x</b><br>` +
+    `ボーナス積: <b>${fNum(bonusMult)}x</b>`;
+  save();
+};
+
+const initGaiden = () => {
+  loadGaiInputs();
+  renderGai();
+  calcGai();
+};
+
+// 多言語・ヘルプ・画面遷移・保存/復元のフック拡張
+I18N.ja.gaiden = '外伝計算';
+I18N.en.gaiden = 'Gaiden Calc';
+I18N.zh.gaiden = '外傳計算';
+I18N.ko.gaiden = '외전 계산';
+HELP_TXT.gaiden = [
+  '外伝計算',
+  '1〜5体目のスライムランク(S/SS)とLvから仲間の攻撃力合計を算出し、固有スキル合計・所持効果(攻撃/クリダメ)・ステータス・遺物所持効果・遺物効果(彫刻像/キツネの仮面/怪しい本)・ボーナスの積をすべて掛け合わせて外伝の総合火力倍率を計算します。'
+];
+
+const _origSetLang = setLang;
+setLang = (l, skip) => {
+  _origSetLang(l, true);
+  if ($('b-gaiden')) $('b-gaiden').textContent = T('gaiden');
+  if ($('t-gaiden')) $('t-gaiden').textContent = T('gaiden');
+  if (!skip) save();
+};
+
+const _origGo = go;
+go = v => {
+  if (v === 'gaiden') {
+    ['home','magic','gear','crystal','stage','gacha','astro','calc','memo','chat','inq','ver','gaiden'].forEach(id => {
+      const el = $('v-' + id);
+      if (el) el.classList.toggle('hide', id !== 'gaiden');
+    });
+    initGaiden();
+    return;
+  }
+  const gv = $('v-gaiden');
+  if (gv) gv.classList.add('hide');
+  _origGo(v);
+};
+
+
+const _origGetSt = getSt;
+getSt = () => {
+  syncGaiInputs();
+  const base = _origGetSt();
+  base.gaiSt = gaiSt;
+  return base;
+};
+
+const _origSetSt = setSt;
+setSt = s => {
+  _origSetSt(s);
+  if (s && s.gaiSt) {
+    gaiSt = Object.assign({
+      slimes: [
+        { rk: 'SS', lv: 100 }, { rk: 'SS', lv: 100 }, { rk: 'SS', lv: 100 },
+        { rk: 'SS', lv: 100 }, { rk: 'SS', lv: 100 }
+      ],
+      skillSum: '14900',
+      ownEffs: [{ type: 'atk', val: '0' }],
+      stat: '0', relOwn: '0', relStatue: '0', relMask: '0', relBook: '0',
+      bonuses: [{ val: '0' }]
+    }, s.gaiSt);
+    loadGaiInputs();
+    renderGai();
+  }
+};
