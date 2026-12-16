@@ -1,9 +1,9 @@
 const $=id=>document.getElementById(id),FB_URL=atob('aHR0cHM6Ly9sb3MtY2Fscy1kZWZhdWx0LXJ0ZGIuZmlyZWJhc2Vpby5jb20='),ADM_KEY='蒼穹Slime#星詠み9x★슬라임7vΩ煉金術2m';
 const I18N={
-  ja:{title:'スライム伝説 統合ツール',magic:'マジック理論値',gear:'武具理論値',crystal:'水晶ラッシュ (426~)',stage:'ボスHP推定',gacha:'黄金の錬金釜',astro:'占星術最適化',calc:'計算機 (拡張付)',memo:'メモ帳',chat:'チャット / 掲示板',inq:'お問い合わせ',ver:'バージョン情報・更新履歴',back:'← ホーム',mcore:'総核数 (A-Z可)',gcore:'総ハンマー数 (A-Z可)',cin:'426以降の所持水晶',sin:'ステージ数 (1~)',mcalc:'理論値を計算',gcalc:'理論値を計算',ext:'拡張機能',vname:'変数名',vval:'値 (例:10A)',vadd:'追加',mtitle:'題名',mtxt:'メモ（自動保存）',cph:'式を入力',exp:'発行＆コピー',imp:'コード復元',cph2:'引き継ぎコード出力 / 貼り付けて復元',expOk:'コピーしました',impOk:'復元しました',impErr:'無効なコード',mItems:['スタッフ','スクロール','バッグ','フラスコ','ランタン'],gItems:['月','星'],optHdr:'【最適投資】 残り:',optLv:'Lv.',optAdd:'+',optTotal:'総合火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選回数: <b>${t}回</b><br>（還元合計: <b>+${r}個</b> / 最終余り: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`エリア: <b>${area}</b><br>このステージの推定ボスHP: <b>${hp}</b><br>エリアラスボスHP: <b>${boss}</b>`,jel:'所持金ゼリー',pity:'SS確定天井まであと',pityHit:'次回SS以上確定！',pu:'ピックアップ設定 (なし / SS 3体選択)',puNone:'なし (均等)',g1:'1回召喚 (1)',g10:'10回召喚 (10)',gss:'SS出るまで',grst:'履歴リセット',gNoJel:'金ゼリーが不足しています（毎日UTC 0:00に100個補充）',gCur:'【今回の召喚結果】',gBag:'【累計獲得リスト】総召喚:',gTab0:'累計獲得リスト',gTab1:'スライム図鑑',gDex:'図鑑達成率:',gRstOk:'履歴をリセットしました'},
-  en:{title:'Slime Legend Integrated Tool',magic:'Magic Item',gear:'Divine Instrument',crystal:'Crystal Rush (426+)',stage:'Boss HP Est.',gacha:'Gold Alchemy Cauldron',astro:'Astrology Optimizer',calc:'Calculator',memo:'Memo',chat:'Chat / Board',inq:'Contact / Feedback',ver:'Version & Updates',back:'← Home',mcore:'Total Cores (A-Z)',gcore:'Total Hammers (A-Z)',cin:'Crystals after 426',sin:'Stage (1+)',mcalc:'Calculate',gcalc:'Calculate',ext:'Ext',vname:'Var',vval:'Val (e.g. 10A)',vadd:'Add',mtitle:'Title',mtxt:'Memo (Auto-saved)',cph:'Enter expression',exp:'Export & Copy',imp:'Import',cph2:'Export / Paste code to restore',expOk:'Copied!',impOk:'Restored!',impErr:'Invalid code',mItems:['Staff','Scroll','Bag','Flask','Lantern'],gItems:['Moon','Star'],optHdr:'[Optimal] Rem:',optLv:'Lv.',optAdd:'+',optTotal:'Total DMG Mult: ',cryMsg:(t,r,rem)=>`Max Pulls: <b>${t}</b><br>(Refunded: <b>+${r}</b> / Rem: <b>${rem}</b>)`,stgMsg:(area,hp,boss)=>`Area: <b>${area}</b><br>Est. Stage Boss HP: <b>${hp}</b><br>Area Final Boss HP: <b>${boss}</b>`,jel:'Gold Jelly',pity:'SS slime within',pityHit:'Next pull guaranteed SS+!',pu:'Pick-Up (None / 3 SS)',puNone:'None',g1:'Summon x1 (1)',g10:'Summon x10 (10)',gss:'Until SS',grst:'Reset History',gNoJel:'Not enough Gold Jelly (Refills 100 at UTC 0:00)',gCur:'[Summon Result]',gBag:'[Total Obtained] Pulls:',gTab0:'Obtained List',gTab1:'Slime Dex',gDex:'Dex Completion:',gRstOk:'History reset'},
-  zh:{title:'史萊姆傳說 整合工具',magic:'魔法物品理論值',gear:'裝備理論值',crystal:'水晶衝刺 (426~)',stage:'首領HP推算',gacha:'黃金煉金釜',astro:'占星術最佳化',calc:'計算機 (含擴充)',memo:'記事本',chat:'聊天 / 討論區',inq:'意見回饋 / 聯絡',ver:'版本資訊・更新紀錄',back:'← 首頁',mcore:'總核心數 (可用A-Z)',gcore:'總鐵鎚數 (可用A-Z)',cin:'426以後持有水晶',sin:'關卡數 (1~)',mcalc:'計算理論值',gcalc:'計算理論值',ext:'擴充功能',vname:'變數名',vval:'值 (例:10A)',vadd:'新增',mtitle:'標題',mtxt:'備忘錄（自動儲存）',cph:'輸入算式',exp:'匯出並複製',imp:'匯入代碼',cph2:'匯出 / 貼上代碼以還原',expOk:'已複製',impOk:'已還原',impErr:'無效代碼',mItems:['法杖','卷軸','背包','燒瓶','燈籠'],gItems:['月亮','星星'],optHdr:'【最佳投資】 剩餘:',optLv:'Lv.',optAdd:'+',optTotal:'總火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選次數: <b>${t}次</b><br>（回饋總計: <b>+${r}個</b> / 剩餘: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`區域: <b>${area}</b><br>本關推算首領HP: <b>${hp}</b><br>區域最終首領HP: <b>${boss}</b>`,jel:'持有金果凍',pity:'距離SS保底還剩',pityHit:'下次必出SS以上！',pu:'精選設定 (無 / 自選3隻SS)',puNone:'無 (均等)',g1:'召喚1次 (1)',g10:'召喚10次 (10)',gss:'抽到SS為止',grst:'重置紀錄',gNoJel:'金果凍不足（每日UTC 0:00補充100個）',gCur:'【本次召喚結果】',gBag:'【累計獲得清單】總召喚:',gTab0:'累計獲得',gTab1:'史萊姆圖鑑',gDex:'圖鑑達成率:',gRstOk:'紀錄已重置'},
-  ko:{title:'슬라임 전설 통합 툴',magic:'마법 아이템 이론치',gear:'장비 이론치',crystal:'수정 러시 (426~)',stage:'보스 HP 추정',gacha:'황금 연금솥',astro:'점성술 최적화',calc:'계산기 (확장)',memo:'메모장',chat:'채팅 / 게시판',inq:'문의 / 제보',ver:'버전 정보・업데이트 내역',back:'← 홈',mcore:'총 코어 수 (A-Z 가능)',gcore:'총 망치 수 (A-Z 가능)',cin:'426 이후 보유 수정',sin:'스테이지 수 (1~)',mcalc:'이론치 계산',gcalc:'이론치 계산',ext:'확장 기능',vname:'변수명',vval:'값 (예:10A)',vadd:'추가',mtitle:'제목',mtxt:'메모 (자동 저장)',cph:'수식 입력',exp:'발행 및 복사',imp:'코드 복원',cph2:'인계 코드 출력 / 붙여넣기 복원',expOk:'복사되었습니다',impOk:'복원되었습니다',impErr:'잘못된 코드',mItems:['지팡이','스크롤','가방','플라스크','랜턴'],gItems:['달','별'],optHdr:'【최적 투자】 남은 수량:',optLv:'Lv.',optAdd:'+',optTotal:'종합 화력 배율: ',cryMsg:(t,r,rem)=>`최대 뽑기 횟수: <b>${t}회</b><br>（환급 합계: <b>+${r}개</b> / 최종 잔여: <b>${rem}개</b>）`,stgMsg:(area,hp,boss)=>`지역: <b>${area}</b><br>현재 스테이지 추정 보스 HP: <b>${hp}</b><br>지역 최종 보스 HP: <b>${boss}</b>`,jel:'보유 황금 젤리',pity:'SS 확정 천장까지',pityHit:'다음 소환 SS 이상 확정!',pu:'픽업 설정 (없음 / SS 3종 선택)',puNone:'없음 (균등)',g1:'1회 소환 (1)',g10:'10회 소환 (10)',gss:'SS 나올 때까지',grst:'기록 초기화',gNoJel:'황금 젤리가 부족합니다 (매일 UTC 0:00에 100개 충전)',gCur:'【이번 소환 결과】',gBag:'【누적 획득 목록】총 소환:',gTab0:'누적 획득',gTab1:'슬라임 도감',gDex:'도감 달성률:',gRstOk:'기록이 초기화되었습니다'}
+  ja:{title:'スライム伝説 統合ツール',magic:'マジック理論値',gear:'武具理論値',crystal:'水晶ラッシュ (426~)',stage:'ボスHP推定',gacha:'黄金の錬金釜',astro:'占星術最適化',gaiden:'外伝計算',calc:'計算機 (拡張付)',memo:'メモ帳',chat:'チャット / 掲示板',inq:'お問い合わせ',ver:'バージョン情報・更新履歴',back:'← ホーム',mcore:'総核数 (A-Z可)',gcore:'総ハンマー数 (A-Z可)',cin:'426以降の所持水晶',sin:'ステージ数 (1~)',mcalc:'理論値を計算',gcalc:'理論値を計算',ext:'拡張機能',vname:'変数名',vval:'値 (例:10A)',vadd:'追加',mtitle:'題名',mtxt:'メモ（自動保存）',cph:'式を入力',exp:'発行＆コピー',imp:'コード復元',cph2:'引き継ぎコード出力 / 貼り付けて復元',expOk:'コピーしました',impOk:'復元しました',impErr:'無効なコード',mItems:['スタッフ','スクロール','バッグ','フラスコ','ランタン'],gItems:['月','星'],optHdr:'【最適投資】 残り:',optLv:'Lv.',optAdd:'+',optTotal:'総合火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選回数: <b>${t}回</b><br>（還元合計: <b>+${r}個</b> / 最終余り: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`エリア: <b>${area}</b><br>このステージの推定ボスHP: <b>${hp}</b><br>エリアラスボスHP: <b>${boss}</b>`,jel:'所持金ゼリー',pity:'SS確定天井まであと',pityHit:'次回SS以上確定！',pu:'ピックアップ設定 (なし / SS 3体選択)',puNone:'なし (均等)',g1:'1回召喚 (1)',g10:'10回召喚 (10)',gss:'SS出るまで',grst:'履歴リセット',gNoJel:'金ゼリーが不足しています（毎日UTC 0:00に100個補充）',gCur:'【今回の召喚結果】',gBag:'【累計獲得リスト】総召喚:',gTab0:'累計獲得リスト',gTab1:'スライム図鑑',gDex:'図鑑達成率:',gRstOk:'履歴をリセットしました'},
+  en:{title:'Slime Legend Integrated Tool',magic:'Magic Item',gear:'Divine Instrument',crystal:'Crystal Rush (426+)',stage:'Boss HP Est.',gacha:'Gold Alchemy Cauldron',astro:'Astrology Optimizer',gaiden:'Gaiden Calc',calc:'Calculator',memo:'Memo',chat:'Chat / Board',inq:'Contact / Feedback',ver:'Version & Updates',back:'← Home',mcore:'Total Cores (A-Z)',gcore:'Total Hammers (A-Z)',cin:'Crystals after 426',sin:'Stage (1+)',mcalc:'Calculate',gcalc:'Calculate',ext:'Ext',vname:'Var',vval:'Val (e.g. 10A)',vadd:'Add',mtitle:'Title',mtxt:'Memo (Auto-saved)',cph:'Enter expression',exp:'Export & Copy',imp:'Import',cph2:'Export / Paste code to restore',expOk:'Copied!',impOk:'Restored!',impErr:'Invalid code',mItems:['Staff','Scroll','Bag','Flask','Lantern'],gItems:['Moon','Star'],optHdr:'[Optimal] Rem:',optLv:'Lv.',optAdd:'+',optTotal:'Total DMG Mult: ',cryMsg:(t,r,rem)=>`Max Pulls: <b>${t}</b><br>(Refunded: <b>+${r}</b> / Rem: <b>${rem}</b>)`,stgMsg:(area,hp,boss)=>`Area: <b>${area}</b><br>Est. Stage Boss HP: <b>${hp}</b><br>Area Final Boss HP: <b>${boss}</b>`,jel:'Gold Jelly',pity:'SS slime within',pityHit:'Next pull guaranteed SS+!',pu:'Pick-Up (None / 3 SS)',puNone:'None',g1:'Summon x1 (1)',g10:'Summon x10 (10)',gss:'Until SS',grst:'Reset History',gNoJel:'Not enough Gold Jelly (Refills 100 at UTC 0:00)',gCur:'[Summon Result]',gBag:'[Total Obtained] Pulls:',gTab0:'Obtained List',gTab1:'Slime Dex',gDex:'Dex Completion:',gRstOk:'History reset'},
+  zh:{title:'史萊姆傳說 整合工具',magic:'魔法物品理論值',gear:'裝備理論值',crystal:'水晶衝刺 (426~)',stage:'首領HP推算',gacha:'黃金煉金釜',astro:'占星術最佳化',gaiden:'外傳計算',calc:'計算機 (含擴充)',memo:'記事本',chat:'聊天 / 討論區',inq:'意見回饋 / 聯絡',ver:'版本資訊・更新紀錄',back:'← 首頁',mcore:'總核心數 (可用A-Z)',gcore:'總鐵鎚數 (可用A-Z)',cin:'426以後持有水晶',sin:'關卡數 (1~)',mcalc:'計算理論值',gcalc:'計算理論值',ext:'擴充功能',vname:'變數名',vval:'值 (例:10A)',vadd:'新增',mtitle:'標題',mtxt:'備忘錄（自動儲存）',cph:'輸入算式',exp:'匯出並複製',imp:'匯入代碼',cph2:'匯出 / 貼上代碼以還原',expOk:'已複製',impOk:'已還原',impErr:'無效代碼',mItems:['法杖','卷軸','背包','燒瓶','燈籠'],gItems:['月亮','星星'],optHdr:'【最佳投資】 剩餘:',optLv:'Lv.',optAdd:'+',optTotal:'總火力倍率: ',cryMsg:(t,r,rem)=>`最大抽選次數: <b>${t}次</b><br>（回饋總計: <b>+${r}個</b> / 剩餘: <b>${rem}個</b>）`,stgMsg:(area,hp,boss)=>`區域: <b>${area}</b><br>本關推算首領HP: <b>${hp}</b><br>區域最終首領HP: <b>${boss}</b>`,jel:'持有金果凍',pity:'距離SS保底還剩',pityHit:'下次必出SS以上！',pu:'精選設定 (無 / 自選3隻SS)',puNone:'無 (均等)',g1:'召喚1次 (1)',g10:'召喚10次 (10)',gss:'抽到SS為止',grst:'重置紀錄',gNoJel:'金果凍不足（每日UTC 0:00補充100個）',gCur:'【本次召喚結果】',gBag:'【累計獲得清單】總召喚:',gTab0:'累計獲得',gTab1:'史萊姆圖鑑',gDex:'圖鑑達成率:',gRstOk:'紀錄已重置'},
+  ko:{title:'슬라임 전설 통합 툴',magic:'마법 아이템 이론치',gear:'장비 이론치',crystal:'수정 러시 (426~)',stage:'보스 HP 추정',gacha:'황금 연금솥',astro:'점성술 최적화',gaiden:'외전 계산',calc:'계산기 (확장)',memo:'메모장',chat:'채팅 / 게시판',inq:'문의 / 제보',ver:'버전 정보・업데이트 내역',back:'← 홈',mcore:'총 코어 수 (A-Z 가능)',gcore:'총 망치 수 (A-Z 가능)',cin:'426 이후 보유 수정',sin:'스테이지 수 (1~)',mcalc:'이론치 계산',gcalc:'이론치 계산',ext:'확장 기능',vname:'변수명',vval:'값 (예:10A)',vadd:'추가',mtitle:'제목',mtxt:'메모 (자동 저장)',cph:'수식 입력',exp:'발행 및 복사',imp:'코드 복원',cph2:'인계 코드 출력 / 붙여넣기 복원',expOk:'복사되었습니다',impOk:'복원되었습니다',impErr:'잘못된 코드',mItems:['지팡이','스크롤','가방','플라스크','랜턴'],gItems:['달','별'],optHdr:'【최적 투자】 남은 수량:',optLv:'Lv.',optAdd:'+',optTotal:'종합 화력 배율: ',cryMsg:(t,r,rem)=>`최대 뽑기 횟수: <b>${t}회</b><br>（환급 합계: <b>+${r}개</b> / 최종 잔여: <b>${rem}개</b>）`,stgMsg:(area,hp,boss)=>`지역: <b>${area}</b><br>현재 스테이지 추정 보스 HP: <b>${hp}</b><br>지역 최종 보스 HP: <b>${boss}</b>`,jel:'보유 황금 젤리',pity:'SS 확정 천장까지',pityHit:'다음 소환 SS 이상 확정!',pu:'픽업 설정 (없음 / SS 3종 선택)',puNone:'없음 (균등)',g1:'1회 소환 (1)',g10:'10회 소환 (10)',gss:'SS 나올 때까지',grst:'기록 초기화',gNoJel:'황금 젤리가 부족합니다 (매일 UTC 0:00에 100개 충전)',gCur:'【이번 소환 결과】',gBag:'【누적 획득 목록】총 소환:',gTab0:'누적 획득',gTab1:'슬라임 도감',gDex:'도감 달성률:',gRstOk:'기록이 초기화되었습니다'}
 };let lang='ja';const T=k=>I18N[lang][k];
 const HELP_TXT={
   magic:['マジックアイテム理論値','所持している「総核数（10Aなどの単位入力可）」と各アイテムの等級・現在Lvを入力すると、総合火力倍率が最大になる最適な強化配分を自動計算します。'],
@@ -12,6 +12,7 @@ const HELP_TXT={
   stage:['ボスHP推定','ステージ番号を入力すると、該当エリア名・そのステージの推定ボスHP・エリア最終ボスのHPを指数補間で算出します。'],
   gacha:['黄金の錬金釜','毎日UTC 0:00に100個補充される金ゼリーを使って召喚シミュレーションができます。SS3体ピックアップ設定や100連天井、獲得図鑑も完備しています。'],
   astro:['占星術最適化','①ビルド軸と装備枠、②各星座の星Lv、③所持スライム/スキル/仲間を入力し、④で約10秒間の超精密探索（焼きなまし法＋全交換収束）を実行して最大倍率の配置を導きます。'],
+  gaiden:['外伝計算','1〜5体目のスライムランク(S/SS)とLvから仲間の攻撃力合計を算出し、固有スキル合計・所持効果(攻撃/クリダメ)・ステータス・遺物所持効果・遺物効果(彫刻像/キツネの仮面/怪しい本)・ボーナスの積をすべて掛け合わせて外伝の総合火力倍率を計算します。'],
   calc:['計算機 (拡張付)','A-Z単位（10A, 2.5Bなど）や × / ÷ 記号、関数（sin, log, √, ^, !）、カスタム変数登録、複数タブ切り替えに対応した関数電卓です。'],
   memo:['メモ帳','10個のメモを自動保存できます。「+ 大見出し」「+ 中見出し」「+ 小見出し」で階層を作り、「閲覧 (折りたたみ)」タブに切り替えると見出しごとに開閉できます。'],
   chat:['チャット / 掲示板','ログイン不要のリアルタイム掲示板です。名前は自動保存され、外国語の投稿は「[翻訳]」ボタンで現在の言語に翻訳できます。'],
@@ -94,6 +95,7 @@ const AREAS=[
 ];
 const EST_BOSS=s=>{if(s>4100)return 1.92e153*Math.pow(1000003.08,(s-4100)/100);let prev=[0,1],next=null;for(const a of AREAS){if(a[3]){const v=pNum(a[3]);if(s<=a[1]){next=[a[1],v];break;}prev=[a[1],v];}}if(!next)return prev[1];const t=(s-prev[0])/(next[0]-prev[0]);return prev[1]*Math.pow(next[1]/prev[1],t);};
 const calcStg=()=>{const s=Math.max(1,parseInt($('s-in').value)||1);let ai=AREAS.findIndex(a=>s>=a[0]&&s<=a[1]),aName='',bEnd=0;if(ai>=0){const a=AREAS[ai];aName=`${ai+1}. ${a[2]} (${a[0]}~${a[1]})`;bEnd=a[1];}else{const idx=Math.floor((s-1)/100)+1,st=(idx-1)*100+1,ed=idx*100;aName=`${idx}. 未知エリア (${st}~${ed})`;bEnd=ed;}const hp=EST_BOSS(s),boss=EST_BOSS(bEnd);$('s-res').innerHTML=T('stgMsg')(aName,fNum(hp),fNum(boss));};
+
 let cTabs=[{name:'タブ1',disp:'',ans:'0',vars:{},isDeg:false,fmtMode:0}],curTab=0,isExt=false,memos=Array.from({length:10},(_,i)=>({t:`メモ${i+1}`,c:'',folds:{}})),curMemo=0,memoMode='edit';
 const curC=()=>cTabs[curTab],syncTab=()=>{const c=curC();if(!c)return;c.disp=$('disp').value;c.ans=$('ans').textContent;};
 const renderTabs=()=>{const el=$('calc-tabs');if(!el)return;el.innerHTML=cTabs.map((t,i)=>`<button class="sub ${i===curTab?'act':''}" style="padding:5px 10px;font-size:12px;white-space:nowrap" onclick="selTab(${i})">${t.name}${cTabs.length>1?` <b style="color:#ff8a80" onclick="event.stopPropagation();delTab(${i})">×</b>`:''}</button>`).join('')+`<button class="sub" style="padding:5px 10px;font-size:12px" onclick="addTab()">+</button>`;};
@@ -230,10 +232,44 @@ const loadInq=async()=>{
 };
 const replyInq=async id=>{if(!isAdm)return;const rep=$('rep-'+id)?.value.trim();if(!rep)return;const r=await fetch(`${FB_URL}/inquiries/${id}.json`);const cur=await r.json();if(!cur)return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cur,reply:rep})});loadInq();};
 const delInq=async id=>{if(!isAdm||!confirm('削除しますか？'))return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'DELETE'});loadInq();};
+/* === 外伝計算 (Gaiden Calculator) === */
+const GAI_S_BASE=411.24444444444447,GAI_S_STEP=1232/15;
+const GAI_SS_BASE=1969.5216666666668,GAI_SS_STEP=5908.75/15;
+const gaiCompAtk=(rk,lv)=>{const l=Math.max(1,Math.min(100,parseInt(lv)||1));if(rk==='S')return GAI_S_BASE+GAI_S_STEP*(l-1);if(rk==='SS')return GAI_SS_BASE+GAI_SS_STEP*(l-1);return 0;};
+let gaiSt={slimes:[{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100}],skillSum:'14900',ownEffs:[{val:'0'}],stat:'0',relOwn:'0',relStatue:'0',relMask:'0',relBook:'0',bonuses:[{val:'0'}]};
+const renderGai=()=>{
+  const sBox=$('gai-slimes');if(!sBox)return;
+  sBox.innerHTML=gaiSt.slimes.map((s,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:24%;font-size:13px">${i+1}体目</span><select style="width:42%" onchange="gaiSt.slimes[${i}].rk=this.value;calcGai()"><option value="SS" ${s.rk==='SS'?'selected':''}>SS (ジニ/コムリド)</option><option value="S" ${s.rk==='S'?'selected':''}>S (ヘマー)</option><option value="NONE" ${s.rk==='NONE'?'selected':''}>なし</option></select><input type="number" min="1" max="100" value="${s.lv}" style="width:30%" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;calcGai()"></div>`).join('');
+  const oBox=$('gai-own-list');
+  if(oBox)oBox.innerHTML=gaiSt.ownEffs.map((o,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:36%;font-size:13px">所持効果 ${i+1}</span><input value="${escH(o.val??'0')}" style="width:48%" placeholder="n (%)" oninput="gaiSt.ownEffs[${i}].val=this.value;calcGai()"><button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiOwn(${i})">×</button></div>`).join('');
+  const bBox=$('gai-bonus-list');
+  if(bBox)bBox.innerHTML=gaiSt.bonuses.map((b,i)=>`<div class="row" style="margin-bottom:6px"><span style="width:36%;font-size:13px">ボーナス ${i+1}</span><input value="${escH(b.val??'0')}" style="width:48%" placeholder="n (%)" oninput="gaiSt.bonuses[${i}].val=this.value;calcGai()"><button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiBonus(${i})">×</button></div>`).join('');
+};
+const addGaiOwn=()=>{gaiSt.ownEffs.push({val:'0'});renderGai();calcGai();};
+const delGaiOwn=i=>{if(gaiSt.ownEffs.length<=1)gaiSt.ownEffs[0]={val:'0'};else gaiSt.ownEffs.splice(i,1);renderGai();calcGai();};
+const addGaiBonus=()=>{gaiSt.bonuses.push({val:'0'});renderGai();calcGai();};
+const delGaiBonus=i=>{if(gaiSt.bonuses.length<=1)gaiSt.bonuses[0]={val:'0'};else gaiSt.bonuses.splice(i,1);renderGai();calcGai();};
+const syncGaiInputs=()=>{if($('gai-skill'))gaiSt.skillSum=$('gai-skill').value;if($('gai-stat'))gaiSt.stat=$('gai-stat').value;if($('gai-rel-own'))gaiSt.relOwn=$('gai-rel-own').value;if($('gai-rel-statue'))gaiSt.relStatue=$('gai-rel-statue').value;if($('gai-rel-mask'))gaiSt.relMask=$('gai-rel-mask').value;if($('gai-rel-book'))gaiSt.relBook=$('gai-rel-book').value;};
+const loadGaiInputs=()=>{if($('gai-skill'))$('gai-skill').value=gaiSt.skillSum??'14900';if($('gai-stat'))$('gai-stat').value=gaiSt.stat??'0';if($('gai-rel-own'))$('gai-rel-own').value=gaiSt.relOwn??'0';if($('gai-rel-statue'))$('gai-rel-statue').value=gaiSt.relStatue??'0';if($('gai-rel-mask'))$('gai-rel-mask').value=gaiSt.relMask??'0';if($('gai-rel-book'))$('gai-rel-book').value=gaiSt.relBook??'0';};
+const calcGai=()=>{
+  syncGaiInputs();const resEl=$('gai-res');if(!resEl)return;
+  const pct=v=>{const n=pNum(v);return isNaN(n)?0:n;},mult1p=v=>1+pct(v)/100;
+  const compBaseSum=gaiSt.slimes.map(s=>gaiCompAtk(s.rk,s.lv)).reduce((a,b)=>a+b,0);
+  const statueMult=mult1p(gaiSt.relStatue),compTotalMult=(compBaseSum/100)*statueMult;
+  const skillSumPct=pct(gaiSt.skillSum),skillMult=skillSumPct/100;
+  let ownTotalMult=1;gaiSt.ownEffs.forEach(o=>{ownTotalMult*=mult1p(o.val);});
+  const statMult=mult1p(gaiSt.stat),relOwnMult=mult1p(gaiSt.relOwn),maskMult=mult1p(gaiSt.relMask),bookMult=mult1p(gaiSt.relBook);
+  let bonusMult=1;gaiSt.bonuses.forEach(b=>{bonusMult*=mult1p(b.val);});
+  const totalMult=compTotalMult*skillMult*ownTotalMult*statMult*relOwnMult*maskMult*bookMult*bonusMult;
+  resEl.innerHTML=`<b>【外伝 総合火力倍率】</b><br><span style="font-size:18px;color:#34d399;font-weight:800">${fNum(totalMult)}x</span><br><br>仲間攻撃力合計: <b>${compBaseSum.toFixed(2)}%</b> (彫刻像込: <b>${fNum(compTotalMult)}x</b>)<br>固有スキル合計: <b>${fNum(skillSumPct)}%</b> (<b>${fNum(skillMult)}x</b>)<br>所持効果積: <b>${fNum(ownTotalMult)}x</b><br>ステータス: <b>${fNum(statMult)}x</b> / 遺物所持: <b>${fNum(relOwnMult)}x</b><br>キツネの仮面: <b>${fNum(maskMult)}x</b> / 怪しい本: <b>${fNum(bookMult)}x</b><br>ボーナス積: <b>${fNum(bonusMult)}x</b>`;
+  save();
+};
+const initGaiden=()=>{loadGaiInputs();renderGai();calcGai();};
+
 const setLang=(l,skip)=>{
   lang=l;$('sel-lang').value=l;
   if($('lang-note'))$('lang-note').textContent={ja:'',en:'* English names follow the global version.',zh:'※繁體中文為參考翻譯',ko:'※한국어는 참고 번역입니다'}[l]||'';
-  ['title','magic','gear','crystal','stage','gacha','astro','calc','memo','chat','inq','ver'].forEach(k=>{if($('b-'+k))$('b-'+k).textContent=T(k);if($('t-'+k))$('t-'+k).textContent=T(k);});
+  ['title','magic','gear','crystal','stage','gacha','astro','gaiden','calc','memo','chat','inq','ver'].forEach(k=>{if($('b-'+k))$('b-'+k).textContent=T(k);if($('t-'+k))$('t-'+k).textContent=T(k);});
   document.querySelectorAll('.b-back').forEach(e=>e.textContent=T('back'));
   ['mcore','gcore','cin','sin'].forEach(k=>{$('l-'+k).textContent=T(k);});
   ['mcalc','gcalc','vadd','exp','imp','g1','g10','gss','grst'].forEach(k=>{if($('b-'+k))$('b-'+k).textContent=T(k);});
@@ -251,7 +287,8 @@ const setLang=(l,skip)=>{
 const go=v=>{
   const ld=$('loader');
   const run=()=>{
-    ['home','magic','gear','crystal','stage','gacha','astro','calc','memo','chat','inq','ver'].forEach(id=>{const el=$('v-'+id);if(el)el.classList.toggle('hide',id!==v);});
+    ['home','magic','gear','crystal','stage','gacha','astro','gaiden','calc','memo','chat','inq','ver'].forEach(id=>{const el=$('v-'+id);if(el)el.classList.toggle('hide',id!==v);});
+    if(v==='gaiden')initGaiden();
     if(v==='crystal')calcCry();
     if(v==='stage')calcStg();
     if(v==='gacha')renderG();
@@ -266,7 +303,8 @@ const go=v=>{
 };
 const getSt=()=>{
   try{syncTab();}catch(e){}
-  return{lang,mc:$('m-core')?.value,mr:T('mItems').map((_,i)=>[$('m-rk'+i)?.value,$('m-r'+i)?.value]),gc:$('g-core')?.value,gr:T('gItems').map((_,i)=>[$('g-rk'+i)?.value,$('g-r'+i)?.value]),ci:$('c-in')?.value,si:$('s-in')?.value,gCnt,gBag,gJel,gDay,gPity,gPu,cTabs,curTab,memos,curMemo,chatNm:$('chat-name')?.value,myInqs,verData,admRawKey:isAdm?admRawKey:'',astro:window.getAstroSt?getAstroSt():null};
+  try{syncGaiInputs();}catch(e){}
+  return{lang,mc:$('m-core')?.value,mr:T('mItems').map((_,i)=>[$('m-rk'+i)?.value,$('m-r'+i)?.value]),gc:$('g-core')?.value,gr:T('gItems').map((_,i)=>[$('g-rk'+i)?.value,$('g-r'+i)?.value]),ci:$('c-in')?.value,si:$('s-in')?.value,gCnt,gBag,gJel,gDay,gPity,gPu,cTabs,curTab,memos,curMemo,chatNm:$('chat-name')?.value,myInqs,verData,admRawKey:isAdm?admRawKey:'',gaiSt,astro:window.getAstroSt?getAstroSt():null};
 };
 const setSt=s=>{
   if(!s)return;
@@ -285,234 +323,8 @@ const setSt=s=>{
   if(Array.isArray(s.myInqs))myInqs=s.myInqs;
   if(s.verData&&s.verData.curVer)verData=s.verData;
   if(s.admRawKey&&$('adm-key')){$('adm-key').value=s.admRawKey;chkAdmin(s.admRawKey);}
+  if(s.gaiSt){gaiSt=Object.assign(gaiSt,s.gaiSt);loadGaiInputs();renderGai();}
   if(s.astro&&window.setAstroSt)setAstroSt(s.astro);
 };
 const KEY='slime_tool_v2',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(getSt()));}catch(e){}},expData=()=>{const c=btoa(encodeURIComponent(JSON.stringify(getSt())));$('code-io').value=c;navigator.clipboard?.writeText(c);alert(T('expOk'));},impData=()=>{try{const c=$('code-io').value.trim();if(c){setSt(JSON.parse(decodeURIComponent(atob(c))));setLang(lang,1);save();alert(T('impOk'));}}catch(e){alert(T('impErr'));}};
 window.onload=()=>{try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.gJel===undefined)s.gJel=0;setSt(s);}catch(e){}setLang(lang,1);renderTabs();chkUtc();syncVerFromFB();};
-/* === 外伝計算 (Gaiden Calculator) === */
-const GAI_S_BASE = 411.24444444444447, GAI_S_STEP = 1232 / 15;
-const GAI_SS_BASE = 1969.5216666666668, GAI_SS_STEP = 5908.75 / 15;
-const gaiCompAtk = (rk, lv) => {
-  const l = Math.max(1, Math.min(100, parseInt(lv) || 1));
-  if (rk === 'S') return GAI_S_BASE + GAI_S_STEP * (l - 1);
-  if (rk === 'SS') return GAI_SS_BASE + GAI_SS_STEP * (l - 1);
-  return 0;
-};
-let gaiSt = {
-  slimes: [
-    { rk: 'SS', lv: 100 },
-    { rk: 'SS', lv: 100 },
-    { rk: 'SS', lv: 100 },
-    { rk: 'SS', lv: 100 },
-    { rk: 'SS', lv: 100 }
-  ],
-  skillSum: '14900',
-  ownEffs: [{ type: 'atk', val: '0' }],
-  stat: '0',
-  relOwn: '0',
-  relStatue: '0',
-  relMask: '0',
-  relBook: '0',
-  bonuses: [{ val: '0' }]
-};
-const renderGai = () => {
-  const sBox = $('gai-slimes');
-  if (!sBox) return;
-  sBox.innerHTML = gaiSt.slimes.map((s, i) => `
-    <div class="row" style="margin-bottom:6px">
-      <span style="width:24%;font-size:13px">${i + 1}体目</span>
-      <select style="width:42%" onchange="gaiSt.slimes[${i}].rk=this.value;calcGai()">
-        <option value="SS" ${s.rk === 'SS' ? 'selected' : ''}>SS (ジニ/コムリド)</option>
-        <option value="S" ${s.rk === 'S' ? 'selected' : ''}>S (ヘマー)</option>
-        <option value="NONE" ${s.rk === 'NONE' ? 'selected' : ''}>なし</option>
-      </select>
-      <input type="number" min="1" max="100" value="${s.lv}" style="width:30%" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;calcGai()">
-    </div>
-  `).join('');
-
-  const oBox = $('gai-own-list');
-  if (oBox) {
-    oBox.innerHTML = gaiSt.ownEffs.map((o, i) => `
-      <div class="row" style="margin-bottom:6px">
-        <select style="width:40%" onchange="gaiSt.ownEffs[${i}].type=this.value;calcGai()">
-          <option value="atk" ${o.type === 'atk' ? 'selected' : ''}>攻撃力 (%)</option>
-          <option value="crit" ${o.type === 'crit' ? 'selected' : ''}>クリダメ (%)</option>
-        </select>
-        <input value="${escH(o.val)}" style="width:44%" placeholder="n (%)" oninput="gaiSt.ownEffs[${i}].val=this.value;calcGai()">
-        <button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiOwn(${i})">×</button>
-      </div>
-    `).join('');
-  }
-
-  const bBox = $('gai-bonus-list');
-  if (bBox) {
-    bBox.innerHTML = gaiSt.bonuses.map((b, i) => `
-      <div class="row" style="margin-bottom:6px">
-        <span style="width:36%;font-size:13px">ボーナス ${i + 1}</span>
-        <input value="${escH(b.val)}" style="width:48%" placeholder="n (%)" oninput="gaiSt.bonuses[${i}].val=this.value;calcGai()">
-        <button class="sub" style="width:12%;padding:8px 0;color:#f87171" onclick="delGaiBonus(${i})">×</button>
-      </div>
-    `).join('');
-  }
-};
-const addGaiOwn = () => {
-  gaiSt.ownEffs.push({ type: 'atk', val: '0' });
-  renderGai();
-  calcGai();
-};
-const delGaiOwn = i => {
-  if (gaiSt.ownEffs.length <= 1) gaiSt.ownEffs[0] = { type: 'atk', val: '0' };
-  else gaiSt.ownEffs.splice(i, 1);
-  renderGai();
-  calcGai();
-};
-const addGaiBonus = () => {
-  gaiSt.bonuses.push({ val: '0' });
-  renderGai();
-  calcGai();
-};
-const delGaiBonus = i => {
-  if (gaiSt.bonuses.length <= 1) gaiSt.bonuses[0] = { val: '0' };
-  else gaiSt.bonuses.splice(i, 1);
-  renderGai();
-  calcGai();
-};
-const syncGaiInputs = () => {
-  if ($('gai-skill')) gaiSt.skillSum = $('gai-skill').value;
-  if ($('gai-stat')) gaiSt.stat = $('gai-stat').value;
-  if ($('gai-rel-own')) gaiSt.relOwn = $('gai-rel-own').value;
-  if ($('gai-rel-statue')) gaiSt.relStatue = $('gai-rel-statue').value;
-  if ($('gai-rel-mask')) gaiSt.relMask = $('gai-rel-mask').value;
-  if ($('gai-rel-book')) gaiSt.relBook = $('gai-rel-book').value;
-};
-const loadGaiInputs = () => {
-  if ($('gai-skill')) $('gai-skill').value = gaiSt.skillSum ?? '14900';
-  if ($('gai-stat')) $('gai-stat').value = gaiSt.stat ?? '0';
-  if ($('gai-rel-own')) $('gai-rel-own').value = gaiSt.relOwn ?? '0';
-  if ($('gai-rel-statue')) $('gai-rel-statue').value = gaiSt.relStatue ?? '0';
-  if ($('gai-rel-mask')) $('gai-rel-mask').value = gaiSt.relMask ?? '0';
-  if ($('gai-rel-book')) $('gai-rel-book').value = gaiSt.relBook ?? '0';
-};
-
-const calcGai = () => {
-  syncGaiInputs();
-  const resEl = $('gai-res');
-  if (!resEl) return;
-
-  const pct = v => {
-    const n = pNum(v);
-    return isNaN(n) ? 0 : n;
-  };
-  const mult1p = v => 1 + pct(v) / 100;
-
-  // 1. 全ての仲間の攻撃力の合計 (%) × スライムの彫刻像 (1+n%)
-  const compList = gaiSt.slimes.map(s => gaiCompAtk(s.rk, s.lv));
-  const compBaseSum = compList.reduce((a, b) => a + b, 0);
-  const statueMult = mult1p(gaiSt.relStatue);
-  const compTotalMult = (compBaseSum / 100) * statueMult;
-
-  // 2. 全てのスライムのスキル倍率の合計 (%)
-  const skillSumPct = pct(gaiSt.skillSum);
-  const skillMult = skillSumPct / 100;
-
-  // 3. 所持効果 (攻撃力・クリダメすべて ×(1+n%) の積)
-  let ownAtkMult = 1, ownCritMult = 1;
-  gaiSt.ownEffs.forEach(o => {
-    const m = mult1p(o.val);
-    if (o.type === 'crit') ownCritMult *= m;
-    else ownAtkMult *= m;
-  });
-  const ownTotalMult = ownAtkMult * ownCritMult;
-
-  // 4. ステータス (1+n%)
-  const statMult = mult1p(gaiSt.stat);
-
-  // 5. 遺物の所持効果 (1+n%) & 遺物効果 (キツネの仮面・怪しい本)
-  const relOwnMult = mult1p(gaiSt.relOwn);
-  const maskMult = mult1p(gaiSt.relMask);
-  const bookMult = mult1p(gaiSt.relBook);
-
-  // 6. ボーナスの積 (すべて攻撃力 ×(1+n%) の積)
-  let bonusMult = 1;
-  gaiSt.bonuses.forEach(b => { bonusMult *= mult1p(b.val); });
-
-  const totalMult = compTotalMult * skillMult * ownTotalMult * statMult * relOwnMult * maskMult * bookMult * bonusMult;
-
-  resEl.innerHTML =
-    `<b>【外伝 総合火力倍率】</b><br>` +
-    `<span style="font-size:18px;color:#34d399;font-weight:800">${fNum(totalMult)}x</span><br><br>` +
-    `仲間攻撃力合計: <b>${compBaseSum.toFixed(2)}%</b> (彫刻像込: <b>${fNum(compTotalMult)}x</b>)<br>` +
-    `固有スキル合計: <b>${fNum(skillSumPct)}%</b> (<b>${fNum(skillMult)}x</b>)<br>` +
-    `所持効果積: <b>${fNum(ownTotalMult)}x</b> (攻撃:${fNum(ownAtkMult)}x / クリ:${fNum(ownCritMult)}x)<br>` +
-    `ステータス: <b>${fNum(statMult)}x</b> / 遺物所持: <b>${fNum(relOwnMult)}x</b><br>` +
-    `キツネの仮面: <b>${fNum(maskMult)}x</b> / 怪しい本: <b>${fNum(bookMult)}x</b><br>` +
-    `ボーナス積: <b>${fNum(bonusMult)}x</b>`;
-  save();
-};
-
-const initGaiden = () => {
-  loadGaiInputs();
-  renderGai();
-  calcGai();
-};
-
-// 多言語・ヘルプ・画面遷移・保存/復元のフック拡張
-I18N.ja.gaiden = '外伝計算';
-I18N.en.gaiden = 'Gaiden Calc';
-I18N.zh.gaiden = '外傳計算';
-I18N.ko.gaiden = '외전 계산';
-HELP_TXT.gaiden = [
-  '外伝計算',
-  '1〜5体目のスライムランク(S/SS)とLvから仲間の攻撃力合計を算出し、固有スキル合計・所持効果(攻撃/クリダメ)・ステータス・遺物所持効果・遺物効果(彫刻像/キツネの仮面/怪しい本)・ボーナスの積をすべて掛け合わせて外伝の総合火力倍率を計算します。'
-];
-
-const _origSetLang = setLang;
-setLang = (l, skip) => {
-  _origSetLang(l, true);
-  if ($('b-gaiden')) $('b-gaiden').textContent = T('gaiden');
-  if ($('t-gaiden')) $('t-gaiden').textContent = T('gaiden');
-  if (!skip) save();
-};
-
-const _origGo = go;
-go = v => {
-  if (v === 'gaiden') {
-    ['home','magic','gear','crystal','stage','gacha','astro','calc','memo','chat','inq','ver','gaiden'].forEach(id => {
-      const el = $('v-' + id);
-      if (el) el.classList.toggle('hide', id !== 'gaiden');
-    });
-    initGaiden();
-    return;
-  }
-  const gv = $('v-gaiden');
-  if (gv) gv.classList.add('hide');
-  _origGo(v);
-};
-
-
-const _origGetSt = getSt;
-getSt = () => {
-  syncGaiInputs();
-  const base = _origGetSt();
-  base.gaiSt = gaiSt;
-  return base;
-};
-
-const _origSetSt = setSt;
-setSt = s => {
-  _origSetSt(s);
-  if (s && s.gaiSt) {
-    gaiSt = Object.assign({
-      slimes: [
-        { rk: 'SS', lv: 100 }, { rk: 'SS', lv: 100 }, { rk: 'SS', lv: 100 },
-        { rk: 'SS', lv: 100 }, { rk: 'SS', lv: 100 }
-      ],
-      skillSum: '14900',
-      ownEffs: [{ type: 'atk', val: '0' }],
-      stat: '0', relOwn: '0', relStatue: '0', relMask: '0', relBook: '0',
-      bonuses: [{ val: '0' }]
-    }, s.gaiSt);
-    loadGaiInputs();
-    renderGai();
-  }
-};
