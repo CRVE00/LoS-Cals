@@ -130,37 +130,42 @@ button:active{transform:scale(.98)}
 <div id="v-gaiden" class="hide">
   <button class="sub b-back" onclick="go('home')">← ホーム</button>
   <h2><span id="t-gaiden">外伝計算</span><button class="hbtn" onclick="showHelp('gaiden')">？</button></h2>
+
   <div class="card">
-    <div style="font-size:12.5px;color:#34d399;font-weight:700;margin-bottom:6px">1〜5体目のスライム</div>
+    <div style="font-size:12.5px;color:#34d399;font-weight:700;margin-bottom:6px">スライム</div>
     <div id="gai-slimes"></div>
-    <div class="row" style="margin-top:8px"><span>固有スキル合計 (%)</span><input id="gai-skill" value="14900" oninput="saveGaiOnly()"></div>
+    <div class="row" style="margin-top:8px"><span>固有スキル合計 (%)</span><input id="gai-skill" value="0" oninput="saveGaiOnly()"></div>
   </div>
+
+  <div class="card">
+    <div style="font-size:12.5px;color:#34d399;font-weight:700;margin-bottom:6px">ゴールド強化</div>
+    <div class="row"><span>攻撃力 (Lv)</span><input id="gai-gold-atk" type="number" min="0" value="0" oninput="saveGaiOnly()"></div>
+    <div class="row"><span>会心ダメ (Lv)</span><input id="gai-gold-crit" type="number" min="0" value="0" oninput="saveGaiOnly()"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:12.5px;color:#34d399;font-weight:700;margin-bottom:6px">遺物所持効果 (%)</div>
+    <div id="gai-relown-list"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:12.5px;color:#34d399;font-weight:700;margin-bottom:6px">遺物効果 (%)</div>
+    <div class="row"><span>スライムの彫刻像</span><input id="gai-rel-statue" value="0" oninput="saveGaiOnly()"></div>
+    <div class="row"><span>キツネの仮面</span><input id="gai-rel-mask" value="0" oninput="saveGaiOnly()"></div>
+    <div class="row"><span>怪しい本</span><input id="gai-rel-book" value="0" oninput="saveGaiOnly()"></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span>主人公効果 (%)</span><input id="gai-hero" value="0" oninput="saveGaiOnly()"></div>
+  </div>
+
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <span style="font-size:12.5px;color:#34d399;font-weight:700">スライムの所持効果</span>
-      <button class="sub" style="padding:3px 10px;font-size:12px" onclick="addGaiOwn()">+ 追加</button>
-    </div>
-    <div id="gai-own-list"></div>
-  </div>
-  <div class="card">
-    <div class="row"><span>ステータス (%)</span><input id="gai-stat" value="0" oninput="saveGaiOnly()"></div>
-  </div>
-  <div class="card">
-    <div class="row"><span>遺物の所持効果 (%)</span><input id="gai-rel-own" value="0" oninput="saveGaiOnly()"></div>
-  </div>
-  <div class="card">
-    <div style="font-size:12.5px;color:#34d399;font-weight:700;margin-bottom:6px">遺物の効果</div>
-    <div class="row"><span>スライムの彫刻像 (%)</span><input id="gai-rel-statue" value="0" oninput="saveGaiOnly()"></div>
-    <div class="row"><span>キツネの仮面 (%)</span><input id="gai-rel-mask" value="0" oninput="saveGaiOnly()"></div>
-    <div class="row"><span>怪しい本 (%)</span><input id="gai-rel-book" value="0" oninput="saveGaiOnly()"></div>
-  </div>
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <span style="font-size:12.5px;color:#34d399;font-weight:700">ボーナス</span>
+      <span style="font-size:12.5px;color:#34d399;font-weight:700">ボーナス (%)</span>
       <button class="sub" style="padding:3px 10px;font-size:12px" onclick="addGaiBonus()">+ 追加</button>
     </div>
     <div id="gai-bonus-list"></div>
-    <button style="width:100%;margin-top:8px" onclick="calcGai()">計算する</button>
+    <button style="width:100%;margin-top:8px" onclick="calcGai()">計算</button>
     <div id="gai-res" class="res hide"></div>
   </div>
 </div>
@@ -218,7 +223,8 @@ button:active{transform:scale(.98)}
   </div>
 </div>
 <div id="loader"><div class="spin"></div><div style="font-size:11px;letter-spacing:.12em;color:#34d399;font-weight:700">LOADING...</div></div>
-<script src="calc.js?v=37"></script><script src="astro.js?v=20"></script><script src="lang.js?v=10"></script><script src="music.js?v=2"></script>
+<script src="calc.js?v=38"></script><script src="astro.js?v=20"></script><script src="lang.js?v=10"></script><script src="music.js?v=4"></script>
+
 <script>
 function spawnFx(x,y,cnt=9,big=false){
   const r=document.createElement('div');
@@ -250,7 +256,7 @@ function spawnFx(x,y,cnt=9,big=false){
       cur=100;clearInterval(iv);
       bar.style.width='100%';pct.textContent='100%';msg.textContent='100% COMPLETE!';
       bar.style.background='linear-gradient(90deg,#34d399,#fef08a,#ffffff)';
-      pct.style.color='#fef08a';
+      pct.color='#fef08a';
       setTimeout(()=>{
         box.style.display='none';rdy.classList.remove('hide');rdy.style.display='flex';
         ids.forEach((id,idx)=>{
