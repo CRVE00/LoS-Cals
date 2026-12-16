@@ -2,15 +2,32 @@
 (function(){
   const INIT_BGM_SRC = '亡き世界の子守歌.mp3';
   const INIT_BGM_TITLE = '亡き世界の子守歌';
-  const M_KEY = 'slime_music_v4';
+  const M_KEY = 'slime_music_v5';
+
   let tracks = [{ id: 'init_bgm', type: 'audio', title: INIT_BGM_TITLE, src: INIT_BGM_SRC }];
   let curIdx = 0;
   let isPlaying = false;
+  let cachedBlobUrl = null;
+  let preloadPromise = null;
   const audioEl = new Audio();
   audioEl.preload = 'auto';
   let ytPlayer = null;
   let ytReady = false;
   let pendingYtId = null;
+
+  function preloadDefaultAudio(){
+    if(cachedBlobUrl) return Promise.resolve(cachedBlobUrl);
+    if(preloadPromise) return preloadPromise;
+    preloadPromise = fetch(INIT_BGM_SRC)
+      .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+      .then(b => {
+        const audioBlob = new Blob([b], { type: b.type || 'audio/mp4' });
+        cachedBlobUrl = URL.createObjectURL(audioBlob);
+        return cachedBlobUrl;
+      })
+      .catch(() => null);
+    return preloadPromise;
+  }
 
   function loadMusicState(){
     try{
@@ -161,7 +178,7 @@
     if(spBox){ spBox.innerHTML = ''; spBox.classList.add('hide'); }
   }
 
-  function playTrack(idx){
+  async function playTrack(idx){
     if(idx < 0 || idx >= tracks.length) idx = 0;
     curIdx = idx;
     saveMusicState();
@@ -177,7 +194,12 @@
     if(tr.type === 'audio'){
       seekWrap.classList.remove('hide');
       spBox.classList.add('hide');
-      audioEl.src = tr.src;
+      let playSrc = tr.src;
+      if(tr.id === 'init_bgm'){
+        const blobUrl = await preloadDefaultAudio();
+        if(blobUrl) playSrc = blobUrl;
+      }
+      audioEl.src = playSrc;
       audioEl.load();
       const p = audioEl.play();
       if(p !== undefined){
@@ -323,6 +345,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     loadMusicState();
     injectUI();
+    preloadDefaultAudio(); // 起動時に初期曲を裏で事前ダウンロード
     setInterval(updateProgress, 500);
   });
 })();
