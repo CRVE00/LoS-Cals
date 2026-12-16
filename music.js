@@ -2,7 +2,7 @@
 (function(){
   const INIT_BGM_SRC = '亡き世界の子守歌.mp3';
   const INIT_BGM_TITLE = '亡き世界の子守歌';
-  const M_KEY = 'slime_music_v5';
+  const M_KEY = 'slime_music_v6';
 
   let tracks = [{ id: 'init_bgm', type: 'audio', title: INIT_BGM_TITLE, src: INIT_BGM_SRC }];
   let curIdx = 0;
@@ -13,7 +13,6 @@
   audioEl.preload = 'auto';
   let ytPlayer = null;
   let ytReady = false;
-  let pendingYtId = null;
 
   function preloadDefaultAudio(){
     if(cachedBlobUrl) return Promise.resolve(cachedBlobUrl);
@@ -47,7 +46,7 @@
   function injectUI(){
     const style = document.createElement('style');
     style.textContent = `
-      #music-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(11,14,20,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(52,211,153,.35);padding:8px 14px 10px;z-index:9990;box-shadow:0 -4px 20px rgba(0,0,0,.55)}
+      #music-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(11,14,20,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(52,211,153,.35);padding:8px 14px 10px;z-index:9990;box-shadow:0 -4px 20px rgba(0,0,0,.55)}
       #music-bar.hide{display:none!important}
       .mb-inner{max-width:480px;margin:auto}
       .mb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
@@ -67,7 +66,8 @@
       .pl-badge.yt{background:rgba(248,113,113,.2);color:#f87171;border:1px solid rgba(248,113,113,.4)}
       .pl-badge.sp{background:rgba(52,211,153,.2);color:#34d399;border:1px solid rgba(52,211,153,.4)}
       .pl-badge.au{background:rgba(56,189,248,.2);color:#38bdf8;border:1px solid rgba(56,189,248,.4)}
-      #sp-embed-box iframe{width:100%;height:80px;border:none;border-radius:8px;margin-top:6px}
+      #embed-box{margin-top:6px;border-radius:8px;overflow:hidden}
+      #embed-box iframe{width:100%;height:80px;border:none;display:block}
     `;
     document.head.appendChild(style);
 
@@ -102,9 +102,9 @@
         <div class="mb-top">
           <div class="mb-title" id="mb-title">STOPPED</div>
           <div class="mb-ctrls">
-            <button class="mb-btn" onclick="MusicPlayer.skip(-10)">-10s</button>
+            <button class="mb-btn" id="mb-rw" onclick="MusicPlayer.skip(-10)">-10s</button>
             <button class="mb-btn play" id="mb-play" onclick="MusicPlayer.togglePlay()">PLAY</button>
-            <button class="mb-btn" onclick="MusicPlayer.skip(10)">+10s</button>
+            <button class="mb-btn" id="mb-ff" onclick="MusicPlayer.skip(10)">+10s</button>
             <button class="mb-btn" onclick="MusicPlayer.next()">NEXT</button>
             <button class="mb-btn" onclick="MusicPlayer.stopAndHide()">×</button>
           </div>
@@ -114,53 +114,21 @@
           <input type="range" id="mb-seek" min="0" max="100" value="0" step="0.1" oninput="MusicPlayer.seekTo(this.value)">
           <span id="mb-dur">0:00</span>
         </div>
-        <div id="sp-embed-box" class="hide"></div>
+        <div id="embed-box" class="hide"></div>
       </div>
     `;
     document.body.appendChild(bar);
-
-    const ytDiv = document.createElement('div');
-    ytDiv.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px';
-    ytDiv.innerHTML = '<div id="yt-hidden-player"></div>';
-    document.body.appendChild(ytDiv);
   }
   function parseUrl(raw){
     const url = raw.trim();
     if(!url) return null;
-    const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/);
+    const ytMatch = url.match(/(?:youtu\.be\/|(?:www\.|m\.|music\.)?youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/);
     if(ytMatch) return { type: 'youtube', mediaId: ytMatch[1], src: url };
     const spMatch = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|playlist|album)\/([a-zA-Z0-9]+)/);
     if(spMatch) return { type: 'spotify', spKind: spMatch[1], mediaId: spMatch[2], src: url };
     if(/^https?:\/\/.+\.(mp3|wav|ogg|m4a)(\?.*)?$/i.test(url)) return { type: 'audio', src: url };
     return null;
   }
-
-  function ensureYtApi(){
-    if(window.YT && window.YT.Player) return;
-    if(document.getElementById('yt-iframe-api')) return;
-    const tag = document.createElement('script');
-    tag.id = 'yt-iframe-api';
-    tag.src = 'https://youtube.com';
-    document.head.appendChild(tag);
-  }
-
-  window.onYouTubeIframeAPIReady = function(){
-    ytPlayer = new YT.Player('yt-hidden-player', {
-      height: '1', width: '1',
-      playerVars: { autoplay: 0, controls: 0, playsinline: 1 },
-      events: {
-        onReady: () => {
-          ytReady = true;
-          if(pendingYtId){ ytPlayer.loadVideoById(pendingYtId); pendingYtId = null; }
-        },
-        onStateChange: e => {
-          if(e.data === YT.PlayerState.ENDED) nextTrack();
-          if(e.data === YT.PlayerState.PLAYING){ isPlaying = true; updateBarUI(); }
-          if(e.data === YT.PlayerState.PAUSED){ isPlaying = false; updateBarUI(); }
-        }
-      }
-    });
-  };
 
   function fmtTime(sec){
     if(!isFinite(sec) || sec < 0) return '0:00';
@@ -171,11 +139,8 @@
 
   function stopAllEngines(){
     audioEl.pause();
-    if(ytReady && ytPlayer && ytPlayer.pauseVideo){
-      try{ ytPlayer.pauseVideo(); }catch(e){}
-    }
-    const spBox = document.getElementById('sp-embed-box');
-    if(spBox){ spBox.innerHTML = ''; spBox.classList.add('hide'); }
+    const emb = document.getElementById('embed-box');
+    if(emb){ emb.innerHTML = ''; emb.classList.add('hide'); }
   }
 
   async function playTrack(idx){
@@ -187,13 +152,20 @@
 
     const bar = document.getElementById('music-bar');
     const seekWrap = document.getElementById('mb-seek-wrap');
-    const spBox = document.getElementById('sp-embed-box');
+    const emb = document.getElementById('embed-box');
+    const rw = document.getElementById('mb-rw');
+    const ff = document.getElementById('mb-ff');
+    const pl = document.getElementById('mb-play');
     bar.classList.remove('hide');
-    document.body.style.paddingBottom = '86px';
 
     if(tr.type === 'audio'){
       seekWrap.classList.remove('hide');
-      spBox.classList.add('hide');
+      emb.classList.add('hide');
+      rw.classList.remove('hide');
+      ff.classList.remove('hide');
+      pl.classList.remove('hide');
+      document.body.style.paddingBottom = '86px';
+
       let playSrc = tr.src;
       if(tr.id === 'init_bgm'){
         const blobUrl = await preloadDefaultAudio();
@@ -207,17 +179,23 @@
          .catch(err => { isPlaying = false; updateBarUI(); alert('再生エラー (' + tr.src + '): ' + err.message); });
       }
     } else if(tr.type === 'youtube'){
-      seekWrap.classList.remove('hide');
-      spBox.classList.add('hide');
-      ensureYtApi();
+      seekWrap.classList.add('hide');
+      rw.classList.add('hide');
+      ff.classList.add('hide');
+      pl.classList.add('hide');
+      emb.classList.remove('hide');
+      emb.innerHTML = `<iframe src="https://youtube.com{tr.mediaId}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      document.body.style.paddingBottom = '136px';
       isPlaying = true;
-      if(ytReady && ytPlayer) ytPlayer.loadVideoById(tr.mediaId);
-      else pendingYtId = tr.mediaId;
       updateBarUI();
     } else if(tr.type === 'spotify'){
       seekWrap.classList.add('hide');
-      spBox.classList.remove('hide');
-      spBox.innerHTML = `<iframe src="https://spotify.com{tr.spKind}/${tr.mediaId}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      rw.classList.add('hide');
+      ff.classList.add('hide');
+      pl.classList.add('hide');
+      emb.classList.remove('hide');
+      emb.innerHTML = `<iframe src="https://spotify.com{tr.spKind}/${tr.mediaId}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      document.body.style.paddingBottom = '136px';
       isPlaying = true;
       updateBarUI();
     }
@@ -226,41 +204,23 @@
 
   function togglePlay(){
     const tr = tracks[curIdx];
-    if(!tr) return;
-    if(tr.type === 'audio'){
-      if(audioEl.paused){ audioEl.play(); isPlaying = true; }
-      else { audioEl.pause(); isPlaying = false; }
-    } else if(tr.type === 'youtube' && ytReady && ytPlayer){
-      const st = ytPlayer.getPlayerState();
-      if(st === YT.PlayerState.PLAYING){ ytPlayer.pauseVideo(); isPlaying = false; }
-      else { ytPlayer.playVideo(); isPlaying = true; }
-    }
+    if(!tr || tr.type !== 'audio') return;
+    if(audioEl.paused){ audioEl.play(); isPlaying = true; }
+    else { audioEl.pause(); isPlaying = false; }
     updateBarUI();
   }
 
   function skip(sec){
     const tr = tracks[curIdx];
-    if(!tr) return;
-    if(tr.type === 'audio'){
-      audioEl.currentTime = Math.max(0, Math.min(audioEl.duration || 0, audioEl.currentTime + sec));
-    } else if(tr.type === 'youtube' && ytReady && ytPlayer){
-      const cur = ytPlayer.getCurrentTime() || 0;
-      const dur = ytPlayer.getDuration() || 0;
-      ytPlayer.seekTo(Math.max(0, Math.min(dur, cur + sec)), true);
-    }
+    if(!tr || tr.type !== 'audio') return;
+    audioEl.currentTime = Math.max(0, Math.min(audioEl.duration || 0, audioEl.currentTime + sec));
     updateProgress();
   }
 
   function seekTo(pct){
     const tr = tracks[curIdx];
-    if(!tr) return;
-    const ratio = parseFloat(pct) / 100;
-    if(tr.type === 'audio' && isFinite(audioEl.duration)){
-      audioEl.currentTime = audioEl.duration * ratio;
-    } else if(tr.type === 'youtube' && ytReady && ytPlayer){
-      const dur = ytPlayer.getDuration() || 0;
-      if(dur > 0) ytPlayer.seekTo(dur * ratio, true);
-    }
+    if(!tr || tr.type !== 'audio' || !isFinite(audioEl.duration)) return;
+    audioEl.currentTime = audioEl.duration * (parseFloat(pct) / 100);
   }
 
   function nextTrack(){ playTrack((curIdx + 1) % tracks.length); }
@@ -283,10 +243,8 @@
 
   function updateProgress(){
     const tr = tracks[curIdx];
-    if(!tr) return;
-    let cur = 0, dur = 0;
-    if(tr.type === 'audio'){ cur = audioEl.currentTime || 0; dur = audioEl.duration || 0; }
-    else if(tr.type === 'youtube' && ytReady && ytPlayer && ytPlayer.getCurrentTime){ cur = ytPlayer.getCurrentTime() || 0; dur = ytPlayer.getDuration() || 0; }
+    if(!tr || tr.type !== 'audio') return;
+    const cur = audioEl.currentTime || 0, dur = audioEl.duration || 0;
     const curEl = document.getElementById('mb-cur'), durEl = document.getElementById('mb-dur'), seekEl = document.getElementById('mb-seek');
     if(curEl) curEl.textContent = fmtTime(cur);
     if(durEl) durEl.textContent = fmtTime(dur);
@@ -345,7 +303,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     loadMusicState();
     injectUI();
-    preloadDefaultAudio(); // 起動時に初期曲を裏で事前ダウンロード
+    preloadDefaultAudio();
     setInterval(updateProgress, 500);
   });
 })();
