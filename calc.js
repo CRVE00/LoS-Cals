@@ -260,9 +260,10 @@ const replyInq=async id=>{if(!isAdm)return;const rep=$('rep-'+id)?.value.trim();
 const delInq=async id=>{if(!isAdm||!confirm('削除しますか？'))return;await fetch(`${FB_URL}/inquiries/${id}.json`,{method:'DELETE'});loadInq();};
 
 /* === 外伝計算 (Gaiden Calculator) === */
-const GAI_S_BASE=411.24444444444447,GAI_S_STEP=1232/15;
-const GAI_SS_BASE=1969.5216666666668,GAI_SS_STEP=5908.75/15;
-const gaiCompAtk=(rk,lv)=>{const n=parseInt(lv);if(isNaN(n)||n<=0)return 0;const l=Math.min(100,n);if(rk==='S')return GAI_S_BASE+GAI_S_STEP*(l-1);if(rk==='SS')return GAI_SS_BASE+GAI_SS_STEP*(l-1);return 0;};
+const GAI_SS_BASE=2394.32,GAI_SS_STEP=47345.72/99;
+const GAI_S_BASE=1041.005556,GAI_S_STEP=20585.094444/99;
+const GAI_A_BASE=452.61,GAI_A_STEP=8950.04/99;
+const gaiCompAtk=(rk,lv)=>{const n=parseInt(lv);if(isNaN(n)||n<=0)return 0;const l=Math.min(100,n);if(rk==='SS')return GAI_SS_BASE+GAI_SS_STEP*(l-1);if(rk==='S')return GAI_S_BASE+GAI_S_STEP*(l-1);if(rk==='A')return GAI_A_BASE+GAI_A_STEP*(l-1);return 0;};
 let gaiSt={
   slimes:[{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100},{rk:'SS',lv:100}],
   sAtks:['0','0','0','0','0'],
@@ -283,6 +284,7 @@ const renderGai=()=>{
         <select style="width:42%" onchange="gaiSt.slimes[${i}].rk=this.value;saveGaiOnly()">
           <option value="SS" ${s.rk==='SS'?'selected':''}>SS</option>
           <option value="S" ${s.rk==='S'?'selected':''}>S</option>
+          <option value="A" ${s.rk==='A'?'selected':''}>A</option>
           <option value="NONE" ${s.rk==='NONE'?'selected':''}>なし</option>
         </select>
         <input type="number" min="0" max="100" value="${s.lv??0}" style="width:30%" placeholder="Lv" oninput="gaiSt.slimes[${i}].lv=this.value;saveGaiOnly()">
