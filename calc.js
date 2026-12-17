@@ -350,11 +350,13 @@ const calcGai=()=>{
   const gAtkLv=Math.max(0,val(gaiSt.goldAtk));
   const goldAtkVal=gAtkLv>0?gAtkLv*10:1;
   const gCritLv=Math.max(0,val(gaiSt.goldCrit));
-  const goldCritMult=1+(gCritLv+119)/100;
+  const goldCritPct=gCritLv+119;
 
   const sAtkMult=gaiSt.sAtks.reduce((a,b)=>a*mult1p(b),1);
   const sCritMult=gaiSt.sCrits.reduce((a,b)=>a*mult1p(b),1);
-  const sSkillMult=gaiSt.sSkills.reduce((a,b)=>a*mult1p(b),1);
+  const sSkillProd=gaiSt.sSkills.reduce((a,b)=>a*mult1p(b),1);
+  const sSkillPct=sSkillProd*100;
+  const sSkillTotalMult=1+sSkillProd;
 
   const relOwnSum=gaiSt.relOwns.reduce((a,b)=>a+val(b),0);
   const relOwnMult=1+relOwnSum/100;
@@ -370,9 +372,9 @@ const calcGai=()=>{
 
   const totalAtk=goldAtkVal*sAtkMult*relOwnMult*maskMult*bookMult*heroMult*bonusMult;
   const skillSumMult=mult1p(gaiSt.skillSum);
-  const skillDmg=totalAtk*compWithStatue*skillSumMult*sSkillMult;
-  const totalCrit=goldCritMult*sCritMult;
-  const finalDmg=skillDmg*(1+totalCrit);
+  const skillDmg=totalAtk*compWithStatue*skillSumMult*sSkillTotalMult;
+  const totalCritPct=goldCritPct*sCritMult;
+  const finalDmg=skillDmg*(1+totalCritPct/100);
 
   resEl.classList.remove('hide');
   resEl.innerHTML=
@@ -380,7 +382,8 @@ const calcGai=()=>{
     `<span style="font-size:20px;color:#34d399;font-weight:800">${fNum(finalDmg)}</span><br><br>`+
     `攻撃力: <b>${fNum(totalAtk)}</b><br>`+
     `固有スキルダメージ: <b>${fNum(skillDmg)}</b><br>`+
-    `会心ダメ倍率: <b>${fNum(totalCrit)}x</b><br>`+
+    `スキルダメ: <b>${fNum(sSkillPct)}%</b><br>`+
+    `会心ダメ: <b>${fNum(totalCritPct)}%</b><br>`+
     `仲間補正 (彫刻像込): <b>${fNum(compWithStatue)}x</b> (${compBaseSum.toFixed(2)}%)`;
   save();
 };
