@@ -352,11 +352,12 @@ const calcGai=()=>{
   const gCritLv=Math.max(0,val(gaiSt.goldCrit));
   const goldCritPct=gCritLv+119;
 
-  const sAtkMult=gaiSt.sAtks.reduce((a,b)=>a*mult1p(b),1);
-  const sCritMult=gaiSt.sCrits.reduce((a,b)=>a*mult1p(b),1);
-  const sSkillProd=gaiSt.sSkills.reduce((a,b)=>a*mult1p(b),1);
-  const sSkillPct=sSkillProd*100;
-  const sSkillTotalMult=1+sSkillProd;
+  const sAtkSumPct=gaiSt.sAtks.reduce((a,b)=>a+val(b),0);
+  const sAtkMult=1+sAtkSumPct/100;
+  const sCritSumPct=gaiSt.sCrits.reduce((a,b)=>a+val(b),0);
+  const sCritMult=1+sCritSumPct/100;
+  const sSkillSumPct=gaiSt.sSkills.reduce((a,b)=>a+val(b),0);
+  const sSkillTotalMult=1+sSkillSumPct/100;
 
   const relOwnSum=gaiSt.relOwns.reduce((a,b)=>a+val(b),0);
   const relOwnMult=1+relOwnSum/100;
@@ -382,7 +383,7 @@ const calcGai=()=>{
     `<span style="font-size:20px;color:#34d399;font-weight:800">${fNum(finalDmg)}</span><br><br>`+
     `攻撃力: <b>${fNum(totalAtk)}</b><br>`+
     `固有スキルダメージ: <b>${fNum(skillDmg)}</b><br>`+
-    `スキルダメ: <b>${fNum(sSkillPct)}%</b><br>`+
+    `スキルダメ: <b>${fNum(sSkillSumPct)}%</b><br>`+
     `会心ダメ: <b>${fNum(totalCritPct)}%</b><br>`+
     `仲間補正 (彫刻像込): <b>${fNum(compWithStatue)}x</b> (${compBaseSum.toFixed(2)}%)`;
   save();
